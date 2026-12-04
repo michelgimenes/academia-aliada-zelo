@@ -572,23 +572,6 @@ CREATE TABLE "Sessao" (
 );
 
 -- CreateTable
-CREATE TABLE "Certificado" (
-    "id" TEXT NOT NULL,
-    "codigo" TEXT NOT NULL,
-    "profissionalId" TEXT NOT NULL,
-    "nomeCompleto" TEXT NOT NULL,
-    "cpf" TEXT NOT NULL,
-    "curso" TEXT NOT NULL,
-    "mediaQuizzes" DOUBLE PRECISION NOT NULL,
-    "pctAcertos" INTEGER NOT NULL,
-    "dataConclusao" TIMESTAMP(3) NOT NULL,
-    "emitidoEm" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "atualizadoEm" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "Certificado_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
 CREATE TABLE "ConsultaRegistroProtegido" (
     "id" TEXT NOT NULL,
     "autor" TEXT NOT NULL,
@@ -779,10 +762,7 @@ CREATE INDEX "Sessao_userId_idx" ON "Sessao"("userId");
 CREATE INDEX "Sessao_dispositivoId_idx" ON "Sessao"("dispositivoId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Certificado_codigo_key" ON "Certificado"("codigo");
-CREATE UNIQUE INDEX "Certificado_profissionalId_key" ON "Certificado"("profissionalId");
-CREATE INDEX "Certificado_profissionalId_idx" ON "Certificado"("profissionalId");
-CREATE INDEX "Certificado_codigo_idx" ON "Certificado"("codigo");
+
 
 -- AddForeignKey
 ALTER TABLE "Profissional" ADD CONSTRAINT "Profissional_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
