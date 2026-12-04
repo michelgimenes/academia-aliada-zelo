@@ -10,14 +10,14 @@ import { AdminGuard, gravarTrilha, rotuloAutor, RodapeInterdicoes, rotuloClassif
 import { AdminTable, type ColunaAdmin } from "@/app/admin/_admin/admin-table";
 import { MotiveRequiredSelect, type MotivoOpcao } from "@/app/admin/_admin/motive-required-select";
 import { Badge, Button, Card, Field, FixedNotice, Input, Modal, ScreenTitle, SectionTitle, Select, toast, WarningCard, Caption } from "@/components/kit";
-import { useApp } from "@/lib/store";
+import { useApp, useCollection, useApiMutations } from "@/lib/store";
 import { CATALOGO, type CatalogoItem } from "@/lib/catalog";
 import { dataHoraBR } from "@/lib/utils";
 
 const MOTIVOS_ALTERACAO: MotivoOpcao[] = [
   { value: "dano_fisico", label: "Risco de dano físico", ajuda: "Teste de classificação: risco de dano físico exige classificação rígida." },
   { value: "dano_material", label: "Risco de dano material", ajuda: "Teste de classificação: risco de dano material exige classificação rígida ou avisável." },
-  { value: "ilegalidade", label: "Ilegalidade do material ou ambiente", ajuda: "Teste de classificação: ilegalidade exige classificação rígida." },
+  { value: "ilegalidade", label: "Ilegalidade do material ou ambiente", ajuda: "Testo de classificação: ilegalidade exige classificação rígida." },
   { value: "simples_ordenação", label: "Item simples, ordenável", ajuda: "Item sem risco físico ou material relevante; ordenável." },
   { value: "duplicidade", label: "Duplicidade com outro item", ajuda: "Desativação por duplicidade com item já existente." },
 ];
@@ -46,10 +46,11 @@ function filtroCorrespondente(item: CatalogoItem): string {
 }
 
 function CatalogoAdmin() {
-  const db = useApp((s) => s.db);
-  const add = useApp((s) => s.add);
+  const { add, isLoading } = useApiMutations();
+  const incidentes = useCollection("incidentes");
   const admin = useAdminAtual();
   const autor = rotuloAutor(admin);
+  const db = useApp((s) => s.db);
   const [estado, setEstado] = useLocalState<EstadoCatalogoAdmin>("admin_catalogo_overrides", ESTADO_INICIAL);
 
   const [criarAberto, setCriarAberto] = React.useState(false);
@@ -129,7 +130,7 @@ function CatalogoAdmin() {
 
   const salvarAlteracao = () => {
     if (!alterarAberto || !admin) return;
-    if (bloqueioPublicacaoAtivo(db.incidentes)) {
+    if (bloqueioPublicacaoAtivo(incidentes)) {
       toast.erro("Alteração bloqueada por incidente aberto com bloqueio de publicação vigente.");
       return;
     }
@@ -349,8 +350,8 @@ function CatalogoAdmin() {
               aria-label="Classificação do item"
             />
           </Field>
-          <Button onClick={salvarAlteracao} className="w-full" disabled={bloqueioPublicacaoAtivo(db.incidentes)}>Salvar alteração</Button>
-          {bloqueioPublicacaoAtivo(db.incidentes) && (
+          <Button onClick={salvarAlteracao} className="w-full" disabled={bloqueioPublicacaoAtivo(incidentes)}>Salvar alteração</Button>
+          {bloqueioPublicacaoAtivo(incidentes) && (
             <p className="text-xs text-muted-foreground" role="note">{TEXTO_BLOQUEIO_PUBLICACAO}</p>
           )}
         </div>

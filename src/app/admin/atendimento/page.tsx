@@ -8,7 +8,7 @@ import Link from "next/link";
 import { AdminShell, Providers } from "@/components/shell";
 import { AdminGuard, gravarTrilha, rotuloAutor, RodapeInterdicoes, useAdminAtual } from "@/app/admin/_admin/guard";
 import { Button, Card, Field, FixedNotice, Modal, ScreenTitle, SectionTitle, StatusPill, Textarea, toast, Caption } from "@/components/kit";
-import { useApp, nomeUsuario } from "@/lib/store";
+import { useApp, useCollection, useApiMutations, nomeUsuario } from "@/lib/store";
 import { K, DIREITOS } from "@/lib/constants";
 import { dataHoraBR } from "@/lib/utils";
 import type { FaleConoscoMsg } from "@/lib/types";
@@ -16,11 +16,11 @@ import type { FaleConoscoMsg } from "@/lib/types";
 const ASSUNTO_DIREITOS = "Dados e privacidade";
 
 function AtendimentoAdmin() {
-  const db = useApp((s) => s.db);
-  const add = useApp((s) => s.add);
-  const update = useApp((s) => s.update);
+  const faleConosco = useCollection("faleConosco");
+  const { update, isLoading } = useApiMutations();
   const admin = useAdminAtual();
   const autor = rotuloAutor(admin);
+  const db = useApp((s) => s.db);
 
   const [triarAberto, setTriarAberto] = React.useState<FaleConoscoMsg | null>(null);
   const [motivoTriagem, setMotivoTriagem] = React.useState("");
@@ -31,23 +31,23 @@ function AtendimentoAdmin() {
 
   const porAssunto = React.useMemo(() => {
     const mapa = new Map<string, FaleConoscoMsg[]>();
-    for (const m of db.faleConosco) {
+    for (const m of faleConosco) {
       const lista = mapa.get(m.assunto) ?? [];
       lista.push(m);
       mapa.set(m.assunto, lista);
     }
     return [...mapa.entries()].sort((a, b) => a[0].localeCompare(b[0], "pt-BR"));
-  }, [db.faleConosco]);
+  }, [faleConosco]);
 
-  const confirmarTriagem = () => {
+  const confirmarTriagem = async () => {
     if (!triarAberto) return;
     if (motivoTriagem.trim().length < 5) {
       setErroTriagem("Registre o motivo da triagem (mínimo de 5 caracteres).");
       return;
     }
-    update("faleConosco", triarAberto.id, { estado: "em_analise" });
+    await update("faleConosco", triarAberto.id, { estado: "em_analise" });
     gravarTrilha(
-      add,
+      update,
       autor,
       `Fale Conosco ${triarAberto.protocolo} (${triarAberto.assunto})`,
       triarAberto.estado,
@@ -59,15 +59,15 @@ function AtendimentoAdmin() {
     toast.info("Triagem registrada com motivo.");
   };
 
-  const responder = () => {
+  const responder = async () => {
     if (!responderAberto) return;
     if (textoResposta.trim().length < 10) {
       setErroResposta("Escreva a resposta ao usuário (mínimo de 10 caracteres).");
       return;
     }
-    update("faleConosco", responderAberto.id, { estado: "respondida", resposta: textoResposta.trim() });
+    await update("faleConosco", responderAberto.id, { estado: "respondida", resposta: textoResposta.trim() });
     gravarTrilha(
-      add,
+      update,
       autor,
       `Fale Conosco ${responderAberto.protocolo} (${responderAberto.assunto})`,
       responderAberto.estado,
@@ -79,7 +79,7 @@ function AtendimentoAdmin() {
     toast.sucesso("Resposta registrada.");
   };
 
-  const direitos = db.faleConosco.filter((m) => m.assunto === ASSUNTO_DIREITOS);
+  const direitos = faleConosco.filter((m) => m.assunto === ASSUNTO_DIREITOS);
   const demais = porAssunto.filter(([assunto]) => assunto !== ASSUNTO_DIREITOS);
 
   return (
@@ -137,7 +137,7 @@ function AtendimentoAdmin() {
         </section>
       ))}
 
-      {db.faleConosco.length === 0 && (
+      {faleConosco.length === 0 && (
         <p className="text-sm text-muted-foreground">Nenhuma mensagem no Fale Conosco no momento.</p>
       )}
 
@@ -155,7 +155,7 @@ function AtendimentoAdmin() {
           <p className="text-xs text-muted-foreground">A triagem fica registrada na trilha imutável com autor, data, hora e motivo.</p>
           <div className="flex flex-col gap-2 sm:flex-row">
             <Button variant="secondary" onClick={() => setTriarAberto(null)} className="flex-1">Cancelar</Button>
-            <Button onClick={confirmarTriagem} className="flex-1">Registrar triagem</Button>
+            <Button onClick={confirmarTriagem} className="flex-1" disabled={isLoading("faleConosco", triarAberto?.id)}>Registrar triagem</Button>
           </div>
         </div>
       </Modal>
@@ -172,7 +172,7 @@ function AtendimentoAdmin() {
           </Field>
           <div className="flex flex-col gap-2 sm:flex-row">
             <Button variant="secondary" onClick={() => setResponderAberto(null)} className="flex-1">Cancelar</Button>
-            <Button onClick={responder} className="flex-1">Enviar resposta</Button>
+            <Button onClick={responder} className="flex-1" disabled={isLoading("faleConosco", responderAberto?.id)}>Enviar resposta</Button>
           </div>
         </div>
       </Modal>

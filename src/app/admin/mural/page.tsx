@@ -9,7 +9,7 @@ import { AdminShell, Providers } from "@/components/shell";
 import { AdminGuard, gravarTrilha, rotuloAutor, RodapeInterdicoes, useAdminAtual, bloqueioPublicacaoAtivo, TEXTO_BLOQUEIO_PUBLICACAO } from "@/app/admin/_admin/guard";
 import { AdminTable } from "@/app/admin/_admin/admin-table";
 import { Badge, Button, Card, Field, FixedNotice, Input, ScreenTitle, SectionTitle, Select, Textarea, DatePicker, toast, Caption } from "@/components/kit";
-import { useApp } from "@/lib/store";
+import { useApp, useCollection, useMuralMutations } from "@/lib/store";
 import { K } from "@/lib/constants";
 import { dataBR, dataHoraBR, hojeISO } from "@/lib/utils";
 import type { MuralAviso } from "@/lib/types";
@@ -20,10 +20,11 @@ function mencionaPesosOuCoeficientes(titulo: string, texto: string): boolean {
 }
 
 function MuralAdmin() {
-  const db = useApp((s) => s.db);
-  const add = useApp((s) => s.add);
+  const avisos = useCollection("mural");
+  const { add, isLoading } = useMuralMutations();
   const admin = useAdminAtual();
   const autor = rotuloAutor(admin);
+  const db = useApp((s) => s.db);
 
   const [titulo, setTitulo] = React.useState("");
   const [texto, setTexto] = React.useState("");
@@ -34,8 +35,9 @@ function MuralAdmin() {
   const [erros, setErros] = React.useState<{ titulo?: string; texto?: string; publicoAlvo?: string; validade?: string; filtroAssinatura?: string }>({});
 
   const exigeFiltroAssinatura = mencionaPesosOuCoeficientes(titulo, texto);
+  const loading = isLoading();
 
-  const publicar = () => {
+  const publicar = async () => {
     if (bloqueioPublicacaoAtivo(db.incidentes)) {
       toast.erro("Publicação bloqueada por incidente aberto com bloqueio de publicação vigente.");
       return;
@@ -53,7 +55,7 @@ function MuralAdmin() {
     setErros(nov);
     if (Object.keys(nov).length > 0) return;
 
-    add("mural", {
+    await add({
       titulo: titulo.trim(),
       texto: texto.trim(),
       publicoAlvo,
@@ -149,7 +151,7 @@ function MuralAdmin() {
               {erros.filtroAssinatura && <p className="mt-1 text-sm text-destructive-texto" role="alert">{erros.filtroAssinatura}</p>}
             </div>
           )}
-          <Button onClick={publicar} disabled={bloqueioPublicacaoAtivo(db.incidentes)}>Publicar aviso</Button>
+          <Button onClick={publicar} disabled={loading || bloqueioPublicacaoAtivo(db.incidentes)}>{loading ? "Publicando..." : "Publicar aviso"}</Button>
           {bloqueioPublicacaoAtivo(db.incidentes) && (
             <p className="rounded-lg border border-warning/40 bg-amber-soft p-3 text-sm" role="note">
               {TEXTO_BLOQUEIO_PUBLICACAO}
@@ -172,7 +174,7 @@ function MuralAdmin() {
             { key: "validade", label: "Validade", valor: (r) => r.validade, render: (r) => dataBR(r.validade) },
             { key: "publicadoEm", label: "Publicado em", valor: (r) => r.publicadoEm, render: (r) => dataHoraBR(r.publicadoEm) },
           ]}
-          linhas={db.mural}
+          linhas={avisos}
         />
         <div className="mt-3 flex flex-wrap gap-2">
           <Badge variant="pendente">Sem notificação no aparelho</Badge>

@@ -8,16 +8,16 @@ import { AdminShell, Providers } from "@/components/shell";
 import { AdminGuard, gravarTrilha, rotuloAutor, RodapeInterdicoes, rotuloClassificacao, useAdminAtual, useLocalState } from "@/app/admin/_admin/guard";
 import { AdminTable } from "@/app/admin/_admin/admin-table";
 import { Badge, Button, Card, Field, FixedNotice, ScreenTitle, SectionTitle, Textarea, toast, Caption } from "@/components/kit";
-import { useApp } from "@/lib/store";
+import { useApp, useApiMutations } from "@/lib/store";
 import { CATALOGO, COEFICIENTES_VERSAO } from "@/lib/catalog";
 import { K } from "@/lib/constants";
 import { dataHoraBR } from "@/lib/utils";
 
 function CoeficientesAdmin() {
-  const db = useApp((s) => s.db);
-  const add = useApp((s) => s.add);
+  const { add } = useApiMutations();
   const admin = useAdminAtual();
   const autor = rotuloAutor(admin);
+  const db = useApp((s) => s.db);
   const [parecer, setParecer] = useLocalState<string>("admin_parecer_coeficientes", "");
 
   const comCoeficiente = CATALOGO.filter((i) => i.coeficienteMin !== undefined && i.coeficienteMax !== undefined);

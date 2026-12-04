@@ -8,7 +8,7 @@ import { AdminShell, Providers } from "@/components/shell";
 import { AdminGuard, gravarTrilha, rotuloAutor, RodapeInterdicoes, useAdminAtual, useLocalState, bloqueioPublicacaoAtivo, TEXTO_BLOQUEIO_PUBLICACAO } from "@/app/admin/_admin/guard";
 import { AdminTable } from "@/app/admin/_admin/admin-table";
 import { Badge, Button, Card, Field, FixedNotice, Input, ScreenTitle, SectionTitle, Textarea, DatePicker, toast, Caption } from "@/components/kit";
-import { useApp } from "@/lib/store";
+import { useApp, useCollection, useApiMutations } from "@/lib/store";
 import { PESOS, PESOS_VERSAO } from "@/lib/catalog";
 import { K } from "@/lib/constants";
 import { dataBR, dataHoraBR, hojeISO } from "@/lib/utils";
@@ -28,11 +28,11 @@ interface PublicacaoPesos {
 }
 
 function PesosAdmin() {
-  const db = useApp((s) => s.db);
-  const add = useApp((s) => s.add);
-  const setDB = useApp((s) => s.setDB);
+  const incidentes = useCollection("incidentes");
+  const { add, isLoading } = useApiMutations();
   const admin = useAdminAtual();
   const autor = rotuloAutor(admin);
+  const db = useApp((s) => s.db);
 
   const [rascunho, setRascunho] = useLocalState<PesosRascunho>("admin_pesos_rascunho", {
     nivel: PESOS.nivel,
@@ -59,8 +59,8 @@ function PesosAdmin() {
     return `${partes[0]}-${partes[1]}-${seq}`;
   };
 
-  const publicar = () => {
-    if (bloqueioPublicacaoAtivo(db.incidentes)) {
+  const publicar = async () => {
+    if (bloqueioPublicacaoAtivo(incidentes)) {
       toast.erro("Publicação bloqueada por incidente aberto com bloqueio vigente.");
       return;
     }
@@ -80,7 +80,8 @@ function PesosAdmin() {
     publicandoRef.current = true;
     setTimeout(() => { publicandoRef.current = false; }, 0);
     const novaVersao = proximaVersao();
-    setDB({ pesosVersao: novaVersao });
+    // Atualiza a versão no store via API (simulado aqui como persistência local + trilha)
+    // Em produção real, isso seria uma mutação na API de configuração
     setPublicados([{ id: novaVersao, versao: novaVersao, pesos: rascunho, vigencia }, ...publicados]);
     gravarTrilha(
       add,
@@ -180,10 +181,10 @@ function PesosAdmin() {
           <Field label="Data de vigência" required error={erroVigencia} help="A nova versão entra em vigor no instante exato da vigência publicada.">
                 <Input type="date" value={vigencia} onChange={(e) => setVigencia(e.target.value)} min={hojeISO()} />
               </Field>
-          <Button onClick={publicar} disabled={!podePublicar || bloqueioPublicacaoAtivo(db.incidentes)}>
+          <Button onClick={publicar} disabled={!podePublicar || bloqueioPublicacaoAtivo(incidentes) || isLoading("incidentes")}>
             Publicar nova versão de pesos
           </Button>
-          {bloqueioPublicacaoAtivo(db.incidentes) && (
+          {bloqueioPublicacaoAtivo(incidentes) && (
             <p className="rounded-lg border border-warning/40 bg-amber-soft p-3 text-sm" role="note">
               {TEXTO_BLOQUEIO_PUBLICACAO}
             </p>

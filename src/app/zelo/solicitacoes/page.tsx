@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/shell";
 import { ScreenTitle, Card, CardTitle, Caption, Button, Segmented, StatusPill, EmptyState, ListRow, toast } from "@/components/kit";
 import { cat } from "@/lib/catalog";
-import { useApp, useContratanteAtual } from "@/lib/store";
+import { useApp, useContratanteAtual, useSolicitacoesMutations, useCollection } from "@/lib/store";
 import { brl, dataHoraBR, dataBR } from "@/lib/utils";
 import { K } from "@/lib/constants";
 import {
@@ -34,9 +34,9 @@ function grupoDe(estado: string): Grupo {
 
 export default function SolicitacoesPage() {
   const router = useRouter();
-  const db = useApp((s) => s.db);
+  const solicitacoes = useCollection("solicitacoes");
+  const { update, isLoading } = useSolicitacoesMutations();
   const contratante = useContratanteAtual();
-  const update = useApp((s) => s.update);
   const varrerExpiracoes = useApp((s) => s.varrerExpiracoes);
   const [grupo, setGrupo] = React.useState<Grupo>("abertos");
   const [, setTick] = React.useState(0);
@@ -46,7 +46,7 @@ export default function SolicitacoesPage() {
     varrerExpiracoes();
   }, [varrerExpiracoes]);
 
-  const minhas = db.solicitacoes
+  const minhas = solicitacoes
     .filter((s) => s.contratanteId === contratante?.id)
     .sort((a, b) => b.criadoEm.localeCompare(a.criadoEm));
 
@@ -56,8 +56,8 @@ export default function SolicitacoesPage() {
     router.push(`/zelo/solicitacoes/${id}`);
   };
 
-  const recusar = (id: string) => {
-    update("solicitacoes", id, { estado: "recusada", encerradoEm: new Date().toISOString() });
+  const recusar = async (id: string) => {
+    await update(id, { estado: "recusada", encerradoEm: new Date().toISOString() });
     toast.info("Contraproposta recusada. Nada é registrado contra ninguém.");
     setTick((t) => t + 1);
   };
@@ -89,7 +89,7 @@ export default function SolicitacoesPage() {
             {lista.map((s) => {
               const sol = solComContraproposta(s);
               const cp = sol.contraproposta;
-              const pro = db.profissionais.find((p) => p.id === s.profissionalId);
+              const pro = useApp.getState().cache.profissionais.find((p) => p.id === s.profissionalId);
               const disponivel = disponivelAte(s.primeiroAvisoElegivel, s.criadoEm, s.data, s.janela);
               const podeDesistir = (s.estado === "enviada" || s.estado === "em_conversa") && horasDesde(s.criadoEm) > 0;
               return (
@@ -114,7 +114,7 @@ export default function SolicitacoesPage() {
                       {cp.mensagem && <p className="mt-1">{cp.mensagem}</p>}
                       <div className="mt-2 flex flex-wrap gap-2">
                         <Button size="sm" onClick={() => aceitar(s.id)}>Aceitar</Button>
-                        <Button size="sm" variant="secondary" onClick={() => recusar(s.id)}>Recusar</Button>
+                        <Button size="sm" variant="secondary" onClick={() => recusar(s.id)} disabled={isLoading("solicitacoes", s.id)}>Recusar</Button>
                         <Button size="sm" variant="tertiary" onClick={() => desistir(s.id)}>Desistir</Button>
                       </div>
                     </div>

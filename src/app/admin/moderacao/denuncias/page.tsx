@@ -9,7 +9,7 @@ import { AdminShell, Providers } from "@/components/shell";
 import { AdminGuard, gravarTrilha, rotuloAutor, RodapeInterdicoes, useAdminAtual } from "@/app/admin/_admin/guard";
 import { AdminTable } from "@/app/admin/_admin/admin-table";
 import { Button, Card, Field, FixedNotice, Modal, ScreenTitle, StatusPill, Textarea, toast, Caption } from "@/components/kit";
-import { useApp, nomeUsuario } from "@/lib/store";
+import { useApp, useCollection, useApiMutations, nomeUsuario } from "@/lib/store";
 import { K, TXT } from "@/lib/constants";
 import { dataHoraBR } from "@/lib/utils";
 import type { Denuncia } from "@/lib/types";
@@ -22,21 +22,21 @@ const ROTULO_TIPO: Record<Denuncia["tipo"], string> = {
 };
 
 function DenunciasAdmin() {
-  const db = useApp((s) => s.db);
-  const add = useApp((s) => s.add);
-  const update = useApp((s) => s.update);
+  const denuncias = useCollection("denuncias");
+  const { update, isLoading } = useApiMutations();
   const admin = useAdminAtual();
   const autor = rotuloAutor(admin);
+  const db = useApp((s) => s.db);
 
   const [respostaAberta, setRespostaAberta] = React.useState<string | null>(null);
   const [textoResposta, setTextoResposta] = React.useState("");
   const [erroResposta, setErroResposta] = React.useState<string | undefined>(undefined);
 
-  const alternarBloqueio = (d: Denuncia) => {
+  const alternarBloqueio = async (d: Denuncia) => {
     const novo = !d.bloqueioCautelar;
-    update("denuncias", d.id, { bloqueioCautelar: novo });
+    await update("denuncias", d.id, { bloqueioCautelar: novo });
     gravarTrilha(
-      add,
+      update,
       autor,
       `Denúncia ${d.id} (${ROTULO_TIPO[d.tipo]})`,
       d.bloqueioCautelar ? "bloqueio cautelar bilateral ativo" : "sem bloqueio cautelar",
@@ -52,17 +52,17 @@ function DenunciasAdmin() {
     setErroResposta(undefined);
   };
 
-  const responder = () => {
+  const responder = async () => {
     if (!respostaAberta) return;
     if (textoResposta.trim().length < 10) {
       setErroResposta("Escreva a resposta que encerra a apuração (mínimo de 10 caracteres).");
       return;
     }
-    const d = db.denuncias.find((x) => x.id === respostaAberta);
+    const d = denuncias.find((x) => x.id === respostaAberta);
     if (!d) return;
-    update("denuncias", d.id, { estado: "respondida", resposta: textoResposta.trim() });
+    await update("denuncias", d.id, { estado: "respondida", resposta: textoResposta.trim() });
     gravarTrilha(
-      add,
+      update,
       autor,
       `Denúncia ${d.id} (${ROTULO_TIPO[d.tipo]})`,
       d.estado,
@@ -92,8 +92,8 @@ function DenunciasAdmin() {
       </FixedNotice>
 
       <section aria-label="Denúncias registradas" className="grid gap-4">
-        {db.denuncias.length === 0 && <p className="text-sm text-muted-foreground">Nenhuma denúncia registrada.</p>}
-        {db.denuncias.map((d) => (
+        {denuncias.length === 0 && <p className="text-sm text-muted-foreground">Nenhuma denúncia registrada.</p>}
+        {denuncias.map((d) => (
           <Card key={d.id} highlight={d.estado === "em_apuracao" ? "amber" : "none"}>
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -127,10 +127,11 @@ function DenunciasAdmin() {
                     variant={d.bloqueioCautelar ? "outline" : "secondary"}
                     onClick={() => alternarBloqueio(d)}
                     aria-pressed={d.bloqueioCautelar}
+                    disabled={isLoading("denuncias", d.id)}
                   >
                     {d.bloqueioCautelar ? "Desativar bloqueio cautelar bilateral" : "Ativar bloqueio cautelar bilateral"}
                   </Button>
-                  <Button onClick={() => abrirResposta(d.id)}>Responder e encerrar</Button>
+                  <Button onClick={() => abrirResposta(d.id)} disabled={isLoading("denuncias", d.id)}>Responder e encerrar</Button>
                 </div>
               )}
               {d.bloqueioCautelar && (
@@ -158,7 +159,7 @@ function DenunciasAdmin() {
             { key: "bloqueio", label: "Bloqueio cautelar", valor: (r) => (r.bloqueioCautelar ? "1" : "0"), render: (r) => (r.bloqueioCautelar ? "Ativo" : "Inativo") },
             { key: "criadoEm", label: "Registrada em", valor: (r) => r.criadoEm, render: (r) => dataHoraBR(r.criadoEm) },
           ]}
-          linhas={db.denuncias}
+          linhas={denuncias}
         />
       </section>
 
@@ -173,7 +174,7 @@ function DenunciasAdmin() {
           </p>
           <div className="flex flex-col gap-2 sm:flex-row">
             <Button variant="secondary" onClick={() => setRespostaAberta(null)} className="flex-1">Cancelar</Button>
-            <Button onClick={responder} className="flex-1">Registrar resposta</Button>
+            <Button onClick={responder} className="flex-1" disabled={isLoading("denuncias", respostaAberta ?? undefined)}>Registrar resposta</Button>
           </div>
         </div>
       </Modal>

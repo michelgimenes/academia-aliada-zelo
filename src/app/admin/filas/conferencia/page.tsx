@@ -10,7 +10,7 @@ import { AdminGuard, gravarTrilha, rotuloAutor, RodapeInterdicoes, useAdminAtual
 import { AdminTable } from "@/app/admin/_admin/admin-table";
 import { GuardedQueueCard } from "@/app/admin/_admin/guarded-queue-card";
 import { Badge, FixedNotice, ScreenTitle, toast, WarningCard, Caption } from "@/components/kit";
-import { useApp } from "@/lib/store";
+import { useApp, useCollection, useFilaConferenciaMutations, useProfissionaisMutations } from "@/lib/store";
 import { K } from "@/lib/constants";
 import { dataHoraBR } from "@/lib/utils";
 import { MotivoOpcao } from "@/app/admin/_admin/motive-required-select";
@@ -22,13 +22,13 @@ const MOTIVOS_REJEICAO: MotivoOpcao[] = [
 ];
 
 function FilaConferencia() {
-  const db = useApp((s) => s.db);
-  const add = useApp((s) => s.add);
-  const update = useApp((s) => s.update);
+  const itens = useCollection("filaConferencia");
+  const { update: updateFila, isLoading: isLoadingFila } = useFilaConferenciaMutations();
+  const { update: updateProfissional } = useProfissionaisMutations();
   const admin = useAdminAtual();
   const autor = rotuloAutor(admin);
+  const db = useApp((s) => s.db);
 
-  const itens = db.filaConferencia;
   const total = itens.length;
   const rejeitadas = itens.filter((i) => i.estado === "rejeitada").length;
   const taxa = total > 0 ? Math.round((rejeitadas / total) * 1000) / 10 : 0;
@@ -36,13 +36,13 @@ function FilaConferencia() {
 
   const nomeProfissional = (id: string) => db.profissionais.find((p) => p.id === id)?.nomeExibicao ?? "—";
 
-  const conferir = (itemId: string) => {
+  const conferir = async (itemId: string) => {
     const item = itens.find((i) => i.id === itemId);
     if (!item || !admin) return;
-    update("filaConferencia", itemId, { estado: "conferida", responsavel: admin.nome });
-    update("profissionais", item.profissionalId, { conferencia: "conferida" });
+    await updateFila(itemId, { estado: "conferida", responsavel: admin.nome });
+    await updateProfissional(item.profissionalId, { conferencia: "conferida" });
     gravarTrilha(
-      add,
+      updateFila,
       autor,
       `Conferência documental — ${nomeProfissional(item.profissionalId)}`,
       item.estado,
@@ -52,15 +52,15 @@ function FilaConferencia() {
     toast.sucesso("Documento conferido. Selo de identidade confirmada fica visível no perfil.");
   };
 
-  const rejeitar = (itemId: string, motivo: string, justificativa: string) => {
+  const rejeitar = async (itemId: string, motivo: string, justificativa: string) => {
     const item = itens.find((i) => i.id === itemId);
     if (!item || !admin) return;
     const rotuloMotivo = MOTIVOS_REJEICAO.find((m) => m.value === motivo)?.label ?? motivo;
     const motivoCompleto = justificativa ? `${rotuloMotivo} — ${justificativa}` : rotuloMotivo;
-    update("filaConferencia", itemId, { estado: "rejeitada", motivoRejeicao: motivoCompleto, responsavel: admin.nome });
-    update("profissionais", item.profissionalId, { conferencia: "nao_conferida" });
+    await updateFila(itemId, { estado: "rejeitada", motivoRejeicao: motivoCompleto, responsavel: admin.nome });
+    await updateProfissional(item.profissionalId, { conferencia: "nao_conferida" });
     gravarTrilha(
-      add,
+      updateFila,
       autor,
       `Conferência documental — ${nomeProfissional(item.profissionalId)}`,
       item.estado,
@@ -70,20 +70,20 @@ function FilaConferencia() {
     toast.erro("Rejeição registrada. A profissional pode reenviar o documento (reenvio ilimitado).");
   };
 
-  const reenviar = (itemId: string) => {
+  const reenviar = async (itemId: string) => {
     const item = itens.find((i) => i.id === itemId);
     if (!item) return;
     const novoPrazo = new Date(Date.now() + K.conferenciaAlvoHoras * 3600000).toISOString();
-    update("filaConferencia", itemId, {
+    await updateFila(itemId, {
       estado: "em_analise",
       motivoRejeicao: undefined,
       enviadoEm: new Date().toISOString(),
       prazoAlvo: novoPrazo,
       responsavel: undefined,
     });
-    update("profissionais", item.profissionalId, { conferencia: "em_analise" });
+    await updateProfissional(item.profissionalId, { conferencia: "em_analise" });
     gravarTrilha(
-      add,
+      updateFila,
       autor,
       `Conferência documental — ${nomeProfissional(item.profissionalId)} (reenvio)`,
       "rejeitada",
@@ -143,6 +143,7 @@ function FilaConferencia() {
               onConferir={() => conferir(item.id)}
               onRejeitar={(motivo, just) => rejeitar(item.id, motivo, just)}
               onReenvio={() => reenviar(item.id)}
+              disabled={isLoadingFila(item.id)}
             />
           ))
         )}

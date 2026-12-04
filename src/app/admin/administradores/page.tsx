@@ -11,7 +11,7 @@ import { AdminTable } from "@/app/admin/_admin/admin-table";
 import { MotiveRequiredSelect, type MotivoOpcao } from "@/app/admin/_admin/motive-required-select";
 import { TwoPersonApproval, aprovacaoConjuntaValida } from "@/app/admin/_admin/two-person-approval";
 import { Badge, Button, Card, Field, FixedNotice, Input, Modal, ScreenTitle, SectionTitle, Select, ToggleDeclaracao, toast, Caption } from "@/components/kit";
-import { useApp } from "@/lib/store";
+import { useApp, useCollection, useApiMutations } from "@/lib/store";
 import { validarEmail } from "@/lib/utils";
 import { dataHoraBR } from "@/lib/utils";
 import type { AdminUser } from "@/lib/types";
@@ -26,11 +26,11 @@ const MOTIVOS_ESTADO: MotivoOpcao[] = [
 ];
 
 function AdministradoresAdmin() {
-  const db = useApp((s) => s.db);
-  const add = useApp((s) => s.add);
-  const update = useApp((s) => s.update);
+  const adminUsers = useCollection("adminUsers");
+  const { add, update, isLoading } = useApiMutations();
   const admin = useAdminAtual();
   const autor = rotuloAutor(admin);
+  const db = useApp((s) => s.db);
 
   const ehSuperAdmin = admin?.papel === "SuperAdmin";
   const ehAdmin = admin?.papel === "Admin" || ehSuperAdmin;
@@ -51,7 +51,7 @@ function AdministradoresAdmin() {
 
   const papelDeTopo = papel === "SuperAdmin";
   const precisaAprovacao = papelDeTopo;
-  const aprovacaoOk = aprovacaoConjuntaValida(db.adminUsers, aprovador1, aprovador2);
+  const aprovacaoOk = aprovacaoConjuntaValida(adminUsers, aprovador1, aprovador2);
 
   const iniciarMudancaEstado = (alvo: AdminUser, novoAtivo: boolean) => {
     if (alvo.id === admin?.id) {
@@ -69,20 +69,20 @@ function AdministradoresAdmin() {
     setEstadoAlvo({ admin: alvo, novoAtivo });
   };
 
-  const confirmarMudancaEstado = (motivo: string, justificativa: string) => {
+  const confirmarMudancaEstado = async (motivo: string, justificativa: string) => {
     if (!estadoAlvo || !admin) return;
     const { admin: alvo, novoAtivo } = estadoAlvo;
     const rotuloMotivo = MOTIVOS_ESTADO.find((m) => m.value === motivo)?.label ?? motivo;
     const motivoCompleto = justificativa ? `${rotuloMotivo} — ${justificativa}` : rotuloMotivo;
     const topoDesativacao = alvo.papel === "SuperAdmin" && !novoAtivo;
-    update("adminUsers", alvo.id, { ativa: novoAtivo });
+    await update("adminUsers", alvo.id, { ativa: novoAtivo });
     gravarTrilha(
-      add,
+      update,
       autor,
       `Administrador ${alvo.nome} (${alvo.papel})`,
       alvo.ativa === false ? "desativada" : "ativa",
       novoAtivo ? "ativa" : "desativada",
-      `${novoAtivo ? "Reativação" : "Desativação"} de conta administrativa. Motivo: ${motivoCompleto}.${topoDesativacao ? ` Aprovação conjunta de topo: ${db.adminUsers.find((a) => a.id === aprovTopo1)?.nome} e ${db.adminUsers.find((a) => a.id === aprovTopo2)?.nome}.` : ""}`
+      `${novoAtivo ? "Reativação" : "Desativação"} de conta administrativa. Motivo: ${motivoCompleto}.${topoDesativacao ? ` Aprovação conjunta de topo: ${adminUsers.find((a) => a.id === aprovTopo1)?.nome} e ${adminUsers.find((a) => a.id === aprovTopo2)?.nome}.` : ""}`
     );
     toast.sucesso(novoAtivo ? "Conta reativada com registro na trilha." : "Conta desativada. Novas entradas com esta conta são recusadas.");
     setEstadoAlvo(null);
@@ -106,7 +106,7 @@ function AdministradoresAdmin() {
         { value: "Financeiro", label: "Financeiro — conciliação" },
       ];
 
-  const criar = () => {
+  const criar = async () => {
     if (!ehAdmin) {
       setErros({ permissao: "Somente SuperAdmin e Admin cadastram administradores." });
       return;
@@ -126,7 +126,7 @@ function AdministradoresAdmin() {
     }
 
     const duasFases = papelDeTopo || papel === "Admin";
-    add("adminUsers", {
+    await add("adminUsers", {
       nome: nome.trim(),
       email: email.trim().toLowerCase(),
       papel,
@@ -138,13 +138,9 @@ function AdministradoresAdmin() {
       `Administrador ${nome.trim()} (${papel})`,
       "inexistente",
       "criada",
-      `Criação de conta administrativa${papelDeTopo ? " de topo" : ""}.${
-        precisaAprovacao
-          ? ` Aprovação conjunta de topo: ${db.adminUsers.find((a) => a.id === aprovador1)?.nome} e ${
-              db.adminUsers.find((a) => a.id === aprovador2)?.nome
-            }.`
-          : ""
-      } Segundo fator: ${papelDeTopo || twoFA ? "obrigatório" : "não habilitado"}.`
+      `Criação de conta administrativa${papelDeTopo ? " de topo" : ""}.${precisaAprovacao
+        ? ` Aprovação conjunta de topo: ${adminUsers.find((a) => a.id === aprovador1)?.nome} e ${adminUsers.find((a) => a.id === aprovador2)?.nome}.`
+        : ""} Segundo fator: ${papelDeTopo || twoFA ? "obrigatório" : "não habilitado"}.`
     );
     toast.sucesso(duasFases ? "Conta criada com registro auditado." : "Conta criada.");
     setNome("");
@@ -172,7 +168,7 @@ function AdministradoresAdmin() {
       </FixedNotice>
 
       <section aria-label="Contas administrativas">
-        <SectionTitle className="mb-2">Contas administrativas ({db.adminUsers.length})</SectionTitle>
+        <SectionTitle className="mb-2">Contas administrativas ({adminUsers.length})</SectionTitle>
         <AdminTable
           ariaLabel="Contas administrativas"
           ordenacaoInicial={{ key: "nome", dir: "asc" }}
@@ -186,15 +182,15 @@ function AdministradoresAdmin() {
               ehAdmin ? (
                 <div className="flex flex-wrap gap-1 py-1">
                   {r.ativa === false ? (
-                    <Button size="sm" variant="secondary" className="min-h-[44px]" onClick={() => iniciarMudancaEstado(r, true)}>Reativar</Button>
+                    <Button size="sm" variant="secondary" className="min-h-[44px]" onClick={() => iniciarMudancaEstado(r, true)} disabled={isLoading("adminUsers", r.id)}>Reativar</Button>
                   ) : (
-                    <Button size="sm" variant="outline" className="min-h-[44px]" onClick={() => iniciarMudancaEstado(r, false)}>Desativar</Button>
+                    <Button size="sm" variant="outline" className="min-h-[44px]" onClick={() => iniciarMudancaEstado(r, false)} disabled={isLoading("adminUsers", r.id)}>Desativar</Button>
                   )}
                 </div>
               ) : null
             ) },
           ]}
-          linhas={db.adminUsers}
+          linhas={adminUsers}
         />
         <p className="mt-2 text-xs text-muted-foreground">
           Conta desativada não inicia nova sessão. A própria conta não se desativa; desativar conta de topo exige aprovação conjunta de duas contas de topo.
@@ -234,7 +230,7 @@ function AdministradoresAdmin() {
                 />
               </Field>
               {papelDeTopo && (
-                <TwoPersonApproval admins={db.adminUsers} aprovador1={aprovador1} aprovador2={aprovador2} onChange={(a1, a2) => { setAprovador1(a1); setAprovador2(a2); }} />
+                <TwoPersonApproval admins={adminUsers} aprovador1={aprovador1} aprovador2={aprovador2} onChange={(a1, a2) => { setAprovador1(a1); setAprovador2(a2); }} />
               )}
               {!papelDeTopo && (
                 <ToggleDeclaracao
@@ -244,7 +240,7 @@ function AdministradoresAdmin() {
                   texto="Contas de topo têm segundo fator obrigatório por padrão. Recomendado para todos os papéis."
                 />
               )}
-              <Button onClick={criar} disabled={precisaAprovacao && !aprovacaoOk}>
+              <Button onClick={criar} disabled={precisaAprovacao && !aprovacaoOk || isLoading("adminUsers")}>
                 {precisaAprovacao ? "Criar com aprovação conjunta" : "Criar conta"}
               </Button>
               {precisaAprovacao && !aprovacaoOk && (
@@ -294,7 +290,7 @@ function AdministradoresAdmin() {
         actions={
           <div className="flex flex-col gap-2">
             <Button
-              disabled={!aprovacaoConjuntaValida(db.adminUsers.filter((a) => a.id !== estadoAlvo?.admin.id), aprovTopo1, aprovTopo2)}
+              disabled={!aprovacaoConjuntaValida(adminUsers.filter((a) => a.id !== estadoAlvo?.admin.id), aprovTopo1, aprovTopo2)}
               onClick={() => setTopoAberto(false)}
             >
               Continuar para o motivo
@@ -304,7 +300,7 @@ function AdministradoresAdmin() {
         }
       >
         <TwoPersonApproval
-          admins={db.adminUsers.filter((a) => a.id !== estadoAlvo?.admin.id)}
+          admins={adminUsers.filter((a) => a.id !== estadoAlvo?.admin.id)}
           aprovador1={aprovTopo1}
           aprovador2={aprovTopo2}
           onChange={(a1, a2) => { setAprovTopo1(a1); setAprovTopo2(a2); }}

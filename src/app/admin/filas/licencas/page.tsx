@@ -9,7 +9,7 @@ import { AdminGuard, gravarTrilha, rotuloAutor, RodapeInterdicoes, useAdminAtual
 import { AdminTable } from "@/app/admin/_admin/admin-table";
 import { GuardedQueueCard } from "@/app/admin/_admin/guarded-queue-card";
 import { FixedNotice, ScreenTitle, toast, Caption } from "@/components/kit";
-import { useApp } from "@/lib/store";
+import { useApp, useCollection, useFilaLicencasMutations } from "@/lib/store";
 import { K } from "@/lib/constants";
 import { dataHoraBR } from "@/lib/utils";
 import { cat } from "@/lib/catalog";
@@ -23,21 +23,20 @@ const MOTIVOS_REJEICAO: MotivoOpcao[] = [
 ];
 
 function FilaLicencas() {
-  const db = useApp((s) => s.db);
-  const add = useApp((s) => s.add);
-  const update = useApp((s) => s.update);
+  const itens = useCollection("filaLicencas");
+  const { update, isLoading } = useFilaLicencasMutations();
   const admin = useAdminAtual();
   const autor = rotuloAutor(admin);
+  const db = useApp((s) => s.db);
 
-  const itens = db.filaLicencas;
   const nomeProfissional = (id: string) => db.profissionais.find((p) => p.id === id)?.nomeExibicao ?? "—";
 
-  const conferir = (itemId: string) => {
+  const conferir = async (itemId: string) => {
     const item = itens.find((i) => i.id === itemId);
     if (!item || !admin) return;
-    update("filaLicencas", itemId, { estado: "conferida" });
+    await update(itemId, { estado: "conferida" });
     gravarTrilha(
-      add,
+      update,
       autor,
       `Licença ${item.servico} — ${nomeProfissional(item.profissionalId)}`,
       item.estado,
@@ -47,14 +46,14 @@ function FilaLicencas() {
     toast.sucesso("Licença conferida. Serviço regulado liberado no perfil.");
   };
 
-  const rejeitar = (itemId: string, motivo: string, justificativa: string) => {
+  const rejeitar = async (itemId: string, motivo: string, justificativa: string) => {
     const item = itens.find((i) => i.id === itemId);
     if (!item || !admin) return;
     const rotuloMotivo = MOTIVOS_REJEICAO.find((m) => m.value === motivo)?.label ?? motivo;
     const motivoCompleto = justificativa ? `${rotuloMotivo} — ${justificativa}` : rotuloMotivo;
-    update("filaLicencas", itemId, { estado: "rejeitada", motivoRejeicao: motivoCompleto });
+    await update(itemId, { estado: "rejeitada", motivoRejeicao: motivoCompleto });
     gravarTrilha(
-      add,
+      update,
       autor,
       `Licença ${item.servico} — ${nomeProfissional(item.profissionalId)}`,
       item.estado,
@@ -64,12 +63,12 @@ function FilaLicencas() {
     toast.erro("Rejeição registrada com motivo específico. A profissional pode reenviar.");
   };
 
-  const reenviar = (itemId: string) => {
+  const reenviar = async (itemId: string) => {
     const item = itens.find((i) => i.id === itemId);
     if (!item) return;
-    update("filaLicencas", itemId, { estado: "em_analise", motivoRejeicao: undefined, enviadoEm: new Date().toISOString() });
+    await update(itemId, { estado: "em_analise", motivoRejeicao: undefined, enviadoEm: new Date().toISOString() });
     gravarTrilha(
-      add,
+      update,
       autor,
       `Licença ${item.servico} — ${nomeProfissional(item.profissionalId)} (reenvio)`,
       "rejeitada",
@@ -115,6 +114,7 @@ function FilaLicencas() {
                 onConferir={() => conferir(item.id)}
                 onRejeitar={(motivo, just) => rejeitar(item.id, motivo, just)}
                 onReenvio={() => reenviar(item.id)}
+                disabled={isLoading(item.id)}
               />
             );
           })

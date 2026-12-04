@@ -9,7 +9,7 @@ import { AdminGuard, gravarTrilha, rotuloAutor, RodapeInterdicoes, useAdminAtual
 import { AdminTable } from "@/app/admin/_admin/admin-table";
 import { MotiveRequiredSelect, type MotivoOpcao } from "@/app/admin/_admin/motive-required-select";
 import { Badge, Button, Card, EmptyState, FixedNotice, ScreenTitle, SectionTitle, toast, Caption } from "@/components/kit";
-import { useApp, nomeUsuario } from "@/lib/store";
+import { useApp, useCollection, useApiMutations, nomeUsuario } from "@/lib/store";
 import { dataHoraBR } from "@/lib/utils";
 import type { Avaliacao, Recomendacao } from "@/lib/types";
 
@@ -22,21 +22,22 @@ const MOTIVOS_MODERACAO: MotivoOpcao[] = [
 ];
 
 function ModAvaliacoes() {
-  const db = useApp((s) => s.db);
-  const add = useApp((s) => s.add);
-  const update = useApp((s) => s.update);
+  const avaliacoes = useCollection("avaliacoes");
+  const recomendacoes = useCollection("recomendacoes");
+  const { update, isLoading } = useApiMutations();
   const admin = useAdminAtual();
   const autor = rotuloAutor(admin);
+  const db = useApp((s) => s.db);
 
   const [alvoAvaliacao, setAlvoAvaliacao] = React.useState<Avaliacao | null>(null);
   const [alvoRecomendacao, setAlvoRecomendacao] = React.useState<Recomendacao | null>(null);
 
-  const removerAvaliacao = (av: Avaliacao, motivo: string, just: string) => {
+  const removerAvaliacao = async (av: Avaliacao, motivo: string, just: string) => {
     const rotulo = MOTIVOS_MODERACAO.find((m) => m.value === motivo)?.label ?? motivo;
     const motivoCompleto = just ? `${rotulo} — ${just}` : rotulo;
-    update("avaliacoes", av.id, { moderada: true, motivoModeracao: motivoCompleto });
+    await update("avaliacoes", av.id, { moderada: true, motivoModeracao: motivoCompleto });
     gravarTrilha(
-      add,
+      update,
       autor,
       `Avaliação ${av.id} (${nomeUsuario(av.autorId)} → ${nomeUsuario(av.alvoId)})`,
       "publicada",
@@ -46,12 +47,12 @@ function ModAvaliacoes() {
     toast.erro("Avaliação removida com motivo tipificado. Registro na trilha imutável.");
   };
 
-  const removerRecomendacao = (rc: Recomendacao, motivo: string, just: string) => {
+  const removerRecomendacao = async (rc: Recomendacao, motivo: string, just: string) => {
     const rotulo = MOTIVOS_MODERACAO.find((m) => m.value === motivo)?.label ?? motivo;
     const motivoCompleto = just ? `${rotulo} — ${just}` : rotulo;
-    update("recomendacoes", rc.id, { revogada: true, publicada: false });
+    await update("recomendacoes", rc.id, { revogada: true, publicada: false });
     gravarTrilha(
-      add,
+      update,
       autor,
       `Recomendação ${rc.id} (${nomeUsuario(rc.autorId)} → ${nomeUsuario(rc.profissionalId)})`,
       "publicada",
@@ -78,8 +79,8 @@ function ModAvaliacoes() {
       <section aria-label="Avaliações">
         <SectionTitle className="mb-3">Avaliações</SectionTitle>
         <div className="grid gap-4">
-          {db.avaliacoes.length === 0 && <p className="text-sm text-muted-foreground">Nenhuma avaliação registrada.</p>}
-          {db.avaliacoes.map((av) => (
+          {avaliacoes.length === 0 && <p className="text-sm text-muted-foreground">Nenhuma avaliação registrada.</p>}
+          {avaliacoes.map((av) => (
             <Card key={av.id}>
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -103,7 +104,7 @@ function ModAvaliacoes() {
                   </p>
                 )}
                 {!av.moderada && (
-                  <Button variant="danger" onClick={() => setAlvoAvaliacao(av)}>
+                  <Button variant="danger" onClick={() => setAlvoAvaliacao(av)} disabled={isLoading("avaliacoes", av.id)}>
                     Remover com motivo tipificado
                   </Button>
                 )}
@@ -115,14 +116,14 @@ function ModAvaliacoes() {
 
       <section aria-label="Recomendações">
         <SectionTitle className="mb-3">Recomendações</SectionTitle>
-        {db.recomendacoes.length === 0 ? (
+        {recomendacoes.length === 0 ? (
           <EmptyState
             titulo="Nenhuma recomendação registrada"
             texto="Recomendações entre usuárias aparecem aqui quando existirem, com o mesmo rito de motivos tipificados."
           />
         ) : (
           <div className="grid gap-4">
-            {db.recomendacoes.map((rc) => (
+            {recomendacoes.map((rc) => (
               <Card key={rc.id}>
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -134,7 +135,7 @@ function ModAvaliacoes() {
                   <p className="text-sm text-muted-foreground">Etiquetas: {rc.etiquetas.join(", ") || "—"}</p>
                   <p className="text-sm">&ldquo;{rc.texto}&rdquo;</p>
                   {!rc.revogada && (
-                    <Button variant="danger" onClick={() => setAlvoRecomendacao(rc)}>
+                    <Button variant="danger" onClick={() => setAlvoRecomendacao(rc)} disabled={isLoading("recomendacoes", rc.id)}>
                       Revogar com motivo tipificado
                     </Button>
                   )}
