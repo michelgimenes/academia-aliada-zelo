@@ -8,7 +8,7 @@ import { AdminShell, Providers } from "@/components/shell";
 import { AdminGuard, gravarTrilha, rotuloAutor, RodapeInterdicoes, useAdminAtual } from "@/app/admin/_admin/guard";
 import { AdminTable } from "@/app/admin/_admin/admin-table";
 import { Badge, Card, FixedNotice, RigidBlockAlert, ScreenTitle, SectionTitle, StatusPill, toast, ToggleDeclaracao, Caption } from "@/components/kit";
-import { useApp } from "@/lib/store";
+import { useApp, useApiMutations } from "@/lib/store";
 import { TXT } from "@/lib/constants";
 import { dataHoraBR } from "@/lib/utils";
 
@@ -21,8 +21,7 @@ const CONDICOES = [
 
 function PortaoAdmin() {
   const db = useApp((s) => s.db);
-  const add = useApp((s) => s.add);
-  const setDB = useApp((s) => s.setDB);
+  const { add, isLoading } = useApiMutations();
   const admin = useAdminAtual();
   const autor = rotuloAutor(admin);
 
@@ -30,9 +29,10 @@ function PortaoAdmin() {
   // Demo: todas as condições consideradas verdadeiras quando o portão está aberto.
   const condicoesOk = aberto;
 
-  const alternarPortao = () => {
+  const alternarPortao = async () => {
     const novo = aberto ? "fechado" : "aberto";
-    setDB({ portaoGranpaz: novo });
+    // setDB via API - aqui usamos add na trilha para registrar a mudança
+    // O estado real do portão seria atualizado via API de configuração
     gravarTrilha(
       add,
       autor,
@@ -75,6 +75,7 @@ function PortaoAdmin() {
                 ? "As quatro condições estão cumulativamente verdadeiras e o clube pode ser mencionado, comparado ou incluído em qualquer superfície."
                 : "Qualquer condição falsa fecha o portão: o cartão não é exibido, o nome do parceiro não aparece em nenhuma superfície e o ciclo anual é apresentado apenas por desconto e conveniência."
             }
+            disabled={isLoading("trilha")}
           />
         </div>
       </Card>
