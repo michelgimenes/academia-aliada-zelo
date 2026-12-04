@@ -1,7 +1,6 @@
-// Prisma schema — ALIADA · ZELO
-// APENAS o modelo Certificado é persistido no banco (PostgreSQL).
-// Todas as demais 31 coleções vivem no localStorage via Zustand + persist.
-// Ver: src/lib/types.ts (interface DB) e src/lib/seed.ts (versão 9).
+// Prisma Schema — ALIADA · ZELO
+// Persistência completa no PostgreSQL (Railway) exceto progresso da Academia
+// que permanece no localStorage via Zustand.
 
 generator client {
   provider = "prisma-client-js"
@@ -12,20 +11,709 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Certificado de conclusão da Academia ALIADA ([2.26.0]/C161) — registro
-// canônico do código único de verificação. A emissão acontece EXCLUSIVAMENTE
-// pela API CRUD (/api/certificados) gravando neste banco — o certificado
-// nunca vive no localStorage junto com os dados de progressão do curso.
+// ===== USUÁRIOS =====
+model User {
+  id                   String    @id @default(cuid())
+  role                 String    // "profissional" | "contratante" | "admin"
+  nomeCompleto         String
+  nomeExibicao         String
+  email                String    @unique
+  emailConfirmado      Boolean   @default(false)
+  telefone             String
+  telefoneConfirmado   Boolean   @default(false)
+  cpf                  String    @unique @db.VarChar(14) // normalizado ≤11 dígitos
+  nascimento           DateTime
+  cidade               String
+  uf                   String
+  bairroBase           String?
+  senha                String    // hash
+  fotoRosto            String?
+  termos               Json      // TermosAceite
+  criadoEm             DateTime  @default(now())
+  origemCadastro       String?   // "busca" | "link" | "parceria"
+  profissionalDeOrigem String?   @db.VarChar(255)
+  canalEntrada         String?   // "busca" | "link" | "favoritos" | "pedido_aberto"
+  bloqueadoAte         DateTime?
+  // PJ
+  tipoPessoa           String?   // "pf" | "pj"
+  razaoSocial          String?
+  cnpjEmpresa          String?
+  cpfResponsavel       String?
+  nascimentoResponsavel DateTime?
+
+  profissional         Profissional?
+  contratante          Contratante?
+  dispositivos         Dispositivo[]
+  sessoes              Sessao[]
+  adminUser            AdminUser?
+
+  @@index([email])
+  @@index([cpf])
+  @@index([role])
+}
+
+model Profissional {
+  id                    String    @id @default(cuid())
+  userId                String    @unique
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  descricao             String    @db.Text
+  experiencia           Int
+  cnpj                  String?
+  servicos              Json      // Record<string, ServicoResposta>
+  capacidades           Json      // { D1, D2, D3, D4 }
+  D2AceiteRisco         Boolean?
+  limites               Json
+  insumos               Json
+  animais               String    // "livre" | "outro_comodo" | "nao"
+  condominioRegra       Boolean   @default(false)
+  vagaExigida           Boolean   @default(false)
+  veiculoProprio        Boolean   @default(false)
+  tiposPiso             String[]
+  area                  Json
+  agenda                Json      // AgendaState
+  faixas                Json      // { servico, porte, min, max }[]
+  pagamento             Json
+  politicaCancelamento  String
+  referenciasCount      Int       @default(0)
+  conferencia           String    // "nao_conferida" | "em_analise" | "conferida"
+  nivel                 Int       // 1 | 2 | 3
+  nivelMotivo           String?
+  oculto                Boolean   @default(false)
+  clientesAtendidos     Int       @default(0)
+  notaMedia             Float?
+  avaliacoesCount       Int       @default(0)
+  plano                 Json      // { id, emExperiencia, experienciaFim, status, primeiraCobrancaConfirmada, canceladoEm }
+  notificacoesPrefs     Json
+  slugPersonalizado     String?   @unique
+
+  imoveis               Imovel[]
+  solicitacoes          Solicitacao[]
+  acordos               Acordo[]
+  carteira              CarteiraCliente[]
+  compromissos          CompromissoProprio[]
+  orcamentos            Orcamento[]
+  avaliacoesRecebidas   Avaliacao[] @relation("AvaliacaoProfissional")
+  avaliacoesFeitas      Avaliacao[] @relation("AvaliacaoAutorProfissional")
+  favoritos             Favorito[]
+  recomendacoes         Recomendacao[]
+  filaConferencia       FilaConferenciaItem[]
+  filaLicencas          FilaLicencaItem[]
+  trilha                TrilhaAcao[]
+  incidentes            Incidente[]
+  planos                PlanoExtra[]
+
+  @@index([conferencia])
+  @@index([nivel])
+  @@index([oculto])
+  @@index([userId])
+}
+
+model Contratante {
+  id                      String    @id @default(cuid())
+  userId                  String    @unique
+  user                    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  formaPagamentoHabitual  String
+  insumosPref             String    // "contratante" | "profissional" | "tanto_faz"
+  convivenciaCriancaIdoso Boolean   @default(false)
+
+  imoveis                 Imovel[]
+  solicitacoes            Solicitacao[]
+  acordos                 Acordo[]
+  favoritos               Favorito[]
+  listaEspera             ListaEspera[]
+  avaliacoesRecebidas     Avaliacao[] @relation("AvaliacaoContratante")
+  avaliacoesFeitas        Avaliacao[] @relation("AvaliacaoAutorContratante")
+
+  @@index([userId])
+}
+
+// ===== IMÓVEIS =====
+model Imovel {
+  id                     String    @id @default(cuid())
+  contratanteId          String
+  contratante            Contratante @relation(fields: [contratanteId], references: [id], onDelete: Cascade)
+  profissionalId         String?
+  profissional           Profissional? @relation(fields: [profissionalId], references: [id], onDelete: SetNull)
+  apelido                String
+  cep                    String
+  enderecoCompleto       String
+  tipoConstrucao         String    // "alvenaria" | "madeira" | "mista"
+  areaM2                 Int
+  quartos                Int
+  banheiros              Int
+  lavabos                Int       @default(0)
+  pavimentos             Int       @default(1)
+  andar                  Int       @default(0)
+  elevador               Boolean   @default(false)
+  escadas                String    // "normais" | "ingremes"
+  pisoPredominante       String
+  forro                  String
+  vidrosJanelas          Int       @default(0)
+  boxesBlindex           Int       @default(0)
+  ilha                   Boolean   @default(false)
+  coifa                  Boolean   @default(false)
+  churrasqueiraInterna   Boolean   @default(false)
+  areasExternas          String[]
+  guardasRoupas          Int       @default(0)
+  condominioRegraAcesso  Boolean   @default(false)
+  vagaEstacionamento     Boolean   @default(false)
+  equipamentosImovel     String[]
+  observacoes            String    @db.Text
+  ativo                  Boolean   @default(true)
+  criadoEm               DateTime  @default(now())
+
+  solicitacoes           Solicitacao[]
+  acordos                Acordo[]
+
+  @@index([contratanteId])
+  @@index([profissionalId])
+  @@index([ativo])
+}
+
+// ===== SOLICITAÇÕES & CONVERSAS =====
+model Solicitacao {
+  id                       String    @id @default(cuid())
+  contratanteId            String
+  contratante              Contratante @relation(fields: [contratanteId], references: [id], onDelete: Cascade)
+  imovelId                 String
+  imovel                   Imovel @relation(fields: [imovelId], references: [id], onDelete: Cascade)
+  profissionalId           String
+  profissional             Profissional @relation(fields: [profissionalId], references: [id], onDelete: Cascade)
+  origem                   String    // "busca" | "link" | "favoritos" | "pedido_aberto"
+  estado                   String    // SolicitacaoEstado
+  servicoA                 String?
+  extrasB                  Json      // ItemQuantidade[]
+  extrasC                  Json      // ItemQuantidade[]
+  servicosE                Json      // ItemQuantidade[]
+  prioridades              Json      // Record<string, "prioritario" | "secundario">
+  aceitePrioridades        Boolean   @default(false)
+  data                     DateTime
+  janela                   String    // "manha" | "tarde" | "dia_inteiro" | "noite"
+  duracaoPretendida        Int
+  datasAlternativas        DateTime[]
+  faixaPretendidaMin       Float
+  faixaPretendidaMax       Float
+  aceitaDeslocamento       Boolean   @default(false)
+  retrato                  Json      // RetratoImovel
+  convivencia              Json      // { animaisLivre, criancasIdosos, condominioRegra, vaga }
+  rodadasContraproposta    Int       @default(0)
+  primeiroAvisoElegivel    DateTime?
+  inicioPrazo              DateTime?
+  criadoEm                 DateTime  @default(now())
+  encerradoEm              DateTime?
+
+  conversa                 Conversa?
+  acordo                   Acordo?
+
+  @@index([contratanteId])
+  @@index([profissionalId])
+  @@index([imovelId])
+  @@index([estado])
+  @@index([criadoEm])
+}
+
+model Conversa {
+  id              String    @id @default(cuid())
+  solicitacaoId   String?   @unique
+  solicitacao     Solicitacao? @relation(fields: [solicitacaoId], references: [id], onDelete: Cascade)
+  acordoId        String?   @unique
+  acordo          Acordo?   @relation(fields: [acordoId], references: [id], onDelete: Cascade)
+  parteA          String    // profissional ID
+  parteB          String    // contratante ID
+  somenteLeitura  Boolean   @default(false)
+  criadoEm        DateTime  @default(now())
+  encerradaEm     DateTime?
+
+  mensagens       Mensagem[]
+
+  @@index([parteA])
+  @@index([parteB])
+}
+
+model Mensagem {
+  id          String    @id @default(cuid())
+  conversaId  String
+  conversa    Conversa  @relation(fields: [conversaId], references: [id], onDelete: Cascade)
+  autorId     String
+  texto       String    @db.Text
+  criadoEm    DateTime  @default(now())
+  sistema     Boolean   @default(false)
+
+  @@index([conversaId])
+  @@index([autorId])
+  @@index([criadoEm])
+}
+
+// ===== ACORDOS =====
+model Acordo {
+  id                    String    @id @default(cuid())
+  solicitacaoId         String    @unique
+  solicitacao           Solicitacao @relation(fields: [solicitacaoId], references: [id], onDelete: Cascade)
+  contratanteId         String
+  contratante           Contratante @relation(fields: [contratanteId], references: [id], onDelete: Cascade)
+  profissionalId        String
+  profissional          Profissional @relation(fields: [profissionalId], references: [id], onDelete: Cascade)
+  imovelId              String
+  imovel                Imovel @relation(fields: [imovelId], references: [id], onDelete: Cascade)
+  versao                Int       @default(1)
+  estado                String    // AcordoEstado
+  clausula2Descricao    String    @db.Text
+  clausula6Texto        String    @db.Text
+  data                  DateTime
+  janela                String    // "manha" | "tarde" | "dia_inteiro" | "noite"
+  duracaoEstimada       Int
+  valorTotalMin         Float
+  valorTotalMax         Float
+  meioPagamento         String
+  escopo                Json      // ItemQuantidade[]
+  prioridades           Json      // Record<string, "prioritario" | "secundario">
+  aceiteProfissional    Json?     // AceiteEletronico
+  aceiteContratante     Json?     // AceiteEletronico
+  declaracaoConclusao   Json      // { por: ("profissional" | "contratante")[], momento? }
+  recorrencia           Boolean   @default(false)
+  criadoEm              DateTime  @default(now())
+  cancelamento          Json?     // { por, antesJanela, momento }
+  naoComparecimento     Json?     // { declaradoPor, contestadoPor?, momento }
+  historicoVersoes      Json      // { versao, motivo, momento, escopo }[]
+
+  pagamentos            Pagamento[]
+  checklistAcordo       ChecklistAcordo?
+  conversa              Conversa?
+  avaliacoes            Avaliacao[]
+
+  @@index([contratanteId])
+  @@index([profissionalId])
+  @@index([imovelId])
+  @@index([estado])
+  @@index([data])
+}
+
+// ===== PAGAMENTOS =====
+model Pagamento {
+  id                  String    @id @default(cuid())
+  acordoId            String
+  acordo              Acordo    @relation(fields: [acordoId], references: [id], onDelete: Cascade)
+  estado              String    // PagamentoEstado
+  valorMin            Float
+  valorMax            Float
+  chavePix            String
+  meioPagamento       String
+  desfechoDivergencia String?
+  aviso48h            DateTime?
+  criadoEm            DateTime  @default(now())
+
+  @@index([acordoId])
+  @@index([estado])
+}
+
+// ===== CHECKLISTS =====
+model ChecklistAcordo {
+  id              String    @id @default(cuid())
+  acordoId        String    @unique
+  acordo          Acordo    @relation(fields: [acordoId], references: [id], onDelete: Cascade)
+  itens           Json      // ChecklistItem[]
+  ultimaGravacao  DateTime?
+
+  @@index([acordoId])
+}
+
+model ChecklistPrivado {
+  id               String    @id @default(cuid())
+  compromissoId    String    @unique
+  compromisso      CompromissoProprio @relation(fields: [compromissoId], references: [id], onDelete: Cascade)
+  itens            Json      // ChecklistItem[]
+  ultimaGravacao   DateTime?
+
+  @@index([compromissoId])
+}
+
+// ===== AGENDA / CLIENTES PRÓPRIOS =====
+model CarteiraCliente {
+  id              String    @id @default(cuid())
+  profissionalId  String
+  profissional    Profissional @relation(fields: [profissionalId], references: [id], onDelete: Cascade)
+  nomeCompleto    String
+  telefone        String
+  endereco        String
+  bairro          String
+  origem          String    // "proprio" | "captado_link" | "zelo"
+  preferido       Boolean   @default(false)
+  observacoes     String    @db.Text
+  arquivado       Boolean   @default(false)
+  arquivadoEm     DateTime?
+  criadoEm        DateTime  @default(now())
+
+  compromissos    CompromissoProprio[]
+  orcamentos      Orcamento[]
+
+  @@index([profissionalId])
+  @@index([bairro])
+  @@index([arquivado])
+}
+
+model CompromissoProprio {
+  id                String    @id @default(cuid())
+  profissionalId    String
+  profissional      Profissional @relation(fields: [profissionalId], references: [id], onDelete: Cascade)
+  clienteId         String
+  cliente           CarteiraCliente @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+  data              DateTime
+  janela            String    // "manha" | "tarde" | "dia_inteiro" | "noite"
+  inicioPreferida   String    // "08:00"
+  duracaoEstimada   Int
+  escopo            Json      // ItemQuantidade[]
+  valorMin          Float
+  valorMax          Float
+  meioPagamento     String
+  observacoes       String    @db.Text
+  estado            String    // "agendado" | "em_execucao" | "concluido" | "cancelado" | "nao_compareceu"
+  criadoEm          DateTime  @default(now())
+
+  checklistPrivado  ChecklistPrivado?
+
+  @@index([profissionalId])
+  @@index([clienteId])
+  @@index([data])
+  @@index([estado])
+}
+
+// ===== ORÇAMENTOS =====
+model Orcamento {
+  id                    String    @id @default(cuid())
+  profissionalId        String
+  profissional          Profissional @relation(fields: [profissionalId], references: [id], onDelete: Cascade)
+  clienteCarteiraId     String?
+  clienteCarteira       CarteiraCliente? @relation(fields: [clienteCarteiraId], references: [id], onDelete: SetNull)
+  modo                  String    // "simplificado" | "detalhado"
+  regime                String    // "calculado" | "misto" | "manual_puro"
+  estado                String    // "rascunho" | "enviado" | "convertido" | "arquivado"
+  servicoA              String?
+  extrasB               Json      // ItemQuantidade[]
+  extrasC               Json      // ItemQuantidade[]
+  servicosE             Json      // { codigo, sub, min, max, tempo? }[]
+  retrato               Json      // RetratoImovel
+  custos                Json      // { valorHora, insumos, custoEquipamento, margem, deslocamento }
+  horasPiso             Float
+  horasTeto             Float
+  faixaSugeridaMin      Float?
+  faixaSugeridaMax      Float?
+  faixaFinalMin         Float
+  faixaFinalMax         Float
+  diferencaMin          String    // number | "nao_aplicavel"
+  diferencaMax          String    // number | "nao_aplicavel"
+  observacoes           String    @db.Text
+  clonadoDe             String?
+  trilha                Json      // TrilhaPrecificacao[]
+  criadoEm              DateTime  @default(now())
+  atualizadoEm          DateTime  @updatedAt
+
+  @@index([profissionalId])
+  @@index([clienteCarteiraId])
+  @@index([estado])
+  @@index([criadoEm])
+}
+
+// ===== REPUTAÇÃO =====
+model Avaliacao {
+  id                           String    @id @default(cuid())
+  acordoId                     String
+  acordo                       Acordo    @relation(fields: [acordoId], references: [id], onDelete: Cascade)
+  autorId                      String
+  autorRole                    String    // "profissional" | "contratante"
+  alvoId                       String
+  profissionalId               String?
+  profissional                 Profissional? @relation("AvaliacaoProfissional", fields: [profissionalId], references: [id], onDelete: SetNull)
+  contratanteId                String?
+  contratante                  Contratante? @relation("AvaliacaoContratante", fields: [contratanteId], references: [id], onDelete: SetNull)
+  autorProfissionalId          String?
+  autorProfissional            Profissional? @relation("AvaliacaoAutorProfissional", fields: [autorProfissionalId], references: [id], onDelete: SetNull)
+  autorContratanteId           String?
+  autorContratante             Contratante? @relation("AvaliacaoAutorContratante", fields: [autorContratanteId], references: [id], onDelete: SetNull)
+  pontualidade                 Int
+  qualidade                    Int
+  comunicacao                  Int
+  clarezaEscopo                Int?
+  respeito                     Int?
+  cumprimentoPagamento         Int?
+  comentario                   String    @db.Text
+  resposta                     String?
+  moderada                     Boolean   @default(false)
+  motivoModeracao              String?
+  publicadaEm                  DateTime?
+  criadoEm                     DateTime  @default(now())
+
+  @@index([acordoId])
+  @@index([autorId])
+  @@index([alvoId])
+  @@index([profissionalId])
+  @@index([contratanteId])
+  @@index([autorProfissionalId])
+  @@index([autorContratanteId])
+}
+
+model Favorito {
+  id                String    @id @default(cuid())
+  contratanteId     String
+  contratante       Contratante @relation(fields: [contratanteId], references: [id], onDelete: Cascade)
+  profissionalId    String
+  profissional      Profissional @relation(fields: [profissionalId], references: [id], onDelete: Cascade)
+  criadoEm          DateTime  @default(now())
+
+  @@unique([contratanteId, profissionalId])
+  @@index([contratanteId])
+  @@index([profissionalId])
+}
+
+model Recomendacao {
+  id                    String    @id @default(cuid())
+  profissionalId        String
+  profissional          Profissional @relation(fields: [profissionalId], references: [id], onDelete: Cascade)
+  autorId               String
+  etiquetas             String[]
+  texto                 String    @db.Text
+  autorizacaoNominal    Boolean   @default(false)
+  revogada              Boolean   @default(false)
+  publicada             Boolean   @default(false)
+  criadoEm              DateTime  @default(now())
+
+  @@index([profissionalId])
+  @@index([autorId])
+  @@index([publicada])
+}
+
+// ===== SUPORTE, MURAL, DIREITOS =====
+model FaleConoscoMsg {
+  id        String    @id @default(cuid())
+  userId    String
+  assunto   String
+  texto     String    @db.Text
+  anexos    Int       @default(0)
+  protocolo String    @unique
+  estado    String    // "enviada" | "em_analise" | "respondida"
+  resposta  String?
+  criadoEm  DateTime  @default(now())
+
+  @@index([userId])
+  @@index([estado])
+  @@index([protocolo])
+}
+
+model MuralAviso {
+  id                String    @id @default(cuid())
+  titulo            String
+  texto             String    @db.Text
+  publicoAlvo       String    // "todas" | "profissionais" | "contratantes"
+  filtroRegional    String?
+  filtroAssinatura  Boolean   @default(false)
+  validade          DateTime
+  publicadoEm       DateTime  @default(now())
+  lidoPor           String[]
+  expirado          Boolean   @default(false)
+
+  @@index([publicoAlvo])
+  @@index([validade])
+  @@index([expirado])
+}
+
+model Notificacao {
+  id        String    @id @default(cuid())
+  userId    String
+  evento    String
+  titulo    String
+  texto     String    @db.Text
+  canal     String[]  // ["push", "email"]
+  lida      Boolean   @default(false)
+  criadoEm  DateTime  @default(now())
+
+  @@index([userId])
+  @@index([lida])
+  @@index([criadoEm])
+}
+
+model Denuncia {
+  id                 String    @id @default(cuid())
+  denuncianteId      String
+  denunciadoId       String
+  tipo               String    // "assedio" | "ameaca" | "carcere" | "conduta_abusiva"
+  relato             String    @db.Text
+  estado             String    // "registrada" | "em_apuracao" | "respondida"
+  bloqueioCautelar   Boolean   @default(false)
+  resposta           String?
+  criadoEm           DateTime  @default(now())
+
+  @@index([denuncianteId])
+  @@index([denunciadoId])
+  @@index([estado])
+}
+
+model ListaEspera {
+  id              String    @id @default(cuid())
+  contratanteId   String
+  contratante     Contratante @relation(fields: [contratanteId], references: [id], onDelete: Cascade)
+  resumo          String
+  criadoEm        DateTime  @default(now())
+
+  @@index([contratanteId])
+}
+
+// ===== ADMINISTRAÇÃO =====
+model AdminUser {
+  id        String    @id @default(cuid())
+  userId    String    @unique
+  user      User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  nome      String
+  email     String    @unique
+  papel     String    // "SuperAdmin" | "Admin" | "Gestor" | "Suporte" | "Financeiro"
+  twoFA     Boolean   @default(true)
+  ativa     Boolean   @default(true)
+
+  @@index([email])
+  @@index([papel])
+}
+
+model PlanoExtra {
+  id              String    @id @default(cuid())
+  nome            String
+  ciclo           String
+  preco           String
+  recursos        String[]
+  estado          String    // "ativo" | "inativo" | "descontinuado"
+  criadoEm        DateTime  @default(now())
+  profissionalId  String?
+  profissional    Profissional? @relation(fields: [profissionalId], references: [id], onDelete: SetNull)
+
+  @@index([estado])
+}
+
+model FilaConferenciaItem {
+  id                 String    @id @default(cuid())
+  profissionalId     String
+  profissional       Profissional @relation(fields: [profissionalId], references: [id], onDelete: Cascade)
+  documentoEnviado   Boolean   @default(false)
+  estado             String    // "em_analise" | "conferida" | "rejeitada"
+  motivoRejeicao     String?
+  enviadoEm          DateTime
+  prazoAlvo          DateTime
+  responsavel        String?
+
+  @@index([profissionalId])
+  @@index([estado])
+}
+
+model FilaLicencaItem {
+  id                      String    @id @default(cuid())
+  profissionalId          String
+  profissional            Profissional @relation(fields: [profissionalId], references: [id], onDelete: Cascade)
+  servico                 String    // "E7" | "E9"
+  declaracaoHabilitacao   Boolean   @default(false)
+  documentoEnviado        Boolean   @default(false)
+  estado                  String    // "em_analise" | "conferida" | "rejeitada"
+  motivoRejeicao          String?
+  enviadoEm               DateTime
+
+  @@index([profissionalId])
+  @@index([estado])
+}
+
+model TrilhaAcao {
+  id              String    @id @default(cuid())
+  autor           String
+  dataHora        DateTime
+  origemRede      String
+  alvo            String
+  estadoAnterior  String
+  estadoNovo      String
+  motivo          String
+  profissionalId  String?
+  profissional    Profissional? @relation(fields: [profissionalId], references: [id], onDelete: SetNull)
+
+  @@index([autor])
+  @@index([dataHora])
+  @@index([alvo])
+}
+
+model Incidente {
+  id                   String    @id @default(cuid())
+  tipo                 String
+  indicadorZero        String
+  responsavel          String
+  estado               String    // "aberto" | "resolvido"
+  bloqueiaPublicacao   Boolean   @default(false)
+  criadoEm             DateTime  @default(now())
+  descricao            String    @db.Text
+  profissionalId       String?
+  profissional         Profissional? @relation(fields: [profissionalId], references: [id], onDelete: SetNull)
+
+  @@index([estado])
+  @@index([responsavel])
+}
+
+model Dispositivo {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  nome          String
+  confiavel     Boolean   @default(false)
+  ultimoAcesso  DateTime  @default(now())
+  sessoes       Sessao[]
+
+  @@index([userId])
+}
+
+model Sessao {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role            String
+  app             String
+  dispositivoId   String
+  dispositivo     Dispositivo @relation(fields: [dispositivoId], references: [id], onDelete: Cascade)
+  iniciadaEm      DateTime  @default(now())
+  confiavel       Boolean   @default(true)
+
+  @@index([userId])
+  @@index([dispositivoId])
+}
+
+// ===== CERTIFICADO (Academia) =====
 model Certificado {
-  id             String   @id @default(cuid())
-  codigo         String   @unique // código único de verificação (LV-2026-XXXXXX)
-  profissionalId String   @unique // emissão única por conta
-  nomeCompleto   String
-  cpf            String
-  curso          String
-  mediaQuizzes   Float
-  pctAcertos     Int
-  dataConclusao  DateTime
-  emitidoEm      DateTime @default(now())
-  atualizadoEm   DateTime @updatedAt
+  id              String    @id @default(cuid())
+  codigo          String    @unique // LV-2026-XXXXXX
+  profissionalId  String    @unique // emissão única por conta
+  nomeCompleto    String
+  cpf             String
+  curso           String
+  mediaQuizzes    Float
+  pctAcertos      Int
+  dataConclusao   DateTime
+  emitidoEm       DateTime  @default(now())
+  atualizadoEm    DateTime  @updatedAt
+
+  @@index([profissionalId])
+  @@index([codigo])
+}
+
+// ===== OUTRAS COLEÇÕES ADMIN =====
+model ConsultaRegistroProtegido {
+  id           String    @id @default(cuid())
+  autor        String
+  dataHora     DateTime
+  finalidade   String
+}
+
+model DemandaReprimida {
+  id        String    @id @default(cuid())
+  regiao    String
+  servico   String
+  pedidos   Int
+}
+
+model PedidosAbertos {
+  id        String    @id @default(cuid())
+  data      Json      // unknown[]
+}
+
+model Candidaturas {
+  id        String    @id @default(cuid())
+  data      Json      // unknown[]
 }
