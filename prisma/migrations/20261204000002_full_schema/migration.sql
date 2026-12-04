@@ -1,3 +1,10 @@
+-- This migration transforms the existing schema to the full ALIADA·ZELO schema
+-- It drops the old template User/Post tables and creates the complete schema
+
+-- Drop old template tables first
+DROP TABLE IF EXISTS "Post" CASCADE;
+DROP TABLE IF EXISTS "User" CASCADE;
+
 -- CreateEnum
 CREATE TYPE "UserRole" AS ENUM ('profissional', 'contratante', 'admin');
 CREATE TYPE "SolicitacaoEstado" AS ENUM ('aberta', 'respondida', 'contraproposta', 'aceita', 'recusada', 'expirada', 'cancelada', 'convertida');
@@ -849,16 +856,16 @@ ALTER TABLE "PlanoExtra" ADD CONSTRAINT "PlanoExtra_profissionalId_fkey" FOREIGN
 ALTER TABLE "FilaConferenciaItem" ADD CONSTRAINT "FilaConferenciaItem_profissionalId_fkey" FOREIGN KEY ("profissionalId") REFERENCES "Profissional"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "FilaLicencaItem" ADD CONSTRAINT "FilaLicencaItem_profissionalId_fkey" FOREIGN KEY ("profissionalId") REFERENCES "Profissional"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "FilaLicencaItem" ADD CONSTRAINT "FilaLicencaItem_profissionalId_fkey" FOREIGN KEY ("profissionalId") REFERENCES "Profissional"("id") ON DELETE CASCADE ON UPDATE CASCADE.
 
 -- AddForeignKey
-ALTER TABLE "TrilhaAcao" ADD CONSTRAINT "TrilhaAcao_profissionalId_fkey" FOREIGN KEY ("profissionalId") REFERENCES "Profissional"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "TrilhaAcao" ADD CONSTRAINT "TrilhaAcao_profissionalId_fkey" FOREIGN KEY ("profissionalId") REFERENCES "Profissional"("id") ON DELETE SET NULL ON UPDATE CASCADE.
 
 -- AddForeignKey
-ALTER TABLE "Incidente" ADD CONSTRAINT "Incidente_profissionalId_fkey" FOREIGN KEY ("profissionalId") REFERENCES "Profissional"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "Incidente" ADD CONSTRAINT "Incidente_profissionalId_fkey" FOREIGN KEY ("profissionalId") REFERENCES "Profissional"("id") ON DELETE SET NULL ON UPDATE CASCADE.
 
 -- AddForeignKey
-ALTER TABLE "Dispositivo" ADD CONSTRAINT "Dispositivo_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Dispositivo" ADD CONSTRAINT "Dispositivo_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE.
 
 -- AddForeignKey
 ALTER TABLE "Sessao" ADD CONSTRAINT "Sessao_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
