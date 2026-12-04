@@ -26,30 +26,39 @@ async function fetchJson<T>(
   return response.json();
 }
 
+// Response types matching the API
+export interface PaginatedResponse<T> {
+  data: T[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+
 // Generic CRUD helpers
 export const api = {
-  // List with pagination
+  // List with pagination - API returns PaginatedResult directly
   list: <T>(endpoint: string, params?: Record<string, string>) => {
     const search = params ? `?${new URLSearchParams(params).toString()}` : "";
-    return fetchJson<{ data: T[]; total: number; page: number; pageSize: number; totalPages: number }>(`${endpoint}${search}`);
+    return fetchJson<PaginatedResponse<T>>(`${endpoint}${search}`);
   },
 
   // Get by ID
   get: <T>(endpoint: string, id: string) => fetchJson<T>(`${endpoint}/${id}`),
 
-  // Create
+  // Create - returns the created entity
   create: <T>(endpoint: string, data: unknown) => fetchJson<T>(endpoint, {
     method: "POST",
     body: JSON.stringify(data),
   }),
 
-  // Update
+  // Update - returns the updated entity
   update: <T>(endpoint: string, id: string, data: unknown) => fetchJson<T>(`${endpoint}/${id}`, {
     method: "PUT",
     body: JSON.stringify(data),
   }),
 
-  // Delete
+  // Delete - returns void (204)
   delete: (endpoint: string, id: string) => fetchJson<void>(`${endpoint}/${id}`, {
     method: "DELETE",
   }),
@@ -63,8 +72,10 @@ export const api = {
 
 // Specific API clients for each collection
 export const profissionaisApi = {
-  list: (params?: { page?: number; pageSize?: number; conferencia?: string; nivel?: number; oculto?: boolean; search?: string }) => 
-    api.list<ProfissionalApi>("/profissionais", params as any),
+  list: async (params?: { page?: number; pageSize?: number; conferencia?: string; nivel?: number; oculto?: boolean; search?: string }) => {
+    const resp = await api.list<ProfissionalApi>("/profissionais", params as any);
+    return resp.data;
+  },
   get: (id: string) => api.get<ProfissionalApi>("/profissionais", id),
   create: (data: any) => api.create<ProfissionalApi>("/profissionais", data),
   update: (id: string, data: any) => api.update<ProfissionalApi>("/profissionais", id, data),
@@ -72,8 +83,10 @@ export const profissionaisApi = {
 };
 
 export const contratantesApi = {
-  list: (params?: { page?: number; pageSize?: number }) => 
-    api.list<ContratanteApi>("/contratantes", params as any),
+  list: async (params?: { page?: number; pageSize?: number }) => {
+    const resp = await api.list<ContratanteApi>("/contratantes", params as any);
+    return resp.data;
+  },
   get: (id: string) => api.get<ContratanteApi>("/contratantes", id),
   create: (data: any) => api.create<ContratanteApi>("/contratantes", data),
   update: (id: string, data: any) => api.update<ContratanteApi>("/contratantes", id, data),
@@ -81,8 +94,10 @@ export const contratantesApi = {
 };
 
 export const imoveisApi = {
-  list: (params?: { page?: number; pageSize?: number; contratanteId?: string; profissionalId?: string; ativo?: boolean }) => 
-    api.list<ImovelApi>("/imoveis", params as any),
+  list: async (params?: { page?: number; pageSize?: number; contratanteId?: string; profissionalId?: string; ativo?: boolean }) => {
+    const resp = await api.list<ImovelApi>("/imoveis", params as any);
+    return resp.data;
+  },
   get: (id: string) => api.get<ImovelApi>("/imoveis", id),
   create: (data: any) => api.create<ImovelApi>("/imoveis", data),
   update: (id: string, data: any) => api.update<ImovelApi>("/imoveis", id, data),
@@ -90,8 +105,10 @@ export const imoveisApi = {
 };
 
 export const solicitacoesApi = {
-  list: (params?: { page?: number; pageSize?: number; contratanteId?: string; profissionalId?: string; imovelId?: string; estado?: string }) => 
-    api.list<SolicitacaoApi>("/solicitacoes", params as any),
+  list: async (params?: { page?: number; pageSize?: number; contratanteId?: string; profissionalId?: string; imovelId?: string; estado?: string }) => {
+    const resp = await api.list<SolicitacaoApi>("/solicitacoes", params as any);
+    return resp.data;
+  },
   get: (id: string) => api.get<SolicitacaoApi>("/solicitacoes", id),
   create: (data: any) => api.create<SolicitacaoApi>("/solicitacoes", data),
   update: (id: string, data: any) => api.update<SolicitacaoApi>("/solicitacoes", id, data),
@@ -99,29 +116,37 @@ export const solicitacoesApi = {
 };
 
 export const conversasApi = {
-  list: (params?: { page?: number; pageSize?: number; solicitacaoId?: string; acordoId?: string; parteA?: string; parteB?: string }) => 
-    api.list<ConversaApi>("/conversas", params as any),
+  list: async (params?: { page?: number; pageSize?: number; solicitacaoId?: string; acordoId?: string; parteA?: string; parteB?: string }) => {
+    const resp = await api.list<ConversaApi>("/conversas", params as any);
+    return resp.data;
+  },
   get: (id: string) => api.get<ConversaApi>("/conversas", id),
   create: (data: any) => api.create<ConversaApi>("/conversas", data),
   update: (id: string, data: any) => api.update<ConversaApi>("/conversas", id, data),
   delete: (id: string) => api.delete("/conversas", id),
   mensagens: {
-    list: (conversaId: string, params?: { page?: number; pageSize?: number }) => 
-      api.list<MensagemApi>(`/conversas/${conversaId}/mensagens`, params as any),
+    list: async (conversaId: string, params?: { page?: number; pageSize?: number }) => {
+      const resp = await api.list<MensagemApi>(`/conversas/${conversaId}/mensagens`, params as any);
+      return resp.data;
+    },
     create: (conversaId: string, data: any) => api.create<MensagemApi>(`/conversas/${conversaId}/mensagens`, data),
   },
 };
 
 export const acordosApi = {
-  list: (params?: { page?: number; pageSize?: number; contratanteId?: string; profissionalId?: string; imovelId?: string; estado?: string; solicitacaoId?: string }) => 
-    api.list<AcordoApi>("/acordos", params as any),
+  list: async (params?: { page?: number; pageSize?: number; contratanteId?: string; profissionalId?: string; imovelId?: string; estado?: string; solicitacaoId?: string }) => {
+    const resp = await api.list<AcordoApi>("/acordos", params as any);
+    return resp.data;
+  },
   get: (id: string) => api.get<AcordoApi>("/acordos", id),
   create: (data: any) => api.create<AcordoApi>("/acordos", data),
   update: (id: string, data: any) => api.update<AcordoApi>("/acordos", id, data),
   delete: (id: string) => api.delete("/acordos", id),
   pagamentos: {
-    list: (acordoId: string, params?: { page?: number; pageSize?: number }) => 
-      api.list<PagamentoApi>(`/acordos/${acordoId}/pagamentos`, params as any),
+    list: async (acordoId: string, params?: { page?: number; pageSize?: number }) => {
+      const resp = await api.list<PagamentoApi>(`/acordos/${acordoId}/pagamentos`, params as any);
+      return resp.data;
+    },
     create: (acordoId: string, data: any) => api.create<PagamentoApi>(`/acordos/${acordoId}/pagamentos`, data),
   },
   checklist: {
@@ -131,8 +156,10 @@ export const acordosApi = {
 };
 
 export const carteiraApi = {
-  list: (params?: { page?: number; pageSize?: number; profissionalId?: string; arquivado?: boolean }) => 
-    api.list<CarteiraClienteApi>("/carteira", params as any),
+  list: async (params?: { page?: number; pageSize?: number; profissionalId?: string; arquivado?: boolean }) => {
+    const resp = await api.list<CarteiraClienteApi>("/carteira", params as any);
+    return resp.data;
+  },
   get: (id: string) => api.get<CarteiraClienteApi>("/carteira", id),
   create: (data: any) => api.create<CarteiraClienteApi>("/carteira", data),
   update: (id: string, data: any) => api.update<CarteiraClienteApi>("/carteira", id, data),
@@ -140,8 +167,10 @@ export const carteiraApi = {
 };
 
 export const compromissosApi = {
-  list: (params?: { page?: number; pageSize?: number; profissionalId?: string; clienteId?: string; estado?: string }) => 
-    api.list<CompromissoProprioApi>("/compromissos", params as any),
+  list: async (params?: { page?: number; pageSize?: number; profissionalId?: string; clienteId?: string; estado?: string }) => {
+    const resp = await api.list<CompromissoProprioApi>("/compromissos", params as any);
+    return resp.data;
+  },
   get: (id: string) => api.get<CompromissoProprioApi>("/compromissos", id),
   create: (data: any) => api.create<CompromissoProprioApi>("/compromissos", data),
   update: (id: string, data: any) => api.update<CompromissoProprioApi>("/compromissos", id, data),
@@ -153,8 +182,10 @@ export const compromissosApi = {
 };
 
 export const orcamentosApi = {
-  list: (params?: { page?: number; pageSize?: number; profissionalId?: string; clienteCarteiraId?: string; estado?: string }) => 
-    api.list<OrcamentoApi>("/orcamentos", params as any),
+  list: async (params?: { page?: number; pageSize?: number; profissionalId?: string; clienteCarteiraId?: string; estado?: string }) => {
+    const resp = await api.list<OrcamentoApi>("/orcamentos", params as any);
+    return resp.data;
+  },
   get: (id: string) => api.get<OrcamentoApi>("/orcamentos", id),
   create: (data: any) => api.create<OrcamentoApi>("/orcamentos", data),
   update: (id: string, data: any) => api.update<OrcamentoApi>("/orcamentos", id, data),
@@ -162,8 +193,10 @@ export const orcamentosApi = {
 };
 
 export const avaliacoesApi = {
-  list: (params?: { page?: number; pageSize?: number; profissionalId?: string; contratanteId?: string; acordoId?: string; publicada?: boolean }) => 
-    api.list<AvaliacaoApi>("/avaliacoes", params as any),
+  list: async (params?: { page?: number; pageSize?: number; profissionalId?: string; contratanteId?: string; acordoId?: string; publicada?: boolean }) => {
+    const resp = await api.list<AvaliacaoApi>("/avaliacoes", params as any);
+    return resp.data;
+  },
   get: (id: string) => api.get<AvaliacaoApi>("/avaliacoes", id),
   create: (data: any) => api.create<AvaliacaoApi>("/avaliacoes", data),
   update: (id: string, data: any) => api.update<AvaliacaoApi>("/avaliacoes", id, data),
@@ -171,16 +204,20 @@ export const avaliacoesApi = {
 };
 
 export const favoritosApi = {
-  list: (params?: { page?: number; pageSize?: number; contratanteId?: string; profissionalId?: string }) => 
-    api.list<FavoritoApi>("/favoritos", params as any),
+  list: async (params?: { page?: number; pageSize?: number; contratanteId?: string; profissionalId?: string }) => {
+    const resp = await api.list<FavoritoApi>("/favoritos", params as any);
+    return resp.data;
+  },
   get: (id: string) => api.get<FavoritoApi>("/favoritos", id),
   create: (data: any) => api.create<FavoritoApi>("/favoritos", data),
   delete: (id: string) => api.delete("/favoritos", id),
 };
 
 export const recomendacoesApi = {
-  list: (params?: { page?: number; pageSize?: number; profissionalId?: string; autorId?: string; publicada?: boolean }) => 
-    api.list<RecomendacaoApi>("/recomendacoes", params as any),
+  list: async (params?: { page?: number; pageSize?: number; profissionalId?: string; autorId?: string; publicada?: boolean }) => {
+    const resp = await api.list<RecomendacaoApi>("/recomendacoes", params as any);
+    return resp.data;
+  },
   get: (id: string) => api.get<RecomendacaoApi>("/recomendacoes", id),
   create: (data: any) => api.create<RecomendacaoApi>("/recomendacoes", data),
   update: (id: string, data: any) => api.update<RecomendacaoApi>("/recomendacoes", id, data),
@@ -188,8 +225,10 @@ export const recomendacoesApi = {
 };
 
 export const notificacoesApi = {
-  list: (params?: { page?: number; pageSize?: number; userId?: string; lida?: boolean }) => 
-    api.list<NotificacaoApi>("/notificacoes", params as any),
+  list: async (params?: { page?: number; pageSize?: number; userId?: string; lida?: boolean }) => {
+    const resp = await api.list<NotificacaoApi>("/notificacoes", params as any);
+    return resp.data;
+  },
   get: (id: string) => api.get<NotificacaoApi>("/notificacoes", id),
   create: (data: any) => api.create<NotificacaoApi>("/notificacoes", data),
   update: (id: string, data: any) => api.update<NotificacaoApi>("/notificacoes", id, data),
@@ -198,8 +237,10 @@ export const notificacoesApi = {
 
 // Admin APIs
 export const filaConferenciaApi = {
-  list: (params?: { page?: number; pageSize?: number; profissionalId?: string; estado?: string }) => 
-    api.list<FilaConferenciaItemApi>("/admin/fila-conferencia", params as any),
+  list: async (params?: { page?: number; pageSize?: number; profissionalId?: string; estado?: string }) => {
+    const resp = await api.list<FilaConferenciaItemApi>("/admin/fila-conferencia", params as any);
+    return resp.data;
+  },
   get: (id: string) => api.get<FilaConferenciaItemApi>("/admin/fila-conferencia", id),
   update: (id: string, data: any) => api.update<FilaConferenciaItemApi>("/admin/fila-conferencia", id, data),
   aprovar: (id: string, responsavel: string) => api.action<any>("/admin/fila-conferencia", id, "aprovar", { responsavel }),
@@ -207,8 +248,10 @@ export const filaConferenciaApi = {
 };
 
 export const filaLicencaApi = {
-  list: (params?: { page?: number; pageSize?: number; profissionalId?: string; estado?: string }) => 
-    api.list<FilaLicencaItemApi>("/admin/fila-licenca", params as any),
+  list: async (params?: { page?: number; pageSize?: number; profissionalId?: string; estado?: string }) => {
+    const resp = await api.list<FilaLicencaItemApi>("/admin/fila-licenca", params as any);
+    return resp.data;
+  },
   get: (id: string) => api.get<FilaLicencaItemApi>("/admin/fila-licenca", id),
   update: (id: string, data: any) => api.update<FilaLicencaItemApi>("/admin/fila-licenca", id, data),
   aprovar: (id: string) => api.action<any>("/admin/fila-licenca", id, "aprovar"),
@@ -216,8 +259,10 @@ export const filaLicencaApi = {
 };
 
 export const incidentesApi = {
-  list: (params?: { page?: number; pageSize?: number; estado?: string; responsavel?: string; profissionalId?: string }) => 
-    api.list<IncidenteApi>("/admin/incidentes", params as any),
+  list: async (params?: { page?: number; pageSize?: number; estado?: string; responsavel?: string; profissionalId?: string }) => {
+    const resp = await api.list<IncidenteApi>("/admin/incidentes", params as any);
+    return resp.data;
+  },
   get: (id: string) => api.get<IncidenteApi>("/admin/incidentes", id),
   update: (id: string, data: any) => api.update<IncidenteApi>("/admin/incidentes", id, data),
   resolver: (id: string) => api.action<any>("/admin/incidentes", id, "resolver"),

@@ -6,9 +6,29 @@ import type { DB, User, Profissional, Contratante, Role, Sessao, AppId } from ".
 import { seedDB, DB_VERSION } from "./seed";
 import { nowISO, uid } from "./utils";
 import { K } from "./constants";
+import type { ProfissionalApi, ContratanteApi, ImovelApi, SolicitacaoApi, ConversaApi, MensagemApi, AcordoApi, PagamentoApi, CarteiraClienteApi, CompromissoProprioApi, OrcamentoApi, AvaliacaoApi, FavoritoApi, RecomendacaoApi, NotificacaoApi, FilaConferenciaItemApi, FilaLicencaItemApi, IncidenteApi } from "./api/client";
+import {
+  profissionaisApi,
+  contratantesApi,
+  imoveisApi,
+  solicitacoesApi,
+  conversasApi,
+  acordosApi,
+  carteiraApi,
+  compromissosApi,
+  orcamentosApi,
+  avaliacoesApi,
+  favoritosApi,
+  recomendacoesApi,
+  notificacoesApi,
+  filaConferenciaApi,
+  filaLicencaApi,
+  incidentesApi,
+} from "./api/client";
 
-export const COLLECTIONS = [
-  "users", "profissionais", "contratantes", "imoveis", "solicitacoes", "conversas",
+// Coleções que agora vivem no PostgreSQL (via API) — não mais no localStorage
+export const API_COLLECTIONS = [
+  "profissionais", "contratantes", "imoveis", "solicitacoes", "conversas",
   "acordos", "pagamentos", "checklistAcordo", "checklistPrivado", "carteira",
   "compromissos", "orcamentos", "avaliacoes", "favoritos", "recomendacoes",
   "faleConosco", "mural", "notificacoes", "denuncias", "listaEspera",
@@ -19,102 +39,346 @@ export const COLLECTIONS = [
   // banco, registrado pela API CRUD (/api/certificados); nunca no localStorage.
 ] as const;
 
-export type CollectionKey = (typeof COLLECTIONS)[number];
+export type ApiCollectionKey = (typeof API_COLLECTIONS)[number];
 
-interface AppState {
-  db: DB;
+// Estado que permanece no localStorage (sessão, auth, UI preferences)
+interface LocalState {
+  sessao: Sessao | null;
+  adminSessao: string | null;
+  // Preferências de UI que ficam no cliente
+  themePreference: "light" | "dark" | "system";
+  // Cache local para coleções API (para selectors síncronos)
+  // Preenchido sob demanda via loadCollection()
+  cache: {
+    profissionais: ProfissionalApi[];
+    contratantes: ContratanteApi[];
+    imoveis: ImovelApi[];
+    solicitacoes: SolicitacaoApi[];
+    conversas: ConversaApi[];
+    acordos: AcordoApi[];
+    pagamentos: PagamentoApi[];
+    carteira: CarteiraClienteApi[];
+    compromissos: CompromissoProprioApi[];
+    orcamentos: OrcamentoApi[];
+    avaliacoes: AvaliacaoApi[];
+    favoritos: FavoritoApi[];
+    recomendacoes: RecomendacaoApi[];
+    notificacoes: NotificacaoApi[];
+    filaConferencia: FilaConferenciaItemApi[];
+    filaLicenca: FilaLicencaItemApi[];
+    incidentes: IncidenteApi[];
+    users: User[];
+    // Coleções auxiliares para compatibilidade com getDB()
+    faleConosco: any[];
+    mural: any[];
+    denuncias: any[];
+    listaEspera: any[];
+    trilha: any[];
+    dispositivos: any[];
+  };
+  cacheLoaded: Partial<Record<ApiCollectionKey, boolean>>;
+}
+
+const emptyCache = {
+  profissionais: [],
+  contratantes: [],
+  imoveis: [],
+  solicitacoes: [],
+  conversas: [],
+  acordos: [],
+  pagamentos: [],
+  carteira: [],
+  compromissos: [],
+  orcamentos: [],
+  avaliacoes: [],
+  favoritos: [],
+  recomendacoes: [],
+  notificacoes: [],
+  filaConferencia: [],
+  filaLicenca: [],
+  incidentes: [],
+  users: [],
+  faleConosco: [],
+  mural: [],
+  denuncias: [],
+  listaEspera: [],
+  trilha: [],
+  dispositivos: [],
+};
+
+export interface AppState extends LocalState {
   _hydrated: boolean;
-  add: (k: CollectionKey, item: unknown) => string;
-  update: (k: CollectionKey, id: string, patch: Record<string, unknown>) => void;
-  updateWhere: (k: CollectionKey, pred: (item: Record<string, unknown>) => boolean, patch: Record<string, unknown>) => void;
-  remove: (k: CollectionKey, id: string) => void;
-  setDB: (patch: Partial<DB>) => void;
-  // sessão
+  // Sessão / Auth
   login: (userId: string, role: Role, app: AppId, confiavel?: boolean) => void;
   loginAdmin: (adminId: string) => void;
   logout: () => void;
+  // Cache management
+  loadCollection: <T extends ApiCollectionKey>(key: T) => Promise<void>;
+  getCached: <T extends ApiCollectionKey>(key: T) => LocalState["cache"][T];
+  invalidateCache: (key?: ApiCollectionKey) => void;
+  // Async CRUD via API
+  apiAdd: <T extends ApiCollectionKey>(key: T, item: unknown) => Promise<string>;
+  apiUpdate: <T extends ApiCollectionKey>(key: T, id: string, patch: Record<string, unknown>) => Promise<void>;
+  apiRemove: <T extends ApiCollectionKey>(key: T, id: string) => Promise<void>;
+  // Utilitários legados (para compatibilidade gradual)
+  add: (k: ApiCollectionKey, item: unknown) => string;
+  update: (k: ApiCollectionKey, id: string, patch: Record<string, unknown>) => void;
+  updateWhere: (k: ApiCollectionKey, pred: (item: Record<string, unknown>) => boolean, patch: Record<string, unknown>) => void;
+  remove: (k: ApiCollectionKey, id: string) => void;
+  setDB: (patch: Partial<DB>) => void;
   resetDemo: () => void;
   varrerExpiracoes: () => void;
   markHydrated: () => void;
+  // Theme
+  setThemePreference: (pref: "light" | "dark" | "system") => void;
 }
 
-const emptyDB: DB = {
-  version: DB_VERSION,
-  users: [], profissionais: [], contratantes: [], imoveis: [], solicitacoes: [],
-  conversas: [], acordos: [], pagamentos: [], checklistAcordo: [], checklistPrivado: [],
-  carteira: [], compromissos: [], orcamentos: [], avaliacoes: [], favoritos: [],
-  recomendacoes: [], faleConosco: [], mural: [], notificacoes: [], denuncias: [],
-  listaEspera: [], adminUsers: [], filaConferencia: [], filaLicencas: [], trilha: [],
-  incidentes: [], dispositivos: [], consultaRegistroProtegido: [], demandaReprimida: [],
-  pedidosAbertos: [], candidaturas: [], planos: [],
-  sessao: null, adminSessao: null,
-  portaoGranpaz: "aberto", coeficientesVersao: "COEF-2026-1", pesosVersao: "PESOS-2026-1",
+const initialLocalState: LocalState = {
+  sessao: null,
+  adminSessao: null,
+  themePreference: "system",
+  cache: emptyCache,
+  cacheLoaded: {},
 };
 
 export const useApp = create<AppState>()(
   persist(
     (set, get) => ({
-      db: emptyDB,
+      ...initialLocalState,
       _hydrated: false,
+
+      // Computed DB for backward compatibility — derived from cache
+      get db() {
+        const cache = get().cache;
+        return {
+          users: cache.users,
+          profissionais: cache.profissionais,
+          contratantes: cache.contratantes,
+          imoveis: cache.imoveis,
+          solicitacoes: cache.solicitacoes,
+          conversas: cache.conversas,
+          acordos: cache.acordos,
+          pagamentos: cache.pagamentos,
+          checklistAcordo: [],
+          checklistPrivado: [],
+          carteira: cache.carteira,
+          compromissos: cache.compromissos,
+          orcamentos: cache.orcamentos,
+          avaliacoes: cache.avaliacoes,
+          favoritos: cache.favoritos,
+          recomendacoes: cache.recomendacoes,
+          faleConosco: cache.faleConosco ?? [],
+          mural: cache.mural ?? [],
+          notificacoes: cache.notificacoes,
+          denuncias: cache.denuncias ?? [],
+          listaEspera: cache.listaEspera ?? [],
+          adminUsers: [],
+          filaConferencia: cache.filaConferencia,
+          filaLicencas: cache.filaLicenca,
+          trilha: cache.trilha ?? [],
+          incidentes: cache.incidentes,
+          dispositivos: cache.dispositivos ?? [],
+          consultaRegistroProtegido: [],
+          demandaReprimida: [],
+          pedidosAbertos: [],
+          candidaturas: [],
+          planos: [],
+          sessao: get().sessao,
+          adminSessao: get().adminSessao,
+          portaoGranpaz: "aberto",
+          coeficientesVersao: "COEF-2026-1",
+          pesosVersao: "PESOS-2026-1",
+        };
+      },
+
       markHydrated: () => set({ _hydrated: true }),
+
+      // ---------- Sessão / Auth (síncrono, localStorage) ----------
+      login: (userId, role, app, confiavel = true) => {
+        const state = get();
+        const disp = state.cache.users.flatMap(u => u.id === userId ? [] : []).find(() => false); // placeholder
+        // Dispositivos agora vêm da API; aqui só criamos a sessão local
+        const dispId = uid("disp");
+        const sessao: Sessao = { userId, role, app, dispositivoId: dispId, iniciadaEm: nowISO(), confiavel };
+        set({ sessao });
+      },
+
+      loginAdmin: (adminId) => set({ adminSessao: adminId }),
+
+      logout: () => set({ sessao: null, adminSessao: null }),
+
+      // ---------- Cache Management ----------
+      loadCollection: async (key) => {
+        const { cacheLoaded } = get();
+        if (cacheLoaded[key]) return;
+
+        try {
+          let data: any[] = [];
+          switch (key) {
+            case "profissionais": data = (await profissionaisApi.list()).data; break;
+            case "contratantes": data = (await contratantesApi.list()).data; break;
+            case "imoveis": data = (await imoveisApi.list()).data; break;
+            case "solicitacoes": data = (await solicitacoesApi.list()).data; break;
+            case "conversas": data = (await conversasApi.list()).data; break;
+            case "acordos": data = (await acordosApi.list()).data; break;
+            case "carteira": data = (await carteiraApi.list()).data; break;
+            case "compromissos": data = (await compromissosApi.list()).data; break;
+            case "orcamentos": data = (await orcamentosApi.list()).data; break;
+            case "avaliacoes": data = (await avaliacoesApi.list()).data; break;
+            case "favoritos": data = (await favoritosApi.list()).data; break;
+            case "recomendacoes": data = (await recomendacoesApi.list()).data; break;
+            case "notificacoes": data = (await notificacoesApi.list()).data; break;
+            case "filaConferencia": data = (await filaConferenciaApi.list()).data; break;
+            case "filaLicencas": data = (await filaLicencaApi.list()).data; break;
+            case "incidentes": data = (await incidentesApi.list()).data; break;
+            default: return;
+          }
+          set((s) => ({
+            cache: { ...s.cache, [key]: data },
+            cacheLoaded: { ...s.cacheLoaded, [key]: true },
+          }));
+        } catch (error) {
+          console.error(`[Store] Failed to load ${key}:`, error);
+        }
+      },
+
+      getCached: (key) => get().cache[key],
+
+      invalidateCache: (key) =>
+        set((s) => ({
+          cache: key ? { ...s.cache, [key]: [] } : emptyCache,
+          cacheLoaded: key ? { ...s.cacheLoaded, [key]: false } : {},
+        })),
+
+      // ---------- Async CRUD via API ----------
+      apiAdd: async (key, item) => {
+        let result: { id: string } | null = null;
+        try {
+          switch (key) {
+            case "profissionais": result = await profissionaisApi.create(item); break;
+            case "contratantes": result = await contratantesApi.create(item); break;
+            case "imoveis": result = await imoveisApi.create(item); break;
+            case "solicitacoes": result = await solicitacoesApi.create(item); break;
+            case "conversas": result = await conversasApi.create(item); break;
+            case "acordos": result = await acordosApi.create(item); break;
+            case "carteira": result = await carteiraApi.create(item); break;
+            case "compromissos": result = await compromissosApi.create(item); break;
+            case "orcamentos": result = await orcamentosApi.create(item); break;
+            case "avaliacoes": result = await avaliacoesApi.create(item); break;
+            case "favoritos": result = await favoritosApi.create(item); break;
+            case "recomendacoes": result = await recomendacoesApi.create(item); break;
+            case "notificacoes": result = await notificacoesApi.create(item); break;
+            default: throw new Error(`Unsupported collection for create: ${key}`);
+          }
+          if (result?.id) {
+            get().invalidateCache(key);
+          }
+          return result?.id ?? uid(key.slice(0, 4));
+        } catch (error) {
+          console.error(`[Store] apiAdd ${key}:`, error);
+          throw error;
+        }
+      },
+
+      apiUpdate: async (key, id, patch) => {
+        try {
+          switch (key) {
+            case "profissionais": await profissionaisApi.update(id, patch); break;
+            case "contratantes": await contratantesApi.update(id, patch); break;
+            case "imoveis": await imoveisApi.update(id, patch); break;
+            case "solicitacoes": await solicitacoesApi.update(id, patch); break;
+            case "conversas": await conversasApi.update(id, patch); break;
+            case "acordos": await acordosApi.update(id, patch); break;
+            case "carteira": await carteiraApi.update(id, patch); break;
+            case "compromissos": await compromissosApi.update(id, patch); break;
+            case "orcamentos": await orcamentosApi.update(id, patch); break;
+            case "avaliacoes": await avaliacoesApi.update(id, patch); break;
+            case "recomendacoes": await recomendacoesApi.update(id, patch); break;
+            case "notificacoes": await notificacoesApi.update(id, patch); break;
+            case "filaConferencia": await filaConferenciaApi.update(id, patch); break;
+            case "filaLicencas": await filaLicencaApi.update(id, patch); break;
+            case "incidentes": await incidentesApi.update(id, patch); break;
+            default: throw new Error(`Unsupported collection for update: ${key}`);
+          }
+          get().invalidateCache(key);
+        } catch (error) {
+          console.error(`[Store] apiUpdate ${key}/${id}:`, error);
+          throw error;
+        }
+      },
+
+      apiRemove: async (key, id) => {
+        try {
+          switch (key) {
+            case "profissionais": await profissionaisApi.delete(id); break;
+            case "contratantes": await contratantesApi.delete(id); break;
+            case "imoveis": await imoveisApi.delete(id); break;
+            case "solicitacoes": await solicitacoesApi.delete(id); break;
+            case "conversas": await conversasApi.delete(id); break;
+            case "acordos": await acordosApi.delete(id); break;
+            case "carteira": await carteiraApi.delete(id); break;
+            case "compromissos": await compromissosApi.delete(id); break;
+            case "orcamentos": await orcamentosApi.delete(id); break;
+            case "avaliacoes": await avaliacoesApi.delete(id); break;
+            case "favoritos": await favoritosApi.delete(id); break;
+            case "recomendacoes": await recomendacoesApi.delete(id); break;
+            case "notificacoes": await notificacoesApi.delete(id); break;
+            default: throw new Error(`Unsupported collection for delete: ${key}`);
+          }
+          get().invalidateCache(key);
+        } catch (error) {
+          console.error(`[Store] apiRemove ${key}/${id}:`, error);
+          throw error;
+        }
+      },
+
+      // ---------- Legacy Sync API (mantidos para compatibilidade gradual) ----------
+      // ATENÇÃO: estes agora operam apenas no cache local — NÃO persistem no banco.
+      // Use apiAdd/apiUpdate/apiRemove para operações reais.
       add: (k, item) => {
         const id = (item as { id?: string }).id ?? uid(k.slice(0, 4));
         set((s) => ({
-          db: { ...s.db, [k]: [...((s.db[k] as unknown[]) ?? []), { ...(item as Record<string, unknown>), id }] },
+          cache: { ...s.cache, [k]: [...(s.cache[k] ?? []), { ...(item as Record<string, unknown>), id }] },
         }));
         return id;
       },
+
       update: (k, id, patch) =>
         set((s) => ({
-          db: {
-            ...s.db,
-            [k]: ((s.db[k] as Record<string, unknown>[]) ?? []).map((it) =>
+          cache: {
+            ...s.cache,
+            [k]: ((s.cache[k] as Record<string, unknown>[]) ?? []).map((it) =>
               it.id === id ? { ...it, ...patch } : it
             ),
           },
         })),
+
       updateWhere: (k, pred, patch) =>
         set((s) => ({
-          db: {
-            ...s.db,
-            [k]: ((s.db[k] as Record<string, unknown>[]) ?? []).map((it) =>
+          cache: {
+            ...s.cache,
+            [k]: ((s.cache[k] as Record<string, unknown>[]) ?? []).map((it) =>
               pred(it) ? { ...it, ...patch } : it
             ),
           },
         })),
+
       remove: (k, id) =>
         set((s) => ({
-          db: { ...s.db, [k]: ((s.db[k] as Record<string, unknown>[]) ?? []).filter((it) => it.id !== id) },
+          cache: { ...s.cache, [k]: ((s.cache[k] as Record<string, unknown>[]) ?? []).filter((it) => it.id !== id) },
         })),
-      setDB: (patch) => set((s) => ({ db: { ...s.db, ...patch } })),
-      login: (userId, role, app, confiavel = true) => {
-        const disp = get().db.dispositivos.find((d) => d.userId === userId);
-        const dispId = disp?.id ?? uid("disp");
-        if (!disp) {
-          set((s) => ({
-            db: {
-              ...s.db,
-              dispositivos: [
-                ...s.db.dispositivos,
-                { id: dispId, userId, nome: "Navegador atual", confiavel, ultimoAcesso: nowISO() },
-              ],
-            },
-          }));
-        }
-        const sessao: Sessao = { userId, role, app, dispositivoId: dispId, iniciadaEm: nowISO(), confiavel };
-        set((s) => ({ db: { ...s.db, sessao } }));
-      },
-      loginAdmin: (adminId) => set((s) => ({ db: { ...s.db, adminSessao: adminId } })),
-      logout: () => set((s) => ({ db: { ...s.db, sessao: null, adminSessao: null } })),
-      resetDemo: () => set({ db: { ...seedDB(), sessao: null, adminSessao: null } }),
-      // C83 — expiração canônica (PRD §21.3): solicitação vencida passa a "expirada" sem penalidade.
-      // Não é recusa; o estado é aplicado na carga das listas de solicitações.
+
+      setDB: (patch) => set((s) => ({ cache: { ...s.cache, ...patch } })),
+
+      resetDemo: () => set({ ...initialLocalState, cache: { ...emptyCache, ...seedDB() } }),
+
+      // C83 — expiração canônica (PRD §21.3): solicitação vencida passa a "expirada"
       varrerExpiracoes: () =>
         set((s) => {
           const agora = Date.now();
           let mudou = false;
           const inicioMap: Record<string, number> = { manha: 8, tarde: 12, dia_inteiro: 8, noite: 18 };
-          const solicitacoes = s.db.solicitacoes.map((sol) => {
+          const solicitacoes = (s.cache.solicitacoes as SolicitacaoApi[]).map((sol) => {
             if (sol.estado !== "enviada" && sol.estado !== "em_conversa") return sol;
             const base = new Date(sol.primeiroAvisoElegivel ?? sol.criadoEm).getTime();
             if (!Number.isFinite(base)) return sol;
@@ -128,59 +392,55 @@ export const useApp = create<AppState>()(
             }
             return sol;
           });
-          return mudou ? { db: { ...s.db, solicitacoes } } : {};
+          return mudou ? { cache: { ...s.cache, solicitacoes } } : {};
         }),
+
+      // ---------- Theme ----------
+      setThemePreference: (pref) => {
+        try { localStorage.setItem("aliada_theme_preference", pref); } catch { /* noop */ }
+        set({ themePreference: pref });
+        if (pref === "dark") document.documentElement.classList.add("dark");
+        else if (pref === "light") document.documentElement.classList.remove("dark");
+        else {
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", prefersDark);
+        }
+      },
     }),
     {
-      name: "aliada_zelo_db",
-      // C106 — storage cheio/indisponível (§10/E09): leitura/escrita protegidas; o estado
-      // segue em memória, o handler da ação nunca vê a exceção e o aviso canônico é
-      // exibido pelo ouvinte em Providers (evento "aliada:storage-indisponivel").
-      storage: createJSONStorage(() => {
-        let ultimoAviso = 0;
-        const avisa = () => {
-          if (typeof window === "undefined") return;
-          const agora = Date.now();
-          if (agora - ultimoAviso < 15000) return; // uma vez por janela de 15 s
-          ultimoAviso = agora;
-          window.dispatchEvent(new CustomEvent("aliada:storage-indisponivel"));
-        };
-        return {
-          getItem: (name: string) => {
-            try {
-              const raw = localStorage.getItem(name);
-              if (raw === null) return null;
-              JSON.parse(raw); // C107 — JSON corrompido vira "sem estado persistido": o merge aplica o seed canônico em vez de quebrar a rehidratação
-              return raw;
-            } catch { return null; }
-          },
-          setItem: (name: string, value: string) => {
-            try { localStorage.setItem(name, value); } catch { avisa(); }
-          },
-          removeItem: (name: string) => {
-            try { localStorage.removeItem(name); } catch { avisa(); }
-          },
-        };
+      name: "aliada_zelo_session", // Apenas sessão/auth/UI prefs — NÃO o banco completo
+      storage: createJSONStorage(() => ({
+        getItem: (name: string) => {
+          try {
+            const raw = localStorage.getItem(name);
+            if (raw === null) return null;
+            JSON.parse(raw);
+            return raw;
+          } catch { return null; }
+        },
+        setItem: (name: string, value: string) => {
+          try { localStorage.setItem(name, value); } catch { /* noop */ }
+        },
+        removeItem: (name: string) => {
+          try { localStorage.removeItem(name); } catch { /* noop */ }
+        },
+      })),
+      partialize: (s) => ({
+        sessao: s.sessao,
+        adminSessao: s.adminSessao,
+        themePreference: s.themePreference,
       }),
-      partialize: (s) => ({ db: s.db }),
       onRehydrateStorage: () => (state) => {
         state?.markHydrated();
-      },
-      // Aplica seed se não existir estado persistido válido.
-      // Banco persistido SEM usuários (estado criado antes do seed) é descartado —
-      // sem isso, todo login falha com "Não encontramos conta" até "Recriar dados".
-      merge: (persisted, current) => {
-        const p = persisted as { db?: DB } | undefined;
-        if (!p?.db || !p.db.version || (p.db.users?.length ?? 0) === 0) {
-          return { ...current, db: seedDB() };
+        // Aplica tema salvo na hidratação
+        if (state?.themePreference) {
+          if (state.themePreference === "dark") document.documentElement.classList.add("dark");
+          else if (state.themePreference === "light") document.documentElement.classList.remove("dark");
+          else {
+            const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.classList.toggle("dark", prefersDark);
+          }
         }
-        // Banco válido: respeita o persistido e preenche coleções novas (ex.: planos de AD-25)
-        // com os valores vazios do estado atual. [2.26.0]/C161: resíduo da antiga
-        // coleção "certificados" (bases da versão ≤ 8) é descartado na
-        // rehidratação — o certificado não é dado local: vive no banco, via API.
-        const resto = p.db as unknown as Record<string, unknown>;
-        if (resto && "certificados" in resto) delete resto.certificados;
-        return { ...current, db: { ...current.db, ...p.db } };
       },
     }
   )
@@ -192,55 +452,115 @@ export function useHydrated(): boolean {
 }
 
 export function useSessao(): Sessao | null {
-  return useApp((s) => s.db.sessao);
+  return useApp((s) => s.sessao);
+}
+
+export function useAdminSessao(): string | null {
+  return useApp((s) => s.adminSessao);
+}
+
+export function useThemePreference(): "light" | "dark" | "system" {
+  return useApp((s) => s.themePreference);
 }
 
 export function useUsuarioAtual(): User | Profissional | Contratante | undefined {
   return useApp((s) => {
-    const sid = s.db.sessao?.userId;
-    return s.db.users.find((u) => u.id === sid);
+    const sid = s.sessao?.userId;
+    return s.cache.users.find((u) => u.id === sid);
   });
 }
 
-export function useProfissionalAtual(): Profissional | undefined {
+export function useProfissionalAtual(): ProfissionalApi | undefined {
   return useApp((s) => {
-    const sid = s.db.sessao?.userId;
-    return s.db.profissionais.find((p) => p.id === sid);
+    const sid = s.sessao?.userId;
+    return s.cache.profissionais.find((p) => p.id === sid);
   });
 }
 
-export function useContratanteAtual(): Contratante | undefined {
+export function useContratanteAtual(): ContratanteApi | undefined {
   return useApp((s) => {
-    const sid = s.db.sessao?.userId;
-    return s.db.contratantes.find((c) => c.id === sid);
+    const sid = s.sessao?.userId;
+    return s.cache.contratantes.find((c) => c.id === sid);
   });
 }
 
-// Helper síncrono fora do React (para guards)
-export function getDB(): DB {
-  return useApp.getState().db;
+// Helper síncrono fora do React (para guards) — lê do CACHE LOCAL
+export function getCache(): LocalState["cache"] {
+  return useApp.getState().cache;
+}
+
+// Backward compatibility alias — retorna o cache local (estrutura antiga DB)
+export function getDB() {
+  const cache = useApp.getState().cache;
+  return {
+    users: cache.users,
+    profissionais: cache.profissionais,
+    contratantes: cache.contratantes,
+    imoveis: cache.imoveis,
+    solicitacoes: cache.solicitacoes,
+    conversas: cache.conversas,
+    acordos: cache.acordos,
+    pagamentos: cache.pagamentos,
+    checklistAcordo: [],
+    checklistPrivado: [],
+    carteira: cache.carteira,
+    compromissos: cache.compromissos,
+    orcamentos: cache.orcamentos,
+    avaliacoes: cache.avaliacoes,
+    favoritos: cache.favoritos,
+    recomendacoes: cache.recomendacoes,
+    faleConosco: cache.faleConosco ?? [],
+    mural: cache.mural ?? [],
+    notificacoes: cache.notificacoes,
+    denuncias: cache.denuncias ?? [],
+    listaEspera: cache.listaEspera ?? [],
+    adminUsers: [],
+    filaConferencia: cache.filaConferencia,
+    filaLicencas: cache.filaLicenca,
+    trilha: cache.trilha ?? [],
+    incidentes: cache.incidentes,
+    dispositivos: cache.dispositivos ?? [],
+    consultaRegistroProtegido: [],
+    demandaReprimida: [],
+    pedidosAbertos: [],
+    candidaturas: [],
+    planos: [],
+    sessao: useApp.getState().sessao,
+    adminSessao: useApp.getState().adminSessao,
+    portaoGranpaz: "aberto",
+    coeficientesVersao: "COEF-2026-1",
+    pesosVersao: "PESOS-2026-1",
+  };
 }
 
 export function getUsuario(id: string): User | undefined {
-  return getDB().users.find((u) => u.id === id);
+  return getCache().users.find((u) => u.id === id);
 }
 
-export function getProfissional(id: string): Profissional | undefined {
-  return getDB().profissionais.find((p) => p.id === id);
+export function getProfissional(id: string): ProfissionalApi | undefined {
+  return getCache().profissionais.find((p) => p.id === id);
 }
 
-export function getContratante(id: string): Contratante | undefined {
-  return getDB().contratantes.find((c) => c.id === id);
+export function getContratante(id: string): ContratanteApi | undefined {
+  return getCache().contratantes.find((c) => c.id === id);
+}
+
+export function getSolicitacao(id: string): SolicitacaoApi | undefined {
+  return getCache().solicitacoes.find((s) => s.id === id);
+}
+
+export function getAcordo(id: string): AcordoApi | undefined {
+  return getCache().acordos.find((a) => a.id === id);
 }
 
 export function nomeUsuario(id: string): string {
-  const u = getDB().users.find((x) => x.id === id);
+  const u = getCache().users.find((x) => x.id === id);
   return u?.nomeExibicao ?? "—";
 }
 
 // Limite por plano
-export function limitePlano(profissional: Profissional, recurso: "carteira" | "orcamentos" | "solicitacoes_mes"): number {
-  if (profissional.plano.id !== "livre") return Infinity;
+export function limitePlano(profissional: ProfissionalApi, recurso: "carteira" | "orcamentos" | "solicitacoes_mes"): number {
+  if (profissional.plano?.id !== "livre") return Infinity;
   if (recurso === "carteira") return K.carteiraLivre;
   if (recurso === "orcamentos") return K.orcamentosLivre;
   return K.solicitacoesMesLivre;
@@ -249,3 +569,39 @@ export function limitePlano(profissional: Profissional, recurso: "carteira" | "o
 export function nivelFator(nivel: number): number {
   return nivel === 3 ? 1 : nivel === 2 ? 0.7 : 0;
 }
+
+// ---------- Hooks para carregar coleções sob demanda ----------
+import { useEffect, useState } from "react";
+
+export function useCollection<T extends ApiCollectionKey>(key: T): LocalState["cache"][T] {
+  const data = useApp((s) => s.cache[key]);
+  const loaded = useApp((s) => s.cacheLoaded[key]);
+  const load = useApp((s) => s.loadCollection);
+  const [loading, setLoading] = useState(!loaded);
+
+  useEffect(() => {
+    if (!loaded && !loading) {
+      setLoading(true);
+      load(key).finally(() => setLoading(false));
+    }
+  }, [key, loaded, load, loading]);
+
+  return data;
+}
+
+export function useProfissionais() { return useCollection("profissionais"); }
+export function useContratantes() { return useCollection("contratantes"); }
+export function useImoveis() { return useCollection("imoveis"); }
+export function useSolicitacoes() { return useCollection("solicitacoes"); }
+export function useConversas() { return useCollection("conversas"); }
+export function useAcordos() { return useCollection("acordos"); }
+export function useCarteira() { return useCollection("carteira"); }
+export function useCompromissos() { return useCollection("compromissos"); }
+export function useOrcamentos() { return useCollection("orcamentos"); }
+export function useAvaliacoes() { return useCollection("avaliacoes"); }
+export function useFavoritos() { return useCollection("favoritos"); }
+export function useRecomendacoes() { return useCollection("recomendacoes"); }
+export function useNotificacoes() { return useCollection("notificacoes"); }
+export function useFilaConferencia() { return useCollection("filaConferencia"); }
+export function useFilaLicencas() { return useCollection("filaLicencas"); }
+export function useIncidentes() { return useCollection("incidentes"); }
