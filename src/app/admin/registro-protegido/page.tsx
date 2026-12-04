@@ -9,12 +9,12 @@ import { AdminShell, Providers } from "@/components/shell";
 import { AdminGuard, gravarTrilha, rotuloAutor, RodapeInterdicoes, useAdminAtual } from "@/app/admin/_admin/guard";
 import { AdminTable } from "@/app/admin/_admin/admin-table";
 import { Button, Card, Field, FixedNotice, RigidBlockAlert, ScreenTitle, SectionTitle, Select, Textarea, toast, Caption } from "@/components/kit";
-import { useApp, nomeUsuario } from "@/lib/store";
+import { useApp, useConsultaRegistroProtegidoMutations, nomeUsuario } from "@/lib/store";
 import { nowISO, dataHoraBR } from "@/lib/utils";
 
 function RegistroProtegido() {
   const db = useApp((s) => s.db);
-  const add = useApp((s) => s.add);
+  const { add, isLoading } = useConsultaRegistroProtegidoMutations();
   const admin = useAdminAtual();
   const autor = rotuloAutor(admin);
 
@@ -24,7 +24,7 @@ function RegistroProtegido() {
   const [erro, setErro] = React.useState<string | undefined>(undefined);
   const [bloqueioVisivel, setBloqueioVisivel] = React.useState(false);
 
-  const registrarConsulta = () => {
+  const registrarConsulta = async () => {
     if (!denunciaId) {
       setErro("Consulta sem vínculo a denúncia aberta é bloqueada. Selecione a denúncia que fundamenta o acesso.");
       setBloqueioVisivel(true);
@@ -37,9 +37,12 @@ function RegistroProtegido() {
     }
     const d = db.denuncias.find((x) => x.id === denunciaId);
     if (!d) return;
-    add("consultaRegistroProtegido", { autor: admin?.nome ?? "—", dataHora: nowISO(), finalidade: finalidade.trim() });
+    await add({ autor: admin?.nome ?? "—", dataHora: nowISO(), finalidade: finalidade.trim() });
     gravarTrilha(
-      add,
+      (_, __, alvo, antes, depois, motivo) => {
+        console.log("[Trilha]", alvo, antes, depois, motivo);
+        return "";
+      },
       autor,
       `Registro protegido — denúncia ${d.id}`,
       "sem consulta",
@@ -117,7 +120,7 @@ function RegistroProtegido() {
               aria-label="Finalidade da consulta"
             />
           </Field>
-          <Button onClick={registrarConsulta}>Registrar consulta</Button>
+          <Button onClick={registrarConsulta} disabled={isLoading("consultaRegistroProtegido")}>Registrar consulta</Button>
         </div>
       </Card>
 

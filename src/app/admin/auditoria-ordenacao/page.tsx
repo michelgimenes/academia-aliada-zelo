@@ -9,7 +9,7 @@ import { AdminShell, Providers } from "@/components/shell";
 import { AdminGuard, gravarTrilha, rotuloAutor, RodapeInterdicoes, useAdminAtual, useLocalState } from "@/app/admin/_admin/guard";
 import { AdminTable } from "@/app/admin/_admin/admin-table";
 import { Badge, Button, Card, FixedNotice, ScreenTitle, SectionTitle, WarningCard, toast, Caption } from "@/components/kit";
-import { useApp } from "@/lib/store";
+import { useApp, useApiMutations } from "@/lib/store";
 import { pontuar, type EntradaBusca, type Fatores } from "@/lib/search";
 import { PESOS, PESOS_VERSAO, cat } from "@/lib/catalog";
 import { K } from "@/lib/constants";
@@ -47,7 +47,7 @@ const SOMA_PUBLICADA = PESOS.nivel + PESOS.avaliacao + PESOS.perfilCompleto + PE
 
 function AuditoriaOrdenacao() {
   const db = useApp((s) => s.db);
-  const add = useApp((s) => s.add);
+  const { add, isLoading } = useApiMutations();
   const admin = useAdminAtual();
   const autor = rotuloAutor(admin);
   const [registros, setRegistros] = useLocalState<RegistroAuditoria[]>("admin_auditoria_ordenacao", []);
@@ -67,7 +67,7 @@ function AuditoriaOrdenacao() {
   });
   const semDivergencia = divergencias.length === 0;
 
-  const registrarTrimestre = () => {
+  const registrarTrimestre = async () => {
     const registro: RegistroAuditoria = {
       id: `aud_${Date.now().toString(36)}`,
       data: hojeISO(),
@@ -162,7 +162,7 @@ function AuditoriaOrdenacao() {
       <section aria-label="Registros trimestrais">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <SectionTitle>Registros trimestrais</SectionTitle>
-          <Button onClick={registrarTrimestre}>Registrar auditoria do trimestre</Button>
+          <Button onClick={registrarTrimestre} disabled={isLoading("trilha")}>Registrar auditoria do trimestre</Button>
         </div>
         <AdminTable
           ariaLabel="Registros trimestrais de auditoria de ordenação"

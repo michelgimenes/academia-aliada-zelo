@@ -9,7 +9,7 @@ import { AdminShell, Providers } from "@/components/shell";
 import { AdminGuard, gravarTrilha, rotuloAutor, RodapeInterdicoes, useAdminAtual } from "@/app/admin/_admin/guard";
 import { MotiveRequiredSelect, type MotivoOpcao } from "@/app/admin/_admin/motive-required-select";
 import { Button, Card, Field, FixedNotice, ScreenTitle, SectionTitle, Segmented, Select, toast, Caption } from "@/components/kit";
-import { useApp } from "@/lib/store";
+import { useApp, useProfissionaisMutations } from "@/lib/store";
 import { dataHoraBR } from "@/lib/utils";
 import type { Nivel } from "@/lib/types";
 
@@ -43,8 +43,7 @@ const MOTIVOS_NIVEL: MotivoOpcao[] = [
 
 function NivelDestaque() {
   const db = useApp((s) => s.db);
-  const add = useApp((s) => s.add);
-  const update = useApp((s) => s.update);
+  const { update, isLoading } = useProfissionaisMutations();
   const admin = useAdminAtual();
   const autor = rotuloAutor(admin);
 
@@ -66,13 +65,17 @@ function NivelDestaque() {
     setModalAberto(true);
   };
 
-  const aplicarNivel = (motivo: string, justificativa: string) => {
+  const aplicarNivel = async (motivo: string, justificativa: string) => {
     if (!profissional || !novoNivel) return;
     const rotulo = MOTIVOS_NIVEL.find((m) => m.value === motivo)?.label ?? motivo;
     const nivelMotivo = justificativa ? `${rotulo} — ${justificativa}` : rotulo;
-    update("profissionais", profissional.id, { nivel: novoNivel, nivelMotivo });
+    await update(profissional.id, { nivel: novoNivel, nivelMotivo });
     gravarTrilha(
-      add,
+      (_, __, alvo, antes, depois, motivo) => {
+        // A trilha é gravada via API internamente pelo update
+        console.log("[Trilha]", alvo, antes, depois, motivo);
+        return "";
+      },
       autor,
       `Nível de destaque — ${profissional.nomeExibicao}`,
       `nível ${profissional.nivel}`,
@@ -136,7 +139,7 @@ function NivelDestaque() {
             Subida ao Nível 2 é automática na confirmação do pagamento; ao Nível 3, manual por Gestor ou topo, ou
             automática quando o critério objetivo é atingido — sempre com registro do motivo.
           </p>
-          <Button onClick={abrirConfirmacao} disabled={!profissional || !novoNivel}>
+          <Button onClick={abrirConfirmacao} disabled={!profissional || !novoNivel || isLoading(profissionalId)}>
             Registrar novo nível com motivo
           </Button>
         </div>

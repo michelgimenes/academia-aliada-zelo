@@ -8,7 +8,7 @@ import { AdminShell, Providers } from "@/components/shell";
 import { AdminGuard, gravarTrilha, rotuloAutor, RodapeInterdicoes, useAdminAtual } from "@/app/admin/_admin/guard";
 import { AdminTable } from "@/app/admin/_admin/admin-table";
 import { Badge, Button, Card, Field, FixedNotice, Input, ScreenTitle, SectionTitle, WarningCard, toast, Caption } from "@/components/kit";
-import { useApp } from "@/lib/store";
+import { useApp, useIncidentesMutations, useApiMutations } from "@/lib/store";
 import { K } from "@/lib/constants";
 import { dataHoraBR, nowISO } from "@/lib/utils";
 
@@ -21,7 +21,7 @@ interface Medicao {
 
 function CacheAdmin() {
   const db = useApp((s) => s.db);
-  const add = useApp((s) => s.add);
+  const { add, isLoading } = useApiMutations();
   const admin = useAdminAtual();
   const autor = rotuloAutor(admin);
 
@@ -30,7 +30,7 @@ function CacheAdmin() {
   const [evento, setEvento] = React.useState("Ocultação de perfil");
   const [erro, setErro] = React.useState<string | undefined>(undefined);
 
-  const registrar = () => {
+  const registrar = async () => {
     const valor = Number(segundos);
     if (!Number.isFinite(valor) || valor < 0) {
       setErro("Informe um intervalo válido em segundos.");
@@ -40,7 +40,7 @@ function CacheAdmin() {
     setMedicoes((prev) => [medicao, ...prev]);
     setErro(undefined);
     if (valor > K.cacheExposicaoSeg) {
-      add("incidentes", {
+      await add("incidentes", {
         tipo: "Invalidação de cache acima do limite",
         indicadorZero: "Exposição residual > 5 s",
         responsavel: admin?.nome ?? "Responsável a nomear",
@@ -95,7 +95,7 @@ function CacheAdmin() {
           <Field label="Intervalo evento→descarte (s)" required error={erro}>
             <Input inputMode="decimal" value={segundos} onChange={(e) => setSegundos(e.target.value.replace(",", "."))} aria-label="Intervalo em segundos" />
           </Field>
-          <Button onClick={registrar}>Registrar medição</Button>
+          <Button onClick={registrar} disabled={isLoading("incidentes")}>Registrar medição</Button>
         </div>
         <p className="mt-2 text-xs text-muted-foreground">
           Entrada de demonstração: simule o tempo reportado pelo servidor de borda. Valores acima de {K.cacheExposicaoSeg} s

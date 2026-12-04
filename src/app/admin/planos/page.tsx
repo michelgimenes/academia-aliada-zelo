@@ -11,7 +11,7 @@ import { AdminShell, Providers } from "@/components/shell";
 import { AdminGuard, gravarTrilha, rotuloAutor, RodapeInterdicoes, useAdminAtual, useLocalState } from "@/app/admin/_admin/guard";
 import { AdminTable } from "@/app/admin/_admin/admin-table";
 import { Badge, Button, Card, ConfirmDanger, Field, FixedNotice, Input, Modal, ScreenTitle, SectionTitle, Segmented, Textarea, WarningCard, toast, Caption } from "@/components/kit";
-import { useApp } from "@/lib/store";
+import { useApp, usePlanosMutations, useApiMutations, useProfissionais } from "@/lib/store";
 import { PLANOS } from "@/lib/constants";
 import type { PlanoExtra } from "@/lib/types";
 import { brl, dataHoraBR, nowISO, uid } from "@/lib/utils";
@@ -29,11 +29,10 @@ interface Cupom {
 
 function PlanosAdmin() {
   const db = useApp((s) => s.db);
-  const add = useApp((s) => s.add);
-  const update = useApp((s) => s.update);
-  const remove = useApp((s) => s.remove);
+  const { add, update, remove, isLoading } = useApiMutations();
   const admin = useAdminAtual();
   const autor = rotuloAutor(admin);
+  const profissionais = useProfissionais();
 
   const [estados, setEstados] = useLocalState<Record<string, EstadoPlano>>("admin_planos_estados", {
     livre: "ativo",
@@ -57,7 +56,7 @@ function PlanosAdmin() {
   const [errosPlano, setErrosPlano] = React.useState<{ nome?: string; ciclo?: string; preco?: string; recursos?: string }>({});
   const [removerAlvo, setRemoverAlvo] = React.useState<PlanoExtra | null>(null);
 
-  const assinantes = (planoId: string) => db.profissionais.filter((p) => p.plano.id === planoId);
+  const assinantes = (planoId: string) => profissionais.filter((p) => p.plano.id === planoId);
 
   const mudarEstado = (planoId: string, nome: string, novo: EstadoPlano) => {
     const anterior = estados[planoId] ?? "ativo";
@@ -112,7 +111,7 @@ function PlanosAdmin() {
     setCriarAberto(true);
   };
 
-  const criarPlano = () => {
+  const criarPlano = async () => {
     const nov: typeof errosPlano = {};
     const nome = novoPlanoNome.trim();
     const ciclo = novoPlanoCiclo.trim();
@@ -125,7 +124,7 @@ function PlanosAdmin() {
     if (recursos.length === 0) nov.recursos = "Liste o conteúdo do plano — uma linha por item.";
     setErrosPlano(nov);
     if (Object.keys(nov).length > 0) return;
-    add("planos", {
+    await add("planos", {
       id: uid("pln"),
       nome,
       ciclo,
@@ -162,7 +161,7 @@ function PlanosAdmin() {
     toast.info(`Plano ${nome}: ${novo}. Assinantes impactados: ${impactados}.`);
   };
 
-  const removerPlanoExtra = () => {
+  const removerPlanoExtra = async () => {
     if (!removerAlvo) return;
     if (assinantes(removerAlvo.id).length > 0) {
       toast.erro("Plano com assinantes não pode ser removido. Descontinue-o e aguarde as migrações.");
@@ -177,7 +176,7 @@ function PlanosAdmin() {
       "removido",
       `Plano adicional removido por não ter assinantes.`
     );
-    remove("planos", removerAlvo.id);
+    await remove("planos", removerAlvo.id);
     setRemoverAlvo(null);
     toast.sucesso("Plano removido da administração e do comparativo.");
   };
@@ -350,7 +349,7 @@ function PlanosAdmin() {
         titulo="Criar plano de assinatura"
         actions={
           <div className="flex flex-col gap-2">
-            <Button onClick={criarPlano}>Criar e publicar no comparativo</Button>
+            <Button onClick={criarPlano} disabled={isLoading("planos")}>Criar e publicar no comparativo</Button>
             <Button variant="secondary" onClick={() => setCriarAberto(false)}>Cancelar</Button>
           </div>
         }

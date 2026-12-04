@@ -616,6 +616,28 @@ export function useFilaLicencasMutations() {
   };
 }
 
+// AD-21 — Consulta a registro protegido
+export function useConsultaRegistroProtegidoMutations() {
+  const { add, update, remove, isLoading } = useApiMutations();
+  return {
+    add: (item: any) => add("consultaRegistroProtegido", item),
+    update: (id: string, patch: any) => update("consultaRegistroProtegido", id, patch),
+    remove: (id: string) => remove("consultaRegistroProtegido", id),
+    isLoading: (id?: string) => isLoading("consultaRegistroProtegido", id),
+  };
+}
+
+// AD-25 — Planos de assinatura
+export function usePlanosMutations() {
+  const { add, update, remove, isLoading } = useApiMutations();
+  return {
+    add: (item: any) => add("planos", item),
+    update: (id: string, patch: any) => update("planos", id, patch),
+    remove: (id: string) => remove("planos", id),
+    isLoading: (id?: string) => isLoading("planos", id),
+  };
+}
+
 // ---------- Hydration guard ----------
 export function useHydrated(): boolean {
   return useApp((s) => s._hydrated);
