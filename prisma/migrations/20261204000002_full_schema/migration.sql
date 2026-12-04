@@ -856,7 +856,7 @@ ALTER TABLE "PlanoExtra" ADD CONSTRAINT "PlanoExtra_profissionalId_fkey" FOREIGN
 ALTER TABLE "FilaConferenciaItem" ADD CONSTRAINT "FilaConferenciaItem_profissionalId_fkey" FOREIGN KEY ("profissionalId") REFERENCES "Profissional"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "FilaLicencaItem" ADD CONSTRAINT "FilaLicencaItem_profissionalId_fkey" FOREIGN KEY ("profissionalId") REFERENCES "Profissional"("id") ON DELETE CASCADE ON UPDATE CASCADE.
+ALTER TABLE "FilaLicencaItem" ADD CONSTRAINT "FilaLicencaItem_profissionalId_fkey" FOREIGN KEY ("profissionalId") REFERENCES "Profissional"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "TrilhaAcao" ADD CONSTRAINT "TrilhaAcao_profissionalId_fkey" FOREIGN KEY ("profissionalId") REFERENCES "Profissional"("id") ON DELETE SET NULL ON UPDATE CASCADE.
