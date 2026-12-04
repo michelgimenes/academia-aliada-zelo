@@ -638,6 +638,83 @@ export function usePagamentosMutations() {
   };
 }
 
+// Checklist Acordo
+export function useChecklistAcordoMutations() {
+  const { add, update, remove, isLoading } = useApiMutations();
+  return {
+    add: (item: any) => add("checklistAcordo", item),
+    update: (id: string, patch: any) => update("checklistAcordo", id, patch),
+    remove: (id: string) => remove("checklistAcordo", id),
+    isLoading: (id?: string) => isLoading("checklistAcordo", id),
+  };
+}
+
+// Checklist Privado
+export function useChecklistPrivadoMutations() {
+  const { add, update, remove, isLoading } = useApiMutations();
+  return {
+    add: (item: any) => add("checklistPrivado", item),
+    update: (id: string, patch: any) => update("checklistPrivado", id, patch),
+    remove: (id: string) => remove("checklistPrivado", id),
+    isLoading: (id?: string) => isLoading("checklistPrivado", id),
+  };
+}
+
+// Dispositivos
+export function useDispositivosMutations() {
+  const { add, update, remove, isLoading } = useApiMutations();
+  return {
+    add: (item: any) => add("dispositivos", item),
+    update: (id: string, patch: any) => update("dispositivos", id, patch),
+    remove: (id: string) => remove("dispositivos", id),
+    isLoading: (id?: string) => isLoading("dispositivos", id),
+  };
+}
+
+// Sessão
+export function useSessaoMutations() {
+  const { add, update, remove, isLoading } = useApiMutations();
+  return {
+    add: (item: any) => add("sessao", item),
+    update: (id: string, patch: any) => update("sessao", id, patch),
+    remove: (id: string) => remove("sessao", id),
+    isLoading: (id?: string) => isLoading("sessao", id),
+  };
+}
+
+// Usuários
+export function useUsuariosMutations() {
+  const { add, update, remove, isLoading } = useApiMutations();
+  return {
+    add: (item: any) => add("users", item),
+    update: (id: string, patch: any) => update("users", id, patch),
+    remove: (id: string) => remove("users", id),
+    isLoading: (id?: string) => isLoading("users", id),
+  };
+}
+
+// Admin Users
+export function useAdminUsersMutations() {
+  const { add, update, remove, isLoading } = useApiMutations();
+  return {
+    add: (item: any) => add("adminUsers", item),
+    update: (id: string, patch: any) => update("adminUsers", id, patch),
+    remove: (id: string) => remove("adminUsers", id),
+    isLoading: (id?: string) => isLoading("adminUsers", id),
+  };
+}
+
+// Trilha
+export function useTrilhaMutations() {
+  const { add, update, remove, isLoading } = useApiMutations();
+  return {
+    add: (item: any) => add("trilha", item),
+    update: (id: string, patch: any) => update("trilha", id, patch),
+    remove: (id: string) => remove("trilha", id),
+    isLoading: (id?: string) => isLoading("trilha", id),
+  };
+}
+
 // AD-21 — Consulta a registro protegido
 export function useConsultaRegistroProtegidoMutations() {
   const { add, update, remove, isLoading } = useApiMutations();
