@@ -7,7 +7,7 @@ import { useParams, useRouter } from "next/navigation";
 import { AppShell } from "@/components/shell";
 import { ScreenTitle, Card, CardTitle, Caption, Button, EmptyState, FixedNotice, Avatar, ListRow, toast } from "@/components/kit";
 import { cat } from "@/lib/catalog";
-import { useApp, useContratanteAtual } from "@/lib/store";
+import { useApp, useContratanteAtual, useSolicitacoesMutations, useConversasMutations } from "@/lib/store";
 import { nowISO, dataBR } from "@/lib/utils";
 import { lerResultadosUltimos, nomeJanela, horasDesde } from "@/app/zelo/_components/pedido";
 
@@ -15,7 +15,8 @@ export default function DesistirPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const db = useApp((s) => s.db);
-  const add = useApp((s) => s.add);
+  const { update: updateSolicitacao, add: addSolicitacao } = useSolicitacoesMutations();
+  const { add: addConversa } = useConversasMutations();
   const contratante = useContratanteAtual();
 
   const sol = db.solicitacoes.find((s) => s.id === params?.id);
@@ -35,17 +36,17 @@ export default function DesistirPage() {
     .filter((p): p is NonNullable<typeof p> => !!p && !p.oculto);
   const podeSemCota = horasDesde(sol.criadoEm) >= 12;
 
-  const desistir = () => {
-    useApp.getState().update("solicitacoes", sol.id, { estado: "desistida", encerradoEm: nowISO() });
+  const desistir = async () => {
+    await updateSolicitacao(sol.id, { estado: "desistida", encerradoEm: nowISO() });
     toast.info("Desistência registrada. Nenhuma penalidade para ninguém.");
     router.push("/zelo/solicitacoes");
   };
 
-  const redirecionar = (proId: string) => {
+  const redirecionar = async (proId: string) => {
     if (!contratante) return;
     const pro = db.profissionais.find((p) => p.id === proId);
     if (!pro) return;
-    const idSol = add("solicitacoes", {
+    const idSol = await addSolicitacao({
       contratanteId: contratante.id,
       imovelId: sol.imovelId,
       profissionalId: proId,
@@ -69,8 +70,8 @@ export default function DesistirPage() {
       rodadasContraproposta: 0,
       criadoEm: nowISO(),
     });
-    add("conversas", { solicitacaoId: idSol, parteA: proId, parteB: contratante.id, somenteLeitura: false, mensagens: [], criadoEm: nowISO() });
-    useApp.getState().update("solicitacoes", sol.id, { estado: "desistida", encerradoEm: nowISO() });
+    await addConversa({ solicitacaoId: idSol, parteA: proId, parteB: contratante.id, somenteLeitura: false, mensagens: [], criadoEm: nowISO() });
+    await updateSolicitacao(sol.id, { estado: "desistida", encerradoEm: nowISO() });
     toast.sucesso(`Pedido redirecionado para ${pro.nomeExibicao}, sem consumir cota.`);
     router.push("/zelo/solicitacoes");
   };

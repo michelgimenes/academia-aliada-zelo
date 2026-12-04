@@ -616,6 +616,28 @@ export function useFilaLicencasMutations() {
   };
 }
 
+// Conversas
+export function useConversasMutations() {
+  const { add, update, remove, isLoading } = useApiMutations();
+  return {
+    add: (item: any) => add("conversas", item),
+    update: (id: string, patch: any) => update("conversas", id, patch),
+    remove: (id: string) => remove("conversas", id),
+    isLoading: (id?: string) => isLoading("conversas", id),
+  };
+}
+
+// Pagamentos
+export function usePagamentosMutations() {
+  const { add, update, remove, isLoading } = useApiMutations();
+  return {
+    add: (item: any) => add("pagamentos", item),
+    update: (id: string, patch: any) => update("pagamentos", id, patch),
+    remove: (id: string) => remove("pagamentos", id),
+    isLoading: (id?: string) => isLoading("pagamentos", id),
+  };
+}
+
 // AD-21 — Consulta a registro protegido
 export function useConsultaRegistroProtegidoMutations() {
   const { add, update, remove, isLoading } = useApiMutations();

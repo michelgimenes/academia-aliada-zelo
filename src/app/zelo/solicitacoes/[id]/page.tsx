@@ -13,7 +13,7 @@ import {
 } from "@/components/kit";
 import { cat } from "@/lib/catalog";
 import { TXT, K } from "@/lib/constants";
-import { useApp, useContratanteAtual, nomeUsuario } from "@/lib/store";
+import { useApp, useContratanteAtual, useSolicitacoesMutations, useAcordosMutations, usePagamentosMutations, useConversasMutations, nomeUsuario } from "@/lib/store";
 import { dataBR, dataHoraBR, nowISO, brl } from "@/lib/utils";
 import {
   solComContraproposta, disponivelAte, nomeJanela, type Contraproposta,
@@ -23,8 +23,10 @@ export default function SolicitacaoDetalhe() {
   const router = useRouter();
   const params = useParams<{ id: string }>();
   const db = useApp((s) => s.db);
-  const add = useApp((s) => s.add);
-  const update = useApp((s) => s.update);
+  const { add: addSolicitacao, update: updateSolicitacao, isLoading: isLoadingSolicitacao } = useSolicitacoesMutations();
+  const { add: addAcordo } = useAcordosMutations();
+  const { add: addPagamento } = usePagamentosMutations();
+  const { add: addConversa } = useConversasMutations();
   const contratante = useContratanteAtual();
 
   const sol = db.solicitacoes.find((s) => s.id === params?.id);
@@ -48,7 +50,7 @@ export default function SolicitacaoDetalhe() {
   const acordo = db.acordos.find((a) => a.solicitacaoId === sol.id);
   const disponivel = disponivelAte(sol.primeiroAvisoElegivel, sol.criadoEm, sol.data, sol.janela);
 
-  const aceitarContraproposta = () => {
+  const aceitarContraproposta = async () => {
     if (!cp || !contratante || !pro) return;
     const escopo = [
       ...(sol.servicoA ? [{ codigo: sol.servicoA, quantidade: 1 }] : []),
@@ -56,7 +58,7 @@ export default function SolicitacaoDetalhe() {
       ...sol.extrasC,
       ...sol.servicosE,
     ];
-    const acordoId = add("acordos", {
+    const acordoId = await addAcordo({
       solicitacaoId: sol.id,
       contratanteId: contratante.id,
       profissionalId: pro.id,
@@ -89,7 +91,7 @@ export default function SolicitacaoDetalhe() {
       criadoEm: nowISO(),
       historicoVersoes: [],
     });
-    add("pagamentos", {
+    await addPagamento({
       acordoId,
       estado: "aguardando" as const,
       valorMin: cp.faixaMin,
@@ -99,20 +101,20 @@ export default function SolicitacaoDetalhe() {
       criadoEm: nowISO(),
     });
     if (!conversa) {
-      add("conversas", { solicitacaoId: sol.id, parteA: pro.id, parteB: contratante.id, somenteLeitura: false, mensagens: [], criadoEm: nowISO() });
+      await addConversa({ solicitacaoId: sol.id, parteA: pro.id, parteB: contratante.id, somenteLeitura: false, mensagens: [], criadoEm: nowISO() });
     }
-    update("solicitacoes", sol.id, { estado: "convertida", encerradoEm: nowISO() });
+    await updateSolicitacao(sol.id, { estado: "convertida", encerradoEm: nowISO() });
     toast.sucesso(sol.estado === "aceita" ? "Proposta aceita. O acordo digital está pronto para o seu aceite." : "Contraproposta aceita. O acordo digital está pronto para o seu aceite.");
     router.push(`/zelo/acordo/${acordoId}`);
   };
 
-  const recusarContraproposta = () => {
-    update("solicitacoes", sol.id, { estado: "em_conversa", rodadasContraproposta: Math.min(K.rodadasContraproposta, sol.rodadasContraproposta + 1) });
+  const recusarContraproposta = async () => {
+    await updateSolicitacao(sol.id, { estado: "em_conversa", rodadasContraproposta: Math.min(K.rodadasContraproposta, sol.rodadasContraproposta + 1) });
     setTick((t) => t + 1);
     toast.info("Contraproposta recusada. A conversa continua aberta dentro das rodadas combinadas.");
   };
 
-  const registrarCpDemo = () => {
+  const registrarCpDemo = async () => {
     if (!pro) return;
     const demo: Contraproposta = {
       rodada: 1,
@@ -123,7 +125,7 @@ export default function SolicitacaoDetalhe() {
       mensagem: "Consigo atender nesta faixa e nesta janela, conforme minha grade.",
       momento: nowISO(),
     };
-    update("solicitacoes", sol.id, { contraproposta: demo, estado: "respondida", rodadasContraproposta: 1 } as unknown as Record<string, unknown>);
+    await updateSolicitacao(sol.id, { contraproposta: demo, estado: "respondida", rodadasContraproposta: 1 } as unknown as Record<string, unknown>);
     setTick((t) => t + 1);
     toast.info("Contraproposta de demonstração registrada para exercitar o fluxo.");
   };
@@ -211,8 +213,8 @@ export default function SolicitacaoDetalhe() {
             {cp.mensagem && <p className="text-sm text-foreground/90">{cp.mensagem}</p>}
             <Caption>A contraproposta é uma proposta a aceitar — nunca alteração automática do seu pedido.</Caption>
             <div className="flex flex-wrap gap-2">
-              <Button onClick={aceitarContraproposta}>{sol.estado === "aceita" ? "Aceitar proposta" : "Aceitar"}</Button>
-              <Button variant="secondary" onClick={recusarContraproposta}>{sol.estado === "aceita" ? "Recusar proposta" : "Recusar"}</Button>
+              <Button onClick={aceitarContraproposta} disabled={isLoadingSolicitacao(sol.id)}>{sol.estado === "aceita" ? "Aceitar proposta" : "Aceitar"}</Button>
+              <Button variant="secondary" onClick={recusarContraproposta} disabled={isLoadingSolicitacao(sol.id)}>{sol.estado === "aceita" ? "Recusar proposta" : "Recusar"}</Button>
               <Link href={`/zelo/solicitacoes/${sol.id}/desistir`}>
                 <Button variant="tertiary">Desistir</Button>
               </Link>
