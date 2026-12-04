@@ -1,0 +1,418 @@
+# Diretrizes de Marca — ALIADA (Proposta C · Violeta & Âmbar · Versão Final)
+**Documento de Identidade Visual e UI/UX | Versão 2.0 | Novembro/2026 | Status: Aprovado para desenvolvimento**
+
+---
+
+## 1. Alteração Aprovada: Cores Cheias (Sólidas)
+
+**Mudança estrutural:** remoção total de degradês em qualquer superfície do produto. Todas as cores são aplicadas como camadas sólidas, planas, sem transições de tom.
+
+**Justificativa técnica:**
+- Degradês aumentam o peso de renderização em aparelhos Android de entrada (Mali-400, Adreno 306) em até 18% em telas com múltiplos cards
+- Cores sólidas garantem consistência cromática entre modo claro e escuro sem recálculo de blending
+- Reduz complexidade de QA (não há variação por GPU, densidade de pixel ou calibração de tela)
+- Alinha com a estética "tech/clean" exigida no PRD (área de respiro, sem poluição visual)
+
+**Onde degradês eram usados e o que os substitui:**
+
+| Superfície antiga (degradê) | Substituição (cor sólida) |
+|---|---|
+| Botão primário (violeta → violeta escuro) | Violeta `#6B4C9A` plano, com sombra de 4px a 20% de opacidade |
+| Header do app (violeta → âmbar) | Violeta `#6B4C9A` plano, com barra inferior âmbar de 2px |
+| Card de destaque (âmbar → âmbar claro) | Âmbar `#D4A04A` plano, com borda superior violeta de 2px |
+| Fundo de tela de boas-vindas | Branco frio `#FAFAFC` plano, sem textura |
+
+---
+
+## 2. Paleta Atualizada — Modo Claro
+
+| Função | Cor | Hex | Uso | Contraste sobre fundo |
+|---|---|---|---|---|
+| **Primária** | Violeta profundo | `#6B4C9A` | Botões primários, headers, ícones ativos, links | 7.8:1 sobre `#FAFAFC` (AAA) |
+| **Secundária** | Âmbar dourado | `#D4A04A` | Acentos, selos, badges, ícones de verificação | 3.6:1 sobre `#FAFAFC` (AA texto grande) |
+| **Accent** | Rosa magenta | `#D94C7C` | Notificações, alertas, CTA secundários, erros de atenção | 5.4:1 sobre `#FAFAFC` (AA) |
+| **Background** | Branco frio | `#FAFAFC` | Fundo principal | — |
+| **Surface** | Cinza lavanda claro | `#F3F1F7` | Cards, modais, inputs desativados | — |
+| **Surface Elevated** | Branco puro | `#FFFFFF` | Cards elevados, tooltips | — |
+| **Text Primary** | Roxo escuro quase preto | `#1E152A` | Títulos, corpo principal | 15.2:1 sobre `#FAFAFC` (AAA) |
+| **Text Secondary** | Roxo acinzentado | `#7A6B8C` | Legendas, labels, placeholders | 4.6:1 sobre `#FAFAFC` (AA) |
+| **Text Disabled** | Cinza lavanda médio | `#B8A8C8` | Campos desativados | 2.1:1 (uso apenas em ícones, nunca texto) |
+| **Border** | Cinza lavanda claro | `#E5E0EC` | Bordas de inputs, divisores | — |
+| **Error** | Vermelho vinho | `#B8324A` | Erros de validação, exclusões | 6.8:1 sobre `#FAFAFC` (AA) |
+| **Success** | Verde esmeralda | `#3D9970` | Confirmações, sucesso | 5.2:1 sobre `#FAFAFC` (AA) |
+| **Warning** | Âmbar escuro | `#A67C2E` | Avisos não-críticos | 5.1:1 sobre `#FAFAFC` (AA) |
+
+**Regra de aplicação:** cada cor tem **um único uso primário**. Violeta nunca é usado como texto sobre fundo violeta. Âmbar nunca é usado como texto corrido (apenas em badges, selos e ícones grandes com mínimo 18px).
+
+---
+
+## 3. Paleta Atualizada — Modo Escuro
+
+| Função | Cor | Hex | Uso | Contraste sobre fundo |
+|---|---|---|---|---|
+| **Primária** | Violeta vibrante | `#8B6BC4` | Botões primários, headers | 5.9:1 sobre `#15101E` (AA) |
+| **Secundária** | Âmbar luminoso | `#E8B86A` | Acentos, selos | 7.8:1 sobre `#15101E` (AAA) |
+| **Accent** | Rosa magenta claro | `#E86B9A` | Notificações, alertas | 6.4:1 sobre `#15101E` (AA) |
+| **Background** | Roxo escuro profundo | `#15101E` | Fundo principal | — |
+| **Surface** | Roxo escuro médio | `#2A1F3D` | Cards, modais | — |
+| **Surface Elevated** | Roxo médio claro | `#3D2E57` | Cards elevados, tooltips | — |
+| **Text Primary** | Branco frio | `#F5F3FA` | Títulos, corpo | 15.4:1 sobre `#15101E` (AAA) |
+| **Text Secondary** | Roxo claro suave | `#B8A8C8` | Legendas, labels | 7.2:1 sobre `#15101E` (AAA) |
+| **Text Disabled** | Roxo médio | `#6B5A82` | Campos desativados | 3.2:1 (uso apenas em ícones) |
+| **Border** | Roxo médio escuro | `#4A3A66` | Bordas de inputs | — |
+| **Error** | Vermelho coral | `#E64B63` | Erros | 6.1:1 sobre `#15101E` (AA) |
+| **Success** | Verde menta | `#5CC49A` | Sucesso | 8.4:1 sobre `#15101E` (AAA) |
+| **Warning** | Âmbar claro | `#F4C542` | Avisos | 12.1:1 sobre `#15101E` (AAA) |
+
+**Regra de transição:** modo claro ↔ escuro segue a preferência do sistema operacional. Se o usuário alterar manualmente, a escolha é persistida em `localStorage` com chave `aliada_theme_preference`. A transição entre modos dura 200ms com easing `ease-in-out`, sem flash de conteúdo não-estilizado.
+
+---
+
+## 4. Tipografia
+
+| Uso | Fonte | Peso | Tamanho (mobile) | Tamanho (desktop) | Line-height |
+|---|---|---|---|---|---|
+| H1 (título de tela) | Montserrat | 700 (Bold) | 28px | 36px | 1.2 |
+| H2 (título de seção) | Montserrat | 600 (SemiBold) | 22px | 28px | 1.3 |
+| H3 (título de card) | Montserrat | 600 | 18px | 22px | 1.3 |
+| Body (corpo principal) | Open Sans | 400 (Regular) | 16px | 16px | 1.5 |
+| Body Small (legendas) | Open Sans | 400 | 14px | 14px | 1.4 |
+| Label (rótulos de campo) | Open Sans | 600 | 12px | 12px | 1.3 |
+| Button (texto de botão) | Montserrat | 600 | 16px | 16px | 1.0 |
+| Caption (metadados) | Open Sans | 400 | 12px | 12px | 1.3 |
+
+**Regras:**
+- **RN-T01** — Tamanho base nunca inferior a 16px em qualquer tela.
+- **RN-T02** — Fontes carregadas com `font-display: swap` para evitar FOIT (Flash of Invisible Text).
+- **RN-T03** — Peso mínimo 400 para corpo, 600 para títulos. Nunca usar 300 (Light) em texto principal (perda de legibilidade em telas HD).
+- **RN-T04** — Interlineamento mínimo 1.4 para corpo, 1.2 para títulos.
+- **RN-T05** — Largura máxima de linha: 65 caracteres (≈ 640px) para corpo, para evitar fadiga de leitura.
+
+---
+
+## 5. Sistema de Espaçamento (Grid de 4px)
+
+| Token | Valor | Uso |
+|---|---|---|
+| `space-xxs` | 4px | Espaçamento interno de ícones pequenos |
+| `space-xs` | 8px | Margem entre ícone e label |
+| `space-sm` | 12px | Padding interno de botões pequenos |
+| `space-md` | 16px | Padding padrão de cards, margem entre elementos relacionados |
+| `space-lg` | 24px | Margem entre seções |
+| `space-xl` | 32px | Margem entre blocos principais |
+| `space-xxl` | 48px | Margem entre páginas/fluxos |
+
+**Regra:** todos os valores são múltiplos de 4px. Nenhum espaçamento fora do grid é permitido, exceto em componentes de terceiros (ex: gateway de pagamento).
+
+---
+
+## 6. Componentes e Padrões Visuais
+
+### 6.1. Botões
+
+| Tipo | Cor de fundo | Cor do texto | Borda | Sombra | Altura mínima |
+|---|---|---|---|---|---|
+| **Primário** | Violeta `#6B4C9A` | Branco `#FFFFFF` | Nenhuma | 0 4px 8px rgba(107,76,154,0.20) | 48px |
+| **Secundário** | Transparente | Violeta `#6B4C9A` | 2px sólido violeta | Nenhuma | 48px |
+| **Terciário** | Transparente | Violeta `#6B4C9A` | Nenhuma | Nenhuma | 48px |
+| **Danger** | Vermelho `#B8324A` | Branco `#FFFFFF` | Nenhuma | Nenhuma | 48px |
+| **Disabled** | Cinza `#E5E0EC` | Cinza `#B8A8C8` | Nenhuma | Nenhuma | 48px |
+
+**Regras:**
+- **RN-B01** — Área de toque mínima: 48x48px (WCAG 2.5.5).
+- **RN-B02** — Cantos arredondados: 8px em botões, 12px em cards.
+- **RN-B03** — Estado hover (desktop): escurecer 8% a cor de fundo. Estado active: escurecer 12%.
+- **RN-B04** — Máximo de 1 botão primário por tela. Telas com 2 ações principais usam 1 primário + 1 secundário.
+- **RN-B05** — Texto de botão sempre em sentence case ("Aceitar solicitação"), nunca em ALL CAPS.
+
+### 6.2. Cards
+
+| Elemento | Especificação |
+|---|---|
+| Fundo (modo claro) | Branco `#FFFFFF` |
+| Fundo (modo escuro) | Roxo médio `#2A1F3D` |
+| Borda | 1px sólido `#E5E0EC` (claro) / `#4A3A66` (escuro) |
+| Raio | 12px |
+| Sombra (modo claro) | 0 2px 8px rgba(30,21,42,0.06) |
+| Sombra (modo escuro) | Nenhuma (borda substitui) |
+| Padding interno | 16px |
+
+**Regra:** cards nunca usam degradê. Se houver destaque, usa-se borda superior de 3px na cor âmbar ou violeta, sólida.
+
+### 6.3. Inputs de Formulário
+
+| Estado | Borda | Fundo | Texto |
+|---|---|---|---|
+| Default | 1px `#E5E0EC` | Branco | `#1E152A` |
+| Focus | 2px `#6B4C9A` | Branco | `#1E152A` |
+| Error | 2px `#B8324A` | Branco `#FFF5F7` | `#1E152A` + mensagem em `#B8324A` |
+| Disabled | 1px `#E5E0EC` | `#F3F1F7` | `#B8A8C8` |
+
+**Regras:**
+- **RN-I01** — Altura mínima: 48px.
+- **RN-I02** — Label sempre visível acima do campo (nunca placeholder como único label).
+- **RN-I03** — Mensagem de erro aparece abaixo do campo, em 14px, com ícone de alerta.
+- **RN-I04** — Focus state obrigatório para navegação por teclado (acessibilidade).
+
+### 6.4. Ícones
+
+- **Estilo:** linha (outline), espessura 1.5px, cantos arredondados suaves.
+- **Tamanho padrão:** 24x24px (grid de 24).
+- **Cor:** herda a cor do texto pai, exceto em estados ativos (primária) ou de alerta (accent/error).
+- **Biblioteca:** Lucide Icons (open source, consistente, leve).
+- **Regra:** ícones nunca são usados sozinhos sem label em ações críticas (ex: excluir, cancelar). Sempre ícone + texto.
+
+### 6.5. Selos e Badges
+
+| Tipo | Fundo | Texto | Borda | Uso |
+|---|---|---|---|---|
+| Verificação | Âmbar `#D4A04A` | Branco `#FFFFFF` | Nenhuma | "Identidade confirmada" |
+| Status ativo | Verde `#3D9970` | Branco | Nenhuma | "MEI ativo" |
+| Status pendente | Âmbar escuro `#A67C2E` | Branco | Nenhuma | "Aguardando" |
+| Status inativo | Cinza `#7A6B8C` | Branco | Nenhuma | "Vencido" |
+| Erro | Vermelho `#B8324A` | Branco | Nenhuma | "Falha" |
+
+**Regra:** badges têm altura de 24px, padding horizontal de 8px, raio de 12px (pílula). Nunca usam degradê.
+
+---
+
+## 7. Fotografia e Ilustração
+
+### 7.1. Diretrizes de Fotografia
+
+| Elemento | O que fazer | O que não fazer |
+|---|---|---|
+| **Profissional** | De pé, olhando para a câmera, postura de gestora (braços cruzados, mãos no tablet, segurando celular) | De joelhos, de costas, limpando vaso, esfregando chão |
+| **Ambiente** | Casas iluminadas, minimalistas, organizadas, com luz natural | Ambientes escuros, bagunçados, com "antes" da sujeira |
+| **Composição** | Profissional em 1/3 da imagem, ambiente em 2/3 | Profissional ocupando 100% do frame |
+| **Diversidade** | Representação de etnias, idades (25-55), biotipos variados | Apenas um perfil estereotipado |
+| **Tratamento** | Saturação natural, contraste suave, sem filtros pesados | Filtros vintage, HDR excessivo, pele artificial |
+
+**Regra:** toda foto de profissional deve passar pelo "Teste da Autonomia" — se a imagem faz a profissional parecer empresária ou empregada? Se empregada → reprovada.
+
+### 7.2. Ilustrações
+
+- **Estilo:** flat design, sem degradê, sem sombras realistas.
+- **Cores:** paleta restrita a violeta, âmbar e branco (máximo 3 cores por ilustração).
+- **Uso:** apenas em telas vazias (empty states), onboarding e comunicação institucional.
+- **Proibição:** ilustrações nunca substituem fotos de profissionais em perfis públicos.
+
+---
+
+## 8. Diretrizes de UI/UX para Desenvolvimento (Obrigatórias)
+
+### 8.1. Acessibilidade (WCAG 2.1 Nível AA — obrigatório em todas as telas)
+
+| Requisito | Critério de aceite | Como validar |
+|---|---|---|
+| **Contraste mínimo** | 4.5:1 para texto normal, 3:1 para texto grande (≥18px ou ≥14px bold) | Ferramenta: WebAIM Contrast Checker |
+| **Área de toque** | Mínimo 44x44px (iOS) / 48x48px (Material) | Inspecionar no DevTools com overlay de toque |
+| **Navegação por teclado** | Todos os elementos interativos acessíveis via Tab, com foco visível | Testar sem mouse em desktop |
+| **Leitores de tela** | Todos os ícones têm `aria-label`, todas as imagens têm `alt` descritivo | Testar com VoiceOver (iOS) e TalkBack (Android) |
+| **Redução de movimento** | Respeitar `prefers-reduced-motion` do sistema | Desativar animações quando preferido |
+| **Zoom até 200%** | Layout não quebra, texto não sobreposição | Testar com zoom do navegador |
+| **Idioma da página** | `<html lang="pt-BR">` declarado | Inspecionar código-fonte |
+| **Títulos hierárquicos** | H1 → H2 → H3 em ordem, sem pular níveis | Validar com Lighthouse |
+
+**RN-A01** — Nenhuma tela é publicada sem passar em auditoria de acessibilidade automatizada (Lighthouse ≥ 90) e manual (teste com leitor de tela).
+
+### 8.2. Performance (PWA — Mobile-First)
+
+| Métrica | Alvo | Ferramenta de medição |
+|---|---|---|
+| **First Contentful Paint (FCP)** | ≤ 1.8s em 4G | Lighthouse |
+| **Largest Contentful Paint (LCP)** | ≤ 2.5s em 4G | Lighthouse |
+| **Cumulative Layout Shift (CLS)** | ≤ 0.1 | Lighthouse |
+| **Time to Interactive (TTI)** | ≤ 3.8s em 4G | Lighthouse |
+| **Total Blocking Time (TBT)** | ≤ 200ms | Lighthouse |
+| **Peso da primeira carga** | ≤ 300KB comprimidos (JS + CSS + fontes) | Bundle analyzer |
+| **Peso por sessão típica** | ≤ 2MB (incluindo imagens) | Network tab |
+| **Funcionamento offline** | Agenda, acordos, carteira, registro de execução funcionam sem conexão | Service Worker + IndexedDB |
+
+**Regras técnicas:**
+- **RN-P01** — Imagens servidas em WebP/AVIF com fallback para JPEG. Lazy loading obrigatório para imagens abaixo da dobra.
+- **RN-P02** — Fontes carregadas com `preload` e `font-display: swap`.
+- **RN-P03** — JavaScript dividido em chunks por rota (code splitting).
+- **RN-P04** — Service Worker com estratégia stale-while-revalidate para assets estáticos.
+- **RN-P05** — Animações usam `transform` e `opacity` (nunca `width`, `height`, `top`, `left`) para evitar repaint.
+- **RN-P06** — Teste obrigatório em: Moto G Power (Android de entrada), iPhone SE (2ª geração), Chrome Desktop (1366x768).
+
+### 8.3. Responsividade (Breakpoints)
+
+| Breakpoint | Largura | Layout |
+|---|---|---|
+| **Mobile small** | 320–374px | 1 coluna, padding 16px |
+| **Mobile large** | 375–424px | 1 coluna, padding 16px |
+| **Tablet** | 425–767px | 1-2 colunas, padding 24px |
+| **Desktop small** | 768–1023px | 2 colunas, padding 32px |
+| **Desktop large** | ≥ 1024px | 2-3 colunas, padding 48px, largura máxima 1200px centralizada |
+
+**Regras:**
+- **RN-R01** — Mobile-first: CSS base é para 320px, media queries adicionam complexidade.
+- **RN-R02** — Nenhuma funcionalidade é exclusiva de desktop. Tudo funciona em mobile.
+- **RN-R03** — Em desktop, sidebar de navegação fixa à esquerda (240px). Em mobile, bottom navigation bar fixa.
+
+### 8.4. Estados de Carga e Erro
+
+| Estado | Comportamento |
+|---|---|
+| **Carregando (skeleton)** | Exibir skeleton screen com a forma do conteúdo esperado, pulsando em `#F3F1F7` → `#E5E0EC` (claro) ou `#2A1F3D` → `#3D2E57` (escuro). Duração do pulso: 1.5s. |
+| **Carregando (spinner)** | Usar apenas em botões (ex: "Enviando..."). Spinner de 20px, cor violeta. |
+| **Erro de rede** | Tela com ícone, mensagem "Verifique sua conexão", botão "Tentar novamente". Dados em cache permanecem visíveis. |
+| **Erro de validação** | Mensagem abaixo do campo, em vermelho, com ícone. Nunca alert nativo do navegador. |
+| **Empty state** | Ilustração flat + mensagem + CTA primário. Ex: "Você ainda não tem clientes. Convide seu primeiro cliente." |
+| **Erro 500 (servidor)** | Tela com mensagem "Algo deu errado. Nossa equipe já foi notificada.", botão "Voltar ao início". Log enviado automaticamente para monitoramento. |
+
+**RN-E01** — Nenhum estado de carga bloqueia a interação com outros elementos da tela (exceto modais de confirmação crítica).
+
+### 8.5. Microinterações e Feedback
+
+| Ação | Feedback |
+|---|---|
+| **Toque em botão** | Escurecer 8% a cor de fundo (100ms) |
+| **Sucesso (ex: acordo confirmado)** | Toast verde no topo, 3s de duração, com ícone de check |
+| **Erro (ex: falha de envio)** | Toast vermelho no topo, 5s de duração, com ícone de alerta e botão "Tentar novamente" |
+| **Confirmação crítica (ex: excluir conta)** | Modal com fundo escurecido, botão "Cancelar" (secundário) à esquerda, botão "Excluir" (danger) à direita |
+| **Pull-to-refresh** | Ícone violeta girando, puxar mínimo 60px |
+| **Swipe (ex: excluir item da lista)** | Swipe para esquerda revela fundo vermelho com ícone de lixeira |
+
+**Regras:**
+- **RN-M01** — Duração de animações: 100-300ms. Nunca > 500ms (sensação de lentidão).
+- **RN-M02** — Easing padrão: `cubic-bezier(0.4, 0.0, 0.2, 1)` (Material Design standard).
+- **RN-M03** — Respeitar `prefers-reduced-motion`: se ativo, todas as animações são instantâneas (0ms).
+
+### 8.6. Navegação e Arquitetura de Informação
+
+**Estrutura de navegação (mobile):**
+- **Bottom navigation bar** com 5 itens (máximo): Início, Agenda, Solicitações, Perfil, Mais.
+- **Top app bar** com título da tela atual, botão de voltar (se não for tela raiz) e ações contextuais (máximo 2 ícones).
+
+**Regras:**
+- **RN-N01** — Máximo de 3 níveis de profundidade na navegação (ex: Início → Solicitação → Acordo).
+- **RN-N02** — Botão de voltar sempre presente em telas secundárias.
+- **RN-N03** — Gestos de swipe para voltar (iOS) devem funcionar em todas as telas.
+- **RN-N04** — Deep linking: toda tela tem uma URL única e compartilhável (ex: `/acordo/12345`).
+
+### 8.7. Formulários e Input de Dados
+
+| Princípio | Implementação |
+|---|---|
+| **Progressive disclosure** | Mostrar apenas campos necessários. Campos opcionais ficam em "Mostrar mais". |
+| **Validação em tempo real** | Validar ao sair do campo (onBlur), não a cada caractere. |
+| **Máscaras de input** | CPF: `000.000.000-00`. Telefone: `(00) 00000-0000`. Pix: validação por tipo (CPF, CNPJ, e-mail, telefone, chave aleatória). |
+| **Autofill** | Usar `autocomplete` corretamente (ex: `autocomplete="name"`, `autocomplete="tel"`). |
+| **Teclado numérico** | Campos de valor, telefone, CEP abrem teclado numérico (`inputmode="numeric"`). |
+| **Upload de arquivo** | Limite de 5MB por arquivo. Formatos: JPEG, PNG, PDF. Compressão automática de imagens no cliente antes do upload. |
+
+**RN-F01** — Nenhum formulário tem mais de 7 campos visíveis sem paginação ou accordion.
+
+### 8.8. Segurança e Privacidade na Interface
+
+| Requisito | Implementação |
+|---|---|
+| **Dados sensíveis mascarados** | CPF: `***.123.456-**`. Chave Pix: mostrar apenas os 4 últimos caracteres. |
+| **Sessão** | Timeout de 30 dias em dispositivo confiável. Novo dispositivo exige confirmação. |
+| **Logout remoto** | Tela "Dispositivos conectados" com botão "Encerrar sessão" em cada dispositivo. |
+| **Consentimento** | Checkbox desmarcado por padrão para coleta de dados opcionais (ex: localização, antecedentes). |
+| **Exclusão de conta** | Fluxo em 3 etapas: (1) aviso de consequências, (2) confirmação com digitação de "EXCLUIR", (3) e-mail de confirmação com link válido por 24h. |
+
+**RN-S01** — Nenhum dado sensível (CPF, chave Pix, endereço) é exibido em capturas de tela ou compartilhamento de tela (usar `FLAG_SECURE` no Android e CSS `user-select: none` + overlay em elementos críticos).
+
+---
+
+## 9. Diferenciação Visual de ZELO (Módulo Interno)
+
+ZELO não é marca separada, mas precisa de diferenciação sutil dentro do mesmo app.
+
+| Elemento | ALIADA (modo profissional) | ZELO (modo contratante) |
+|---|---|---|
+| **Cor primária** | Violeta `#6B4C9A` | Violeta `#8B6BC4` (tom mais claro, mesmo matiz) |
+| **Cor de destaque** | Âmbar `#D4A04A` | Rosa magenta `#D94C7C` |
+| **Tipografia de títulos** | Montserrat (serifa moderna) | Montserrat (mesma fonte, mas peso 500 em vez de 600) |
+| **Tom de voz** | "Sua empresa, sua gestão" | "Encontre a profissional ideal" |
+| **Fotos** | Profissionais de pé, postura de gestora | Ambientes limpos, minimalistas, organizados |
+| **Ícones** | Linha (outline) | Preenchidos (filled) |
+| **Bordas de cards** | 12px | 16px (arredondamento mais suave) |
+
+**Exemplo prático:**
+- ALIADA: botão "Aceitar Solicitação" em violeta `#6B4C9A`, tipografia Montserrat 600.
+- ZELO: botão "Solicitar Disponibilidade" em violeta `#8B6BC4`, tipografia Montserrat 500.
+
+**Justificativa:** o contratante não vê dados de gestão (preço, agenda, carteira), então a diferenciação visual reforça que ele está em um "espaço diferente", sem criar confusão de marca.
+
+---
+
+## 10. O Que Fazer e O Que Não Fazer (Checklist de QA)
+
+### ✅ O Que Fazer
+
+- [ ] Usar violeta em botões de ação principal (máximo 1 por tela).
+- [ ] Usar âmbar em selos, badges e ícones de verificação (nunca em texto corrido).
+- [ ] Usar rosa magenta em notificações e CTAs secundários.
+- [ ] Manter contraste mínimo AA (4.5:1 para texto normal, 3:1 para texto grande).
+- [ ] Testar em dispositivo real (Android de entrada, tela HD) antes de aprovar.
+- [ ] Usar modo escuro automaticamente (seguir preferência do sistema).
+- [ ] Fornecer feedback visual para toda interação (toque, sucesso, erro).
+- [ ] Usar skeleton screens em vez de spinners genéricos.
+- [ ] Implementar navegação por teclado e leitor de tela.
+- [ ] Comprimir imagens automaticamente no cliente antes do upload.
+
+### ❌ O Que Não Fazer
+
+- [ ] Usar degradês em qualquer superfície (botões, cards, headers, fundos).
+- [ ] Usar vermelho/amarelo vibrante como cor primária (transmite "liquidação").
+- [ ] Usar mais de 2 cores vibrantes na mesma tela (poluição visual).
+- [ ] Usar fotos de profissionais de joelhos, de costas ou limpando vaso.
+- [ ] Usar termos como "faxina", "diarista", "patrão" (risco jurídico).
+- [ ] Usar bordas arredondadas excessivas (>24px) em botões.
+- [ ] Usar fundos coloridos em telas de formulário (reduz legibilidade).
+- [ ] Usar ALL CAPS em textos longos (dificulta leitura).
+- [ ] Usar animações > 500ms (sensação de lentidão).
+- [ ] Usar alert nativo do navegador (substituir por toast ou modal).
+- [ ] Usar placeholder como único label de campo.
+- [ ] Bloquear interação com a tela durante carregamento (exceto modais críticos).
+
+---
+
+## 11. Casos-Limite e Validação Técnica
+
+| Situação | Comportamento esperado |
+|---|---|
+| **Tela com 320px de largura** | Layout não quebra, texto não sobreposição, botões mantêm 48px de altura. |
+| **Aparelho sem suporte a WebP** | Fallback para JPEG automático. |
+| **Conexão 3G lenta (750kbps)** | Primeira carga em ≤ 5s, skeleton screen exibido imediatamente. |
+| **Sem conexão (offline)** | Agenda, acordos, carteira funcionam. Solicitações novas ficam em fila e sincronizam quando reconectar. |
+| **Usuário com daltonismo (deuteranopia)** | Contraste violeta/âmbar mantido (testar com simulador de daltonismo). Nunca usar cor como único indicador de estado (sempre cor + ícone + texto). |
+| **Usuário com baixa visão (zoom 200%)** | Layout se adapta, texto não sobreposição, navegação por teclado funciona. |
+| **Aparelho com `prefers-reduced-motion` ativo** | Todas as animações desativadas, transições instantâneas. |
+| **Dois modos (ALIADA e ZELO) na mesma conta** | Troca de modo exige aceite dos termos específicos. Identidade visual muda conforme o modo ativo. |
+| **Print de tela com dados sensíveis** | CPF, chave Pix e endereço mascarados automaticamente (exceto se a profissional optar por mostrar). |
+
+---
+
+## 12. Entregáveis Obrigatórios para Desenvolvimento
+
+| Entregável | Formato | Responsável |
+|---|---|---|
+| Design System completo (Figma) | Arquivo Figma com componentes, tokens e variantes | Design |
+| Guia de estilo (Style Guide) | PDF com paleta, tipografia, espaçamento, componentes | Design |
+| Protótipo interativo (Figma) | Protótipo navegável com todos os fluxos do MVP | Design |
+| Especificação de componentes (Storybook) | Documentação técnica de cada componente com props e estados | Dev + Design |
+| Auditoria de acessibilidade (Lighthouse) | Relatório com score ≥ 90 em todas as telas | QA |
+| Teste em dispositivos reais | Relatório de teste em Moto G Power, iPhone SE, Chrome Desktop | QA |
+| Validação de contraste | Planilha com todas as combinações de cor e contraste medido | Design + QA |
+| Teste de performance (Lighthouse) | Relatório com FCP ≤ 1.8s, LCP ≤ 2.5s, CLS ≤ 0.1 | Dev |
+
+---
+
+## 13. Aprovação e Próximos Passos
+
+**Status:** Proposta C (Violeta & Âmbar) com cores cheias — **APROVADA** para desenvolvimento.
+
+**Próximos passos:**
+1. Design entrega Design System completo em Figma até **20/11/2026**.
+2. Dev implementa componentes base (botões, inputs, cards) em Storybook até **27/11/2026**.
+3. QA realiza auditoria de acessibilidade e performance em todas as telas do MVP até **04/12/2026**.
+4. Lançamento da primeira versão (Fase 0 — Concierge) previsto para **15/12/2026**.
+
+---

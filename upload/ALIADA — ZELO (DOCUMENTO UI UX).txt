@@ -1,0 +1,618 @@
+# DOCUMENTO UI/UX — ALIADA · ZELO · SUPERFÍCIE PÚBLICA · ADMINISTRAÇÃO
+**Especificação de interface vinculada ao PRD v1.00 Canônica | 4 superfícies · 150 telas · 70 componentes · 18 templates de mensagem**
+Natureza: normativa derivada. Toda regra do PRD prevalece sobre esta especificação em caso de conflito. Toda ausência estrutural do PRD é reproduzida aqui como **ausência de rota, de nó de DOM e de item de menu** — nunca como controle desabilitado, oculto por CSS ou gated por aviso.
+
+---
+
+## PARTE A — ESPECIFICAÇÃO MATERIAL
+
+### A0. Premissas declaradas e sensibilidade
+
+| # | Premissa | Confiança | Sensibilidade da conclusão |
+|---|---|---|---|
+| P1 | Duas PWAs com `manifest` próprios, `scope` próprio (`/aliada/`, `/zelo/`), service workers independentes, ícones e `theme_color` distintos, servidas do mesmo origin | 0,93 | Se a instalação dupla falhar em iOS 16.4 (mesmo origin, dois manifests), a arquitetura cai para subdomínios dedicados — permitido pelo PRD §65.Impacto: reescrever 12 rotas absolutas e o contrato de prévia no servidor de borda |
+| P2 | Fuso único no lançamento (`America/Sao_Paulo`), relógio de "horas úteis" derivado de calendário institucional versionado | 0,88 | Sem calendário publicado, os prazos de 24h/48h úteis da conferência documental são intestáveis. Bloqueia AD-04 |
+| P3 | Distância calculada por centróide de bairro/CEP, nunca por `navigator.geolocation` | 0,97 | Uso de GPS do aparelho violaria §3.1 e §64.3 (telemetria). Componente de mapa é proibido de instanciar geolocalização |
+| P4 | Lembretes automáticos 24h/4h são recurso PRO (§51.1); eventos transacionais (solicitação, acordo, cancelamento) seguem a matriz §58 em qualquer plano | 0,61 | Se a leitura correta for "lembretes em todos os planos", alterar 1 guard de plano e 2 linhas da matriz. Ambiguidade registrada em D4 |
+| P5 | Avaliação feita pela profissional sobre o contratante não é publicada em perfil público de contratante (inexistente no PRD §5.1); é revelada apenas às partes na publicação cega | 0,58 | Se houver agregação pública de reputação de contratante, surgem 3 telas novas e um vetor de pressão sobre avaliação. Ambiguidade registrada em D4 |
+| P6 | Peso do bundle: cada aplicação ≤300 KB comprimidos na primeira carga; lógica de resiliência ≤5 KB; sem bibliotecas externas de rede/storage | 0,90 | Impõe renderização no servidor de borda para prévias, roteamento por importação dinâmica e virtualização de listas |
+
+**Contagem de superfícies e telas**
+
+| Superfície | Prefixo de ID | Telas | Escopo de instalação |
+|---|---|---|---|
+| Compartilhadas (autenticação, conta, suporte, mural) | C | 30 | Instanciadas por aplicação, com identidade visual própria |
+| ALIADA | A | 55 | `/aliada/` |
+| ZELO | Z | 30 | `/zelo/` |
+| Pública (sem conta) | P | 11 | `/zelo/p/{slug}` + institucionais |
+| Administração | AD | 24 | Domínio lógico separado |
+| **Total** | — | **150** | — |
+
+---
+
+### A1. Arquitetura de navegação
+
+#### A1.1 ALIADA — navegação raiz (TabBar, 5 destinos)
+
+| Ordem | Rótulo | Ícone | Rota | Badge permitido | Badge proibido |
+|---|---|---|---|---|---|
+| 1 | Hoje | casa-relógio | `/aliada/hoje` | ponto de "sessão de hoje existe" | contagem de tarefas pendentes, progresso, tempo |
+| 2 | Agenda | calendário | `/aliada/agenda` | nenhum | ocupação, horas, dias consecutivos |
+| 3 | Orçamentos | calculadora | `/aliada/orcamentos` | nenhum | — |
+| 4 | Carteira | pessoas | `/aliada/carteira` | nenhum | variação de contador público |
+| 5 | Mais | menu | `/aliada/mais` | ponto de Mural não lido; ponto de solicitação nova | taxa/velocidade de resposta, recusas |
+
+**Menu "Mais" — grupos fixos, nesta ordem:**
+
+| Grupo | Itens |
+|---|---|
+| Perfil e divulgação | Perfil público e prévia (A-37) · Serviços e capacidades (A-38) · Limites e insumos (A-39) · Área de atendimento (A-40) · Serviços regulados (A-41) · Referências (A-42) · Pagamento e condições (A-43) · Política de cancelamento (A-44) · Link de divulgação (A-46/A-47) |
+| Solicitações e reputação | Caixa de solicitações (A-02) · Avaliações (A-53/A-54) |
+| Assinatura | Minha Assinatura (A-50) · Conferência documental (A-48, **só existe no DOM para anual pago com primeira cobrança confirmada**) · Benefícios incluídos (A-51, **só existe com portão aberto**) |
+| Autonomia e dados | Painel de Autonomia (A-52) · Relatórios (A-55, PRO) · Exportação de dados (A-28) |
+| Segurança | Segurança no atendimento (A-18 / C-28 / C-29) · Segurança da conta (C-18) · Ocultar perfil (A-45) |
+| Ajuda e avisos | Mural de Avisos (C-25) · Central de ajuda (C-22) · Fale Conosco (C-23) · Meus dados e direitos (C-26) |
+| Conta | Notificações (C-27) · Cidade e UF (C-20) · Sair · Excluir conta (C-19) |
+| Travessia | **"Contratar um serviço para minha casa (ir para o ZELO)"** — ícone de casa, rótulo de ação pessoal, separado visual e semanticamente do item de link (ícone de compartilhar, rótulo de captação). Abre a **entrada** do ZELO. Nunca troca sessão automaticamente |
+
+#### A1.2 ZELO — navegação raiz (TabBar, 5 destinos)
+
+| Ordem | Rótulo | Rota | Observação |
+|---|---|---|---|
+| 1 | Buscar | `/zelo/buscar` | composer de pedido como tela inicial |
+| 2 | Pedidos | `/zelo/solicitacoes` | solicitações + acordos, segmentados por estado |
+| 3 | Favoritos | `/zelo/favoritos` | 50 profissionais, lista privada |
+| 4 | Imóveis | `/zelo/imoveis` | até 10 ativos |
+| 5 | Mais | `/zelo/mais` | Perfil e conta · Segurança (C-28/C-29) · Minhas Recomendações (fase 2) · Pedidos em aberto (fase 2) · Mural · Ajuda · Fale Conosco · Direitos · Notificações · Excluir conta · Atalho "Sou profissional (ir para a ALIADA)" |
+
+#### A1.3 Administração — navegação lateral (7 grupos)
+
+Fila humana (conferência documental, licenças) · Moderação (denúncias, avaliações, recomendações) · Atendimento (Fale Conosco, triagem, canal de direitos) · Catálogo e busca (serviços, classificação de campos, coeficientes, pesos) · Comercial (planos, cupons, portão do clube) · Conformidade (auditoria de ordenação, trilha de ações, indicadores-zero, incidentes, cache) · Financeiro (contribuição líquida, participação anual, notas).
+
+Visibilidade por papel: `SuperAdmin` vê tudo; `Admin` não vê moderação nem status individual de profissional; `Gestor` não vê planos nem financeiro sensível; `Suporte` não vê níveis, financeiro nem configuração de plano; `Financeiro` não vê moderação nem planos. Itens sem permissão **não são renderizados** e a rota responde 404, não 403 com descrição do recurso.
+
+#### A1.4 Tabela de rotas e guardas (extrato normativo)
+
+| Rota | Guarda | Comportamento na falha do guarda |
+|---|---|---|
+| `/aliada/*` | sessão ativa + aceite dos termos ALIADA | redireciona à entrada ALIADA; nunca à entrada ZELO |
+| `/zelo/*` | sessão ativa + aceite dos termos ZELO | idem, espelhado |
+| `/aliada/conferencia` | `plano=ciclo_anual` **E** `primeira_cobranca=confirmada` | **404 de rota inexistente** para LIVRE, mensal e experiência. Nenhum item de menu, nenhum aviso de bloqueio |
+| `/aliada/link` | assinatura paga ativa **ou** experiência | LIVRE: renderiza A-47 (prévia explicativa), sem endereço ativo |
+| `/aliada/checklist-acordo/{id}` | titularidade + vínculo 1:1 com acordo | 404; nunca lista de outro vínculo |
+| `/aliada/checklist-privado/{id}` | titularidade + vínculo 1:1 com compromisso próprio | 404; rota não compartilha handler com a anterior |
+| `/zelo/p/{slug}` | nenhuma (público) | estados P-04/P-05/P-06 |
+| `/zelo/p/{slug}` acima de 30 req/min por origem | limitador de borda | resposta neutra idêntica para perfil existente e inexistente |
+| `/admin/*` | papel + 2FA para topo | 404 |
+| `/admin/filas/conferencia` | papel ∈ {Gestor, SuperAdmin} | 404 |
+| `/publica/selos` | nenhuma | sempre 200, somente leitura, sem coleta, sem métrica de comportamento |
+
+---
+
+### A2. Sistema de design — tokens
+
+#### A2.1 Tipografia e alvo de toque
+
+| Token | Valor | Regra |
+|---|---|---|
+| `font.size.base` | 16 px | piso absoluto; nenhum texto corrido abaixo |
+| `font.size.legenda` | 16 px | legendas não reduzem o piso |
+| `font.size.titulo3` | 20 px / 600 | título de seção |
+| `font.size.titulo2` | 24 px / 700 | título de tela |
+| `font.size.titulo1` | 28 px / 700 | título de fluxo |
+| `font.size.valorQuitacao` | **24 pt (=32 px) ou mais, negrito** | obrigatório em Z-20 e A-13, imediatamente acima da chave |
+| `lineHeight.corpo` | 1,5 | leitura em campo, sob sol |
+| `touch.min` | 44 × 44 px | piso; 48 px para ações primárias e itens de checklist |
+| `touch.gap` | ≥8 px | impede toque adjacente acidental em item marcável |
+
+#### A2.2 Cor e contraste (candidatos; verificação AA obrigatória em CI)
+
+| Token | ALIADA | ZELO | Uso |
+|---|---|---|---|
+| `brand.primary` | `#0F5C46` | `#1B3A6B` | ações primárias, cabeçalho |
+| `brand.onPrimary` | `#FFFFFF` | `#FFFFFF` | texto sobre primária |
+| `surface.base` | `#FFFFFF` | `#FFFFFF` | fundo |
+| `surface.sunken` | `#F3F4F6` | `#F3F4F6` | grupos, cartões |
+| `text.primary` | `#14181F` | `#14181F` | corpo |
+| `text.secondary` | `#4A5260` | `#4A5260` | apoio, mínimo 4,5:1 |
+| `state.alert` | `#8A1C1C` | `#8A1C1C` | trava rígida, erro |
+| `state.warning` | `#7A4B00` | `#7A4B00` | divergência avisável |
+| `state.ok` | `#14532D` | `#14532D` | confirmação |
+| `level.pro.outline` | borda 1 px + fundo `#F7FAF9` | — | Nível 2 e 3: **mesmo visual**, diferença apenas pelo selo textual |
+
+Regras de cor vinculantes: nenhum estado é comunicado **só** por cor; toda sinalização carrega texto e forma. Contraste mínimo 4,5:1 para texto e 3:1 para componentes e bordas de foco. Nenhum token de cor é usado para distinguir plano LIVRE de plano pago em termos de segurança.
+
+#### A2.3 Espaçamento, grid, elevação
+
+`space`: 4, 8, 12, 16, 24, 32, 48. `radius`: 8 (campo), 12 (cartão), 16 (folha modal). Grid de 4 colunas em <600 px, 8 em 600–899, 12 em ≥900. Margem lateral 16 px (320–599), 24 px (≥600). Elevação apenas em folhas modais e barra de ação fixa; sombras nunca sinalizam hierarquia de plano.
+
+#### A2.4 Tokens de movimento
+
+Duração 120–200 ms, `prefers-reduced-motion` desliga translação e paralaxe. Nenhum contador regressivo animado, nenhuma pulsação de urgência, nenhum confete em aceite de serviço.
+
+---
+
+### A3. Biblioteca de componentes — 70 itens
+
+#### G1 · Estrutura e navegação (8)
+
+| ID | Componente | Anatomia e variantes | Regras |
+|---|---|---|---|
+| K01 | `AppShell` | área de cabeçalho + conteúdo rolável + barra inferior **ou** barra de ação | `padding-bottom: env(safe-area-inset-bottom)`; nunca sobrepõe conteúdo |
+| K02 | `AppHeader` | H1 raiz (marca + ação secundária) · H2 detalhe (voltar + título + até 1 ação) · H3 assistente (voltar + progresso + salvar rascunho) · H4 sessão (cliente + imóvel fixos) · H5 somente leitura (voltar + título + selo de estado) | H4 é `position: sticky`, não colapsa em rolagem; identifica cliente e imóvel em duas linhas com rótulo de origem |
+| K03 | `TabBar` | 5 destinos, rótulo sempre visível | badge conforme A1.1/A1.2; nenhum badge derivado de prontidão |
+| K04 | `ActionBar` | 1 ação primária + até 2 secundárias, fixa ao fundo | em telas de decisão jurídica, primária sempre accompagnada de resumo do que se aceita |
+| K05 | `WizardProgress` | "Passo 3 de 7" + barra | 3–4 perguntas por tela, teto normativo |
+| K06 | `BackGuard` | diálogo "Salvar rascunho / Descartar / Continuar" | rascunho vive só em memória temporária da tela; nunca fila de operações |
+| K07 | `ContextSessionHeader` | rótulo de origem + nome/identificação + apelido do imóvel | "Cliente ZELO" vs "Cliente próprio — fora do ZELO";后者 permanente |
+| K08 | `LegalFooter` | links: Entenda nossos Selos · Aviso de Privacidade · Termos · Canal de direitos sem conta · Encarregado nomeado · Central de ajuda | presente em todas as telas públicas; ausência de links externos e de redes sociais |
+
+#### G2 · Formulário e entrada (14)
+
+K09 `Field` (rótulo, ajuda, erro, obrigatório) · K10 `InputText` (com contador de caracteres: 300 perfil, 100 item, 150 pagamento, 200 recomendação, 80 título mural, 1500 texto mural) · K11 `InputDocument` (texto normalizado ≤14 sem pontuação, aceita letras e números, Módulo 11 no cliente **e espelho obrigatório no servidor**, rejeita sequências repetidas) · K12 `InputCode` (6 dígitos, colar nativo, reenvio com temporização neutra) · K13 `PasswordField` · K14 `Select` · K15 `SegmentedControl` · K16 `ChipGroup` (seleção múltipla com estados "faz"/"não faz"/"não respondido") · K17 `Toggle` com declaração textual · K18 `Stepper` de quantidade (0–99, alvo 48 px) · K19 `DualMoneyRange` (dois campos mínimo/máximo, sempre faixa, **nunca valor único**, sem arredondamento imposto, sem piso/teto) · K20 `DatePicker` (dia, com datas bloqueadas visíveis e primeira data válida destacada) · K21 `WindowPicker` (manhã, tarde, dia inteiro, noite + hora de início) · K22 `QuantityMatrix` (item × quantidade × sub-pergunta obrigatória).
+
+Regras transversais de K09–K22: erro sempre em texto abaixo do campo, com linguagem comum e ação de correção; nenhum `placeholder` como único rótulo; nenhum campo que aceite credencial de acesso, dado clínico, nome/telefone de terceiro, tamanho de equipe, preferência de visita, sinal antecipado ou percentual de adiantamento. Esses campos **não existem no esquema de formulário**, não são removidos em runtime.
+
+#### G3 · Seleção de domínio (8)
+
+K23 `ServicePicker` (A1/A2/A3 exclusivo; B, C, E múltiplos) · K24 `ExtraConfigurator` (sub-perguntas de B1–B15 e C1–C3) · K25 `FloorCompatibilityGate` (dupla via: D3+equipamento próprio **ou** equipamento no imóvel; nunca cumulativa) · K26 `CapacityDeclaration` (D1–D4, resposta negativa completa o bloco; D2 exige ciência expressa de risco e EPI) · K27 `LimitDeclaration` (área, banheiros, quartos, andar sem elevador, escadas íngremes, altura, peso por item) · K28 `InsumoPicker` (levo/uso do contratante/tanto faz + lista de produtos que não usa) · K29 `AreaRadiusPicker` (bairro-base, cidade, UF, raio 5/10/15/20/30 ou cidade toda, regiões excluídas, deslocamento sim/não/faixa/combinar) · K30 `PropertySummary` (retrato físico sem endereço exato, sem credencial, sem imagem).
+
+#### G4 · Estado e reputação (8)
+
+| ID | Componente | Regra vinculante |
+|---|---|---|
+| K31 | `FactualLabel` | 3 estados. Não conferida e Em análise exibem **o mesmo texto base**; Em análise acrescenta "Conferência de documento em análise." Nunca "não verificada". Idêntico em LIVRE, mensal e anual |
+| K32 | `DocumentSeal` | só com estado = Conferida; explicação em um toque declara: sem antecedentes, sem biometria, sem idoneidade de terceiros, sem garantia de conduta futura |
+| K33 | `LevelContainer` | Nível 1 neutro; Níveis 2 e 3 mesmo contorno/fundo; Nível 3 acresce selo "Qualidade Comprovada" |
+| K34 | `RatingSummary` | média e contagem só com ≥3 avaliações; abaixo: "Ainda sem avaliações suficientes"; limiar idêntico na prévia de compartilhamento |
+| K35 | `ClientCounter` | contratantes distintos com acordo concluído; informativo; nunca meta, nunca comparação |
+| K36 | `ReferenceCounter` | "X referências informadas"; zero nome, zero telefone, zero disparo |
+| K37 | `StatusPill` | um por estado de máquina (§69); rótulo factual, sem juízo |
+| K38 | `StateTimeline` | linha de estados com data/hora de **eventos de ciclo** (confirmação, conclusão, cancelamento). Proibido exibir hora de entrada/saída de execução ou duração de tarefa |
+
+#### G5 · Avisos e conformidade (8)
+
+K39 `FixedNotice` (persistente no topo; usado para credenciais na conversa e para não custódia) · K40 `WarningCard` (divergência avisável: fato + consequência prática; **nunca** reduz pontuação) · K41 `RigidBlockAlert` (motivo em linguagem comum + busca alternativa; inajustável) · K42 `EmptyState` (ilustração neutra + frase + ação; nunca tela vazia em busca) · K43 `ConsentBlock` (caixa desmarcada por padrão, texto destacado, versão do documento) · K44 `QuotaNotice` (aviso neutro de teto; bloqueia só o próximo salvamento/fixação, nunca o cálculo nem o pedido) · K45 `UpsellNotice` (texto padrão: "Você pode continuar no plano gratuito. O plano pago adiciona [lista objetiva]") · K46 `PartialResultNotice` (busca parcial >3 s + refinar).
+
+#### G6 · Execução e resiliência (8)
+
+| ID | Componente | Especificação |
+|---|---|---|
+| K47 | `ChecklistSection` | 4 seções na ordem: Alertas da casa (não marcável, persistente) → Prioritários → Secundários (visualmente separados) → Notas privadas |
+| K48 | `ChecklistItem` | alvo 48 px, estado marcado/não marcado, **sem timestamp, sem duração, sem taxa de conclusão** |
+| K49 | `PendingMarksBadge` | "Marcações ainda não salvas" + contagem; `aria-live="polite"`; **nunca** gera notificação no aparelho |
+| K50 | `NetworkStateBanner` | derivado de tentativas reais, não do indicador do aparelho; texto "Sem conexão com a internet. Conecte-se para continuar." |
+| K51 | `RetryControl` | abort em 5 s; "Tentar novamente"; automático com intervalo mínimo 15 s; tela permanece navegável |
+| K52 | `LocalSkeletonCache` | Formato 1: rótulos do catálogo estático (A–E, B1–B15) do bundle. Formato 2: rótulo digitado só após filtro heurístico de credencial/endereço/telefone. TTL 24 h; expurgo após confirmação item a item; purga total no logout/troca de usuária. **Nunca** nome, endereço, telefone, nota privada, valor, imagem ou tempo |
+| K53 | `NativeShareTrigger` | abre seletor nativo do zero a cada acionamento; conteúdo = endereço da sessão + horário previsto; zero contato armazenado, importado ou lembrado |
+| K54 | `CopyKeyButton` | cópia nativa da chave em **texto plano**; confirmação visual + retorno tátil; nenhum QR, nenhuma string copia-e-cola de pagamento, nenhum link bancário |
+
+#### G7 · Transação e documento (6)
+
+K55 `AgreementViewer` (13 cláusulas travadas; personalização restrita à cláusula 6 e às descrições operacionais da cláusula 2) · K56 `VersionDiff` (versões lado a lado, anterior acessível) · K57 `ElectronicAcceptSheet` (data, hora, origem de rede, identificador do aparelho, versão, resumo criptográfico, código enviado ao telefone confirmado; declaração de que não é certificado qualificado) · K58 `MoneyHighlight` (≥24 pt, negrito, acima da chave) · K59 `DeclaratoryPaymentPanel` (5 estados: Aguardando / Contratante marcou realizado / Profissional marcou confirmado / Confirmado por ambos / Divergência) · K60 `DivergenceComposer` (aviso após 48 h, prazo de composição de 5 dias, registro opcional de desfecho; zero chamado de pendência, zero bloqueio).
+
+#### G8 · Reputação e moderação (4)
+
+K61 `BlindReviewForm` (contratante: pontualidade, qualidade, comunicação; profissional: clareza do escopo, respeito, cumprimento do combinado de pagamento; 1–5 estrelas + comentário opcional; orientação sobre atraso por portaria/trânsito) · K62 `PublicReplyBox` (uma resposta, sem edição posterior) · K63 `ModerationReasonSelect` (ofensa, discriminação, dado de terceiro, ameaça, falsidade por decisão judicial; crítica legítima não removível a pedido) · K64 `RecommendationComposer` (fase 2: etiquetas de lista fechada + ≤200 caracteres + autorização nominal desmarcada).
+
+#### G9 · Administração (6)
+
+K65 `AdminTable` (densidade compacta, ordenação estável, exportação restrita pelas regras de minimização) · K66 `AuditTrailDrawer` (autor, data, hora, origem de rede, estado anterior, estado novo, motivo; imutável) · K67 `MotiveRequiredSelect` (lista pré-aprovada + justificativa textual; **bloqueia submissão sem motivo**) · K68 `TwoPersonApproval` (aprovação conjunta de duas contas de topo) · K69 `IncidentCard` (indicador-zero violado, responsável nomeado, bloqueio de publicação) · K70 `GuardedQueueCard` (item de fila com prazo útil, motivo de rejeição específico, reenvio em um toque).
+
+---
+
+### A4. Padrões globais de estado
+
+| Estado | Regra de renderização |
+|---|---|
+| Carregando | esqueleto de estrutura, semspinner bloqueante; listas virtualizam a partir de 40 itens |
+| Vazio | K42 com frase factual + ação; **busca nunca termina em vazio** (relaxamento de 4 passos) |
+| Erro de validação | texto por campo, foco no primeiro campo inválido, sumário no topo se >3 erros |
+| Erro de servidor | mensagem neutra + "Tentar novamente" + código de correlação para suporte; nunca expõe stack, identificador interno ou existência de recurso |
+| Sem conexão | leitura do que já está carregado permanece; **todas** as ações com efeito jurídico/econômico bloqueiam com retorno visual imediato |
+| Sem conexão — exceção única | marcar/desmarcar item da lista privada; K49 + K52 ativos |
+| Recurso inexistente por interdição | 404 de rota; sem item de menu, sem botão desabilitado, sem tooltip explicando o bloqueio |
+| Recurso indisponível por plano | K44/K45 neutros; exceção: conferência documental, que é **ausência estrutural**, não upsell |
+| Conta suspensa cautelarmente | C-21: texto neutro, sem menção a motivo, com canal de contestação por e-mail e prazo de 10 dias úteis sem efeito suspensivo |
+| Perfil oculto/rebaixado/encerrado na superfície pública | invalidação ativa <5 s; a página de destino reflete o estado atual; imagem antiga no mensageiro é limitação declarada, não defeito |
+
+---
+
+### A5. Telas compartilhadas (C-01 … C-30)
+
+| ID | Tela / rota | Grupos e elementos obrigatórios | Aceite |
+|---|---|---|---|
+| C-01 | Entrada ALIADA `/aliada/entrar` | marca própria, campo e-mail+senha, "Criar conta", "Esqueci minha senha", link Termos/Privacidade, atalho para entrada ZELO | identidade visual, ícone e endereço próprios; zero troca automática |
+| C-02 | Entrada ZELO `/zelo/entrar` | espelho com identidade ZELO | idem |
+| C-03 | Login | contador de falhas **não exibido**; bloqueio por conta após 10 falhas | nunca bloqueio por aparelho |
+| C-04 | Cadastro PF (6 passos) | 1 identificação (nome completo, nome de exibição, CPF, nascimento) · 2 contato (e-mail+código, telefone+código) · 3 cidade/UF · 4 senha · 5 Termos · 6 Privacidade | maioridade verificada pela data declarada; CPF nunca público; sem documento oficial, sem foto de rosto |
+| C-05 | Cadastro PJ (7 passos) | seleção PF/PJ → `razao_social`, `cnpj_empresa` (≤14, Módulo 11), `cpf_responsavel` (≤11, Módulo 11), `data_nascimento_responsavel` (≥18) | 4 campos obrigatórios; trava anti-autocontratação cruza CNPJ **e** CPF do responsável contra CPF da profissional |
+| C-06 | Cadastro Profissional (8 passos) | identificação · documento+nascimento · contatos com códigos · cidade/UF+bairro-base · **foto de rosto obrigatória** · senha · Termos · Privacidade | publicação imediata ao concluir; nenhuma rota de conferência documental |
+| C-07/C-08 | Confirmação de e-mail / telefone | K12, reenvio com temporização neutra, "trocar contato" | código no cadastro inicial, obrigatório |
+| C-09 | Criação de senha | medidor de força textual (sem cor isolada) | obrigatória no primeiro acesso |
+| C-10/C-11 | Recuperação de senha | link exclusivo ao e-mail confirmado, validade 15 min, estado expirado com nova solicitação | nunca SMS como canal de recuperação |
+| C-12 | Aparelho novo | alerta por e-mail + confirmação antes de liberar acesso | sessão de 30 dias só em aparelho marcado confiável pela usuária |
+| C-13 | Conta bloqueada | prazo de 30 min, orientação de recuperação | por conta |
+| C-14 | Bloqueio de maioridade | texto comum, sem coleta do dado | nenhum papel para <18 |
+| C-15 | Documento duplicado | oferta de recuperação da conta original | um CPF por conta profissional |
+| C-16/C-17 | Aceite de Termos / Privacidade | telas **distintas**, versão, rolagem até o fim, K43, registro de data/hora/origem de rede/versão | dois aceites separados por aplicação |
+| C-18 | Segurança da conta | aparelhos ativos, marcar confiável, "Encerrar todas as sessões" (efeito ≤60 s + e-mail de confirmação), 2FA para papéis de topo | — |
+| C-19 | Exclusão de conta | autoatendimento; **lista nominal** do que permanece, por que e por quanto tempo; aviso de acordos futuros e comunicação às contrapartes | perfil sai da busca imediatamente; link passa a estado neutro |
+| C-20 | Cidade e UF | solicitação → link/código por e-mail (15 min) → confirmação; registro imutável anterior/novo (5 anos) | sem SMS, sem nova conferência, sem consulta cadastral; raio só atualiza após confirmação |
+| C-21 | Conta encerrada/suspensa | texto neutro + canal de contestação + prazo de 10 dias úteis, sem efeito suspensivo | zero rito de defesa prévia ou recurso com prazo vinculante |
+| C-22 | Central de ajuda | busca de artigos, categorias, atalho Fale Conosco, atalho emergência (C-29) | — |
+| C-23 | Fale Conosco | lista fechada de **7 assuntos**; texto curto; anexo opcional ≤3 imagens; aviso destacado **acima** do campo de anexo; protocolo gerado no servidor | envio exige conexão; botão desabilitado sem rede; rascunho só em memória temporária; limite 5 mensagens gerais/dia; segurança ilimitada |
+| C-24 | Minhas Mensagens | lista com Enviada / Em análise / Respondida; detalhe com protocolo | "Enviada" só após gravação confirmada |
+| C-25 | Mural de Avisos | lista com não lido, título ≤80, texto ≤1500 sem formatação rica, imagens ou links externos; "marcar como lido" | zero comentário, reação, curtida ou resposta |
+| C-26 | Canal de direitos (autenticado) | 6 direitos, formulário, protocolo, prazo 15 dias, relatório de quem acessou meus dados | — |
+| C-27 | Preferências de notificação | por evento × canal; eventos obrigatórios travados como "sempre ativo" com explicação; orientação de instalação para receber notificação + e-mail como canal equivalente | ausência de notificação nunca reduz visibilidade nem é registrada como comportamento |
+| C-28 | Denúncia de conduta abusiva | tipos (assédio, ameaça, cárcere, conduta abusiva), relato, ciência de bloqueio cautelar bilateral e preservação de prova, canais públicos | resposta humana ≤24 h úteis; atua após o fato |
+| C-29 | Emergência — mensagem estática | texto despersonalizado com 190 e 192 | **zero** botão de discagem facilitada, zero alerta, zero promessa de socorro |
+| C-30 | Erro / 404 / manutenção | texto neutro + voltar ao início + código de correlação | nunca revela existência de recurso protegido |
+
+---
+
+### A6. Telas ALIADA (A-01 … A-55)
+
+#### A6.1 Núcleo de execução
+
+| ID | Tela / rota | Elementos | Regras |
+|---|---|---|---|
+| A-01 | Hoje `/aliada/hoje` | card **"Serviço de Hoje"** no topo, linhas em ordem cronológica, cada uma com K07 ("Cliente ZELO" / "Cliente próprio"), hora de janela, apelido do imóvel; abaixo: atalhos Solicitações, Agenda, Orçamentos; faixa de Mural não lido | zero progresso de tarefas, zero tempo, zero métrica de ocupação; primeira abertura de compromisso próprio exibe o texto canônico |
+| A-16 | Lista Formato 1 `/aliada/checklist-acordo/{id}` | K07 fixo + K47 (Alertas → Prioritários → Secundários → Notas) + K48 + K49 + K50/K51 | escopo **somente leitura**, vindo do acordo; marcar não gera nova versão; notas privadas nunca em memória do aparelho; sem botão de homologação para o contratante |
+| A-17 | Lista Formato 2 `/aliada/checklist-privado/{id}` | mesma arquitetura, integralmente editável, sem regra bilateral | handler, rota e esquema separados do Formato 1; rótulo digitado só persiste localmente após filtro heurístico; TTL 24 h; purga no logout |
+| A-18 | Compartilhar chegada | botão único → K53; prévia do texto (endereço + horário previsto); aviso de que nenhum contato é guardado | seletor nativo abre do zero a cada acionamento; disponível também para compromisso próprio usando endereço privado |
+| A-12 | Atendimento `/aliada/atendimento/{id}` | K37 + K38 (eventos de ciclo) + escopo + contato liberado após confirmação + "Declarar conclusão" + painel de quitação + ações de cancelamento/não comparecimento | tela informa que concluir não é atestar qualidade; declaração possível a partir do início da janela |
+
+**Detalhamento crítico — A-16/A-17 (resiliência em campo):**
+Layout de uma coluna, item como linha inteira de 48 px com área de toque estendida, marcação por toque em qualquer ponto da linha. Ordem de renderização offline: cabeçalho de sessão **não** é renderizável offline com nome de cliente (dado pessoal proibido em memória persistente) — em ausência de rede e sem sessão em memória, o cabeçalho degrada para "Sessão de hoje" + rótulo de origem, e os itens renderizam apenas rótulos de catálogo. Essa degradação é intencional e testável: o critério de aceite §43.29 exige títulos genéricos, não nominais. K49 fica fixo acima da barra inferior, com contagem de pendentes e nenhuma cor de alarme. Ao recuperar rede, reenvio item a item; divergência por item resolve pelo estado mais recente informado pela profissional, com aviso discreto. Após 24 h sem confirmação, expurgo e aviso explícito de que as marcações não foram salvas.
+
+#### A6.2 Solicitações, conversa e acordo
+
+| ID | Tela | Elementos | Regras |
+|---|---|---|---|
+| A-02 | Caixa de solicitações | segmentos: Novas · Em conversa · Respondidas · Encerradas; cartão com serviço, data/janela, bairro, faixa pretendida, avisos | prazo exibido como "disponível até [data/hora]", **sem** cor de urgência, sem contador regressivo animado, sem penalidade por expirar |
+| A-03 | Detalhe da solicitação | escopo completo com quantidades · prioridades · retrato físico sem endereço · convivência · K40 por divergência · faixa pretendida vs publicada | endereço exato não aparece antes do acordo; nenhuma foto do imóvel; texto estático sobre visita prévia |
+| A-04 | Aceitar → proposta | resumo do que será confirmado + K19 (faixa) + gerar proposta para aceite do contratante | aceite não confirma acordo unilateralmente |
+| A-05 | Contrapropor | novo horário **ou** nova faixa **ou** novo escopo; indicador "rodada 1 de 2" | máx. 2 rodadas; apresentada como proposta, nunca alteração automática |
+| A-06 | Recusar | confirmação em **um toque**, motivo opcional privado | extingue no ato; zero penalidade; registro transitório ≤90 dias; sem histórico de recusas |
+| A-07 | Aviso de cota | texto agregado de limite mensal atingido (LIVRE = 3) | **sem identificação de quem enviou**, sem registro individual do pedido não entregue |
+| A-08 | Conversa | K39 fixo no topo (credenciais) + fluxo **só de texto** + composer | **zero botão de anexar**; bloqueio heurístico antes do envio, conteúdo bloqueado não gravado nem transmitido; modo somente leitura após cancelamento precoce, com nome de exibição |
+| A-09 | Acordo | K55 + K56 + download em documento (5 anos) | 13 cláusulas travadas; personalização só em cláusula 6 e descrições da 2 |
+| A-10 | Aceite eletrônico | K57 | código ao telefone confirmado; declaração de meio não qualificado |
+| A-11 | Nova versão | motivo (escopo/data/valor/condição) + K56 + novo aceite bilateral | marcar tarefa nunca dispara este fluxo |
+| A-13 | Quitação (profissional) | K58 + K54 + K59 ("Pagamento Confirmado") + aviso de não custódia | zero comprovante, zero conciliação, zero QR |
+| A-14 | Divergência | K60 | zero chamado de pendência, zero bloqueio, zero decisão de mérito |
+| A-15 | Não comparecimento | declarar + contestar em 48 h | estado terminal sem efeito de reputação |
+
+#### A6.3 Agenda
+
+| ID | Tela | Elementos | Regras |
+|---|---|---|---|
+| A-19 | Grade semanal | 7 colunas (≥900 px) / carrossel por dia (<600 px); blocos arrastáveis manhã/tarde/dia inteiro/noite; hora de início preferida; duração estimada editável; meio período; **alternativa não-drag** por formulário (obrigatória para teclado e leitor de tela) | aviso permanente: "Você define. Pode mudar quando quiser. Não há punição por ficar indisponível." |
+| A-20 | Lista/mês | compromissos com K07 de origem; acordos recorrentes com ocorrências canceláveis individualmente | zero contagem de horas, dias consecutivos, meta de ocupação ou taxa de aceite |
+| A-21 | Regras da agenda | antecedência mínima (**piso 2 h**, rejeita 1 h com explicação do conflito), limite próprio de serviços/dia sem teto imposto, dias bloqueados, exceções por data | alteração não afeta acordos confirmados; registro anterior/novo por 5 anos |
+| A-22 | Sessão privada externa | cliente próprio (obrigatório), data, janela, duração, escopo com quantidades, valor/faixa, meio informativo, observações | endereço **referenciado** da ficha, nunca duplicado; zero convite, zero conta no ZELO, zero acordo, zero contador |
+| A-23 | Compromisso próprio | rótulo permanente "Cliente próprio — fora do ZELO", estados, marcar conclusão | conclusão automática 24 h após o fim da janela; sem avaliação |
+
+#### A6.4 Precificação
+
+| ID | Tela | Elementos | Regras |
+|---|---|---|---|
+| A-29 | Orçamentos | lista com regime (Calculado/Misto/Manual puro), estado, cliente referenciado por identificador; contador "X de 10 modelos ativos" no LIVRE | **zero endereço** em qualquer cartão |
+| A-30 | Seletor de modo | dois cartões: Simplificado (5–7 campos) / Detalhado (adaptativo) | — |
+| A-31 | Simplificado | tipo, porte, extras principais, + custos operacionais; horas informadas diretamente por ela | mesma composição de faixa, sem derivação de tabela |
+| A-32 | Detalhado | K05 com 3–4 perguntas/tela; blocos por serviço: só A/B/C → tudo; A+E → limpeza + sub-perguntas dos E escolhidos; só E → sub-perguntas dos E, área quando E5/E7/E9, custos | **suprime** box, coifa, ilha, churrasqueira, guarda-roupas, tipo de piso, forro, vidros e D1–D4 quando não há limpeza |
+| A-33 | Parâmetros de custo | valor-hora desejado, insumos, custo de operação de equipamento, margem pessoal, deslocamento (à parte) | nenhum valor de mercado por bairro, nenhum coeficiente regional |
+| A-34 | Resultado | linhas separadas por parcela com rótulo "sugerida pela calculadora" vs "definida por você"; K19 sempre editável; diferença % mín. e máx. | Misto: % **só** sobre a parcela de limpeza, com nota; Manual puro: "Não aplicável — não há sugestão da ferramenta para estes serviços"; zerar parcela de limpeza reclassifica **antes** de gravar |
+| A-35 | Salvar / teto | K44 | teto bloqueia só o próximo salvamento; cálculo e envio permanecem |
+| A-36 | Clonagem | escolher cliente destino → copia **apenas** escopo, custos e observações operacionais; recalcula faixa pela ficha de destino; revalida travas; reavalia regime | nunca copia cliente, nome, contato, bairro, retrato, preferências, restrições do anterior ou faixa final |
+
+#### A6.5 Perfil, divulgação, selos e assinatura
+
+| ID | Tela | Elementos | Regras |
+|---|---|---|---|
+| A-37 | Perfil + prévia | lista de campos com marcação explícita "público"; ao ativar, **prévia de como o contratante verá antes de publicar**; K31/K32/K33/K34/K35/K36; indicador de preenchimento dos 7 blocos | indicador mede preenchimento, não desempenho; resposta negativa pontua igual; sem gamificação, sem notificação de progresso |
+| A-38 | Serviços e capacidades | K16 com três estados por código; K25/K26 | "não faz" prevalece sobre "faz"; item novo sem resposta = "não faz" |
+| A-39 | Limites e insumos | K27/K28 + política de animais (3 opções) + condomínio + vaga + escadas | texto obrigatório sobre portaria |
+| A-40 | Área | K29 | — |
+| A-41 | Serviços regulados | declaração de habilitação + upload de licença + estado (Não conferida/Em análise/Conferida) | E7/E9 indisponíveis até conferência humana; imagem eliminada em 30 dias; declara que não é certificação de competência |
+| A-42 | Referências | seletor 2–3, **apenas o número** + texto canônico | zero nome, telefone, inicial, bairro; zero disparo |
+| A-43 | Pagamento e condições | meios aceitos, chave em texto, momento **único** "ao término da sessão", observações ≤150, aceita negociar (sim/não) | **zero** seletor de antecipação, percentual ou recebimento parcial |
+| A-44 | Política de cancelamento | texto estruturado livre | personalização é recurso pago; cláusula 6 |
+| A-45 | Ocultar perfil | declaração de efeitos antes de confirmar: sai da busca, sem novas solicitações, link neutro, cache <5 s; **acordos, conversas, prazos e sessões próprias seguem** | sem prazo máximo, sem justificativa |
+| A-46 | Link ativo | endereço com sufixo aleatório de 4 caracteres; **prévia idêntica à do visitante**; botão compartilhar; aviso fixo de autocontratação | item separado do atalho "ir para o ZELO" |
+| A-47 | Link LIVRE | prévia explicativa + K45 | **sem endereço ativo** |
+| A-48 | Conferência documental | envio de imagem do documento com foto; comparação com a foto de rosto já existente; estados Em análise/Conferida/Rejeitada com motivo específico e reenvio em um toque; prazo 24 h úteis (alvo) / 48 h úteis (máx.) | rota **inexistente** fora do anual pago; sem biometria, sem vídeo, sem segunda imagem; resultado não expira |
+| A-49 | Nível e selos | nível atual, atributos independentes (nível × conferência), motivo quando manual, aviso de perda de mérito com 15 dias | **zero** tela, ação ou texto de rebaixamento por decurso de prazo |
+| A-50 | Minha Assinatura | comparativo LIVRE / PRO Mensal R$ 49,90 / PRO Anual R$ 499,00 (≡ R$ 41,58/mês); regra de não restituição após 7 dias **antes** da contratação e repetida no cancelamento; cancelamento em ≤3 toques; arrependimento ≤7 dias; migração com crédito proporcional; estado de cortesia e tentativas D+1/D+3/D+7 | zero linguagem de medo, zero comparação de segurança entre planos |
+| A-51 | Benefícios incluídos | cartão Granpaz + botão "Acessar Granpaz" (chave de uso único, 5 min) + estado em 4 condições: Ativo / Aguardando ativação / Inativo / "Não foi possível verificar agora" | tela **inexistente** com portão fechado; zero valor, carência, exclusão, capital, tabela, protocolo ou vocabulário securitário |
+| A-52 | Painel de Autonomia | 14 blocos do artefato de 5 anos + tela com contagens em janela móvel de 90 dias (recebidas, aceitas, recusadas, expiradas) calculadas sob demanda | contagens **não entram** no artefato exportado nem persistem >90 dias; exportação em um toque, sem custo, em qualquer plano |
+| A-53/A-54 | Avaliar contratante / recebidas | K61 (3 dimensões) + K62 | cega até publicação simultânea ou 7 dias; média pública só do que o contratante avaliou |
+| A-55 | Relatórios (PRO) | faturamento por período com supressão no servidor: data, valor, primeiro nome, bairro | **zero** logradouro, número, complemento, telefone em lote |
+| A-24…A-28 | Carteira | lista com 3 origens filtráveis, K47 de Preferido (estrela), cota 5 no LIVRE, ficha de cliente próprio, aviso de estouro, histórico/arquivados, exportação dual | telefone/endereço de cliente próprio **nunca** cruzam com a base de contratantes; zero alerta de coincidência, zero convite, zero disparo |
+
+---
+
+### A7. Telas ZELO (Z-01 … Z-30)
+
+| ID | Tela | Elementos | Regras |
+|---|---|---|---|
+| Z-01 | Buscar (composer) | assistente: serviço (A/B/C/E) → imóvel (K30/seletor) → data e janela → duração pretendida → faixa pretendida + aceita deslocamento → convivência | 3–4 perguntas/tela; sem etapa de imagens; texto sobre fotos por canal externo; texto estático sobre visita prévia |
+| Z-02/Z-03/Z-04 | Imóveis | seletor inline com "cadastrar novo no próprio fluxo"; ficha com todos os campos de §66.1; lista com contador "X de 10 ativos" | **zero** campo de instrução de acesso, senha, código, chave, trinca ou foto |
+| Z-05 | Resultados | cartão: foto de rosto, nome de exibição, cidade/bairro-base, serviços, K31/K32, K33, K34, K35, K36, faixa publicada, K40 por divergência; barra "critérios aplicados" | travas rígidas inajustáveis; nenhum valor de outra profissional para o mesmo pedido; nenhuma ordenação por preço |
+| Z-06 | Critérios aplicados | folha com fatores e pesos (35/30/20/15), travas ativas (cadeado), filtro opcional **"Exibir apenas profissionais com documento oficial conferido" — desativado por padrão** | pesos lidos da mesma configuração versionada que o motor executa |
+| Z-07 | Relaxamento | 4 faixas sequenciais com os textos canônicos; passo 4 exige escolha explícita do contratante para remover extras opcionais | janela semanal **nunca** alargada; o que se move é a data; travas rígidas intactas em todos os passos |
+| Z-08 | Busca parcial | K46 + refinar | nunca erro genérico, nunca tela vazia |
+| Z-09 | Zero após 4 passos | lista de espera por e-mail + sugestão de pedido em aberto (quando ativo) + explicação dos campos que causam escassez | zero argumento de venda de assinatura |
+| Z-10 | Perfil público | projeção pública completa, K31/K32 com explicação em um toque, ações Solicitar / Favoritar | zero nome completo, telefone, endereço, chave, agenda detalhada, notas ou checklist |
+| Z-11 | Seleção | contador "0 de 3 para este horário" | quarta para o mesmo horário bloqueada com explicação |
+| Z-12 | Revisão e envio | resumo por profissional, K40 consolidado, aviso de estimativa repetido, regra de prioridades com aceite explícito | validação completa antes do envio |
+| Z-13 | Autocontratação | bloqueio explicativo | aparelho **nunca** banido; compartilhamento familiar preservado com confirmação adicional |
+| Z-14/Z-15 | Solicitações | lista por estado; detalhe com contraproposta (aceitar/recusar/desistir); "disponível até" | prazo em regime pausado; desistência após 12 h sem consumir cota |
+| Z-16 | Desistência | confirmação + redirecionamento a alternativa compatível | — |
+| Z-17 | Conversa | idêntica a A-08, com identidade ZELO | — |
+| Z-18 | Acordo | K55 + K57 + download | — |
+| Z-19 | Atendimento | endereço exato e nome/telefone da profissional **liberados após confirmação**; K38; declarar conclusão; cancelar; não comparecimento | contato visível até 30 dias após a sessão; ocultação ≤60 s em cancelamento anterior, **silenciosa** |
+| Z-20 | Quitação | **K58 (≥24 pt, negrito)** → instrução fixa → chave em texto plano → K54 → "Pagamento Realizado" | zero QR, zero string copia-e-cola, zero link bancário, zero comprovante |
+| Z-21 | Divergência | K60 | zero restrição de novas solicitações por inadimplência alegada |
+| Z-22 | Cancelamento | antes da data / após início da janela; política civil das partes | plataforma não cobra, não multa, não decide |
+| Z-24 | Avaliar | K61 cega | orientação sobre atraso por portaria/trânsito é informativa, não altera a nota |
+| Z-25/Z-26 | Favoritos / recontratação | 50; "Indisponível no momento" sem revelar motivo; recontratação em 2 toques com revalidação de travas e janela | profissional não é notificada ao ser favoritada |
+| Z-27 | Minhas Recomendações (fase 2) | K64 + revogação em um toque (efeito ≤60 s) | caixa de autorização desmarcada; sem autorização, só contagem e etiquetas agregadas |
+| Z-28/Z-29 | Pedido em aberto / candidaturas (fase 2) | até 3 pedidos ativos, 1 por imóvel; validade 7 dias ou 2 h antes da data; selecionar até 3 | **zero** valor de outra candidata, zero ordenação por preço, zero lance abaixo da faixa mínima |
+| Z-30 | Restrição cautelar | texto neutro de segurança, sem juízo de mérito, com canal de atendimento | disparada por ≥3 confirmações seguidas de cancelamento precoce em perfis distintos |
+
+---
+
+### A8. Superfície pública (P-01 … P-11)
+
+**P-01/P-02 — Estágio 1 (sem cadastro).** Cabeçalho com foto de rosto, nome de exibição, categoria principal, cidade/UF/bairro-base, K31/K32, K34 (≥3), K35, K36. Formulário de **exatamente 4 conjuntos**: (1) CEP ou bairro; (2) tipo de serviço; (3) porte aproximado (faixa de área ou nº de quartos); (4) data pretendida ou faixa de janela — **opcional**. Nada mais: sem nome, CPF, telefone, e-mail, imagem ou aceite. Saída: faixa estimada publicada + texto obrigatório permanente. Incompatibilidade é informativa e não bloqueia navegação; data sem janela exibe aviso imediato com **até 3 próximas datas compatíveis** antes de qualquer dado pessoal. Ação única: "Solicitar disponibilidade com esta faixa". Autoacesso permitido. Registro apenas agregado e anônimo (12 meses). Rodapé K08.
+
+**P-03 — Portão do Estágio 2.** Criar conta ZELO ou autenticar → CPF com maioridade → Termos + Privacidade → preferências, imóvel, serviço, extras, prioridades, data/janela, orçamento. Os 4 dados do Estágio 1 são reaproveitados sem redigitação. Origem do cadastro gravada **uma única vez**, com descarte silencioso da segunda gravação.
+
+**P-04 / P-05 / P-06 — Estados.** Oculto e suspenso: "Perfil indisponível no momento" + instrução de não indexação + "Buscar outras profissionais no ZELO", sem formulário e sem dado da profissional. Sem assinatura: "Link direto indisponível" + "Buscar profissionais compatíveis no ZELO" — **zero palavra de punição, bloqueio, denúncia ou suspensão**. Acima de 30 acessos/min por origem: resposta neutra idêntica para perfil existente e inexistente.
+
+**Contrato de prévia (artefato de servidor de borda, não tela).** Título: nome de exibição + categoria principal. Descrição: cidade, UF, bairro-base, serviços, selo quando conferido, nota com ≥3, contador de clientes, contagem de referências. Imagem: endereço público da foto de rosto ou estática padrão. Canônico: slug com sufixo aleatório + marcador de versão do perfil. Verificador de saída bloqueia termo vedado e nome do clube com portão fechado; falha retorna informações neutras e abre incidente com responsável nomeado. Teto passivo de cache 300 s; invalidação ativa com exposição residual <5 s.
+
+**P-07 — Entenda nossos Selos.** Sete blocos na ordem do PRD, somente leitura, sem coleta, sem comentário, sem reação, sem métrica de comportamento. Bloco 4 publica os quatro fatores com pesos e a compatibilidade técnica como não negociável. Bloco 5 lista o que nunca ordena. Bloco 6 usa as formas alternativas de negação, **sem nenhum termo securitário, inclusive em negativa**. Acesso sem conta, linkada do perfil de toda profissional, do rodapé da busca e da tela de assinatura.
+
+P-08 Aviso de Privacidade versionado · P-09 dois Termos (ALIADA e ZELO) · P-10 canal de direitos **sem conta** com comprovação de vínculo, fila humana, limite 5/dia por contato e **zero disparo do sistema a telefone de terceiro** · P-11 confirmação de lista de espera.
+
+---
+
+### A9. Administração (AD-01 … AD-24)
+
+| ID | Tela | Elementos | Interdições verificáveis em DOM e servidor |
+|---|---|---|---|
+| AD-01/02/03 | Login+2FA · provisionamento (exatamente 2 fundadoras) · dashboard | K68 | zero criação de topo sem aprovação conjunta |
+| AD-04 | Fila de conferência documental | K70, prazo útil, visualização da imagem + foto de rosto, motivo específico de rejeição, reenvio ilimitado, indicador de rejeição com alerta em 20% | recusa na origem para LIVRE/experiência — item **não chega** à fila |
+| AD-05 | Fila de licenças | declaração + documento + conferência de existência e autenticidade aparente | não emite certificação de competência |
+| AD-06 | Denúncias | bloqueio cautelar bilateral, preservação nominal por par, prazo 24 h úteis | zero mediação de conflito em curso, zero contato com autoridades |
+| AD-07 | Moderação de avaliações/recomendações | K63 + trilha | crítica legítima não removível a pedido |
+| AD-08 | Atendimento | filas por assunto, triagem §56.2 com motivo registrado, canal de direitos | **zero** chamado de pendência de pagamento, zero bloqueio por inadimplência |
+| AD-09 | Catálogo | criação/alteração/desativação com sincronização nos dois cadastros; **classificação obrigatória** rígido/avisável/ordenável; teste de simetria | campo sem classificação não publica; filtro sem par é defeito bloqueante |
+| AD-10 | Planos | estados ativo/inativo/descontinuado, cupons, alerta de assinantes impactados e **contribuição líquida** perdida | proibido alterar faixa de preço ou janela da profissional |
+| AD-11 | Portão do clube | 4 condições com histórico e bloqueio automático de menção | — |
+| AD-12 | Cache | intervalo evento→descarte, alerta >5 s, incidente | — |
+| AD-13 | Auditoria de ordenação | reconstrução amostrada, comparação com fórmula publicada, registro trimestral | divergência é bloqueante |
+| AD-14 | Financeiro | receita bruta, impostos, cobrança, custo do parceiro, contribuição líquida por tipo, participação anual com alerta em 35% e teto 40% | zero projeção sem impostos |
+| AD-15 | Autonomia agregado | mesmos indicadores do painel da profissional, em agregado | zero desagregação por profissional de métrica de prontidão |
+| AD-16 | Trilha de ações | K66, guarda 5 anos | imutável |
+| AD-17 | Mural | título ≤80, texto ≤1500, público-alvo obrigatório, filtro regional, filtro por assinatura obrigatório em aviso de pesos/coeficientes, validade | zero notificação no aparelho, salvo segurança regional grave e aviso de 30 dias |
+| AD-18 | Incidentes | K69 por indicador-zero | bloqueio de publicação até correção |
+| AD-19 | Administradores | papéis, 2FA, aprovação dupla | Admin não modera; Gestor não cria plano; Suporte não altera nível; Financeiro não modera |
+| AD-20 | Nível de destaque | K67 obrigatório (lista pré-aprovada ou justificativa), K66 | **única** exceção auditável de alteração manual; zero rebaixamento por decurso de prazo |
+| AD-21 | Registro protegido | exige denúncia aberta vinculada + justificativa + trilha | consulta sem vínculo bloqueada no servidor |
+| AD-22 | Coeficientes de tempo | tabela fixa publicada, versionada, parecer, aviso de 30 dias | zero derivação de agregados de outras profissionais, zero variação regional |
+| AD-23 | Pesos de ordenação | versão, parecer, aviso de 30 dias por e-mail+mural, publicação no instante exato da vigência | soma ≠100% bloqueia |
+| AD-24 | Demanda reprimida | agregado anônimo de escassez por região/serviço | zero mensagem à profissional sugerindo que assinar resolveria a escassez |
+
+**Redação obrigatória em todas as telas admin:** nenhum painel exibe conteúdo de checklist, notas privadas, carteira de cliente próprio, endereço privado de cliente próprio, telefone/endereço de não-usuário, ou métrica individual de prontidão sob qualquer nomenclatura. Essas colunas não existem nas consultas nem nos DTOs.
+
+---
+
+### A10. Responsividade
+
+| Faixa | Layout | Decisões específicas |
+|---|---|---|
+| 320–359 px | 1 coluna, 4 colunas de grid, margem 16 px | TabBar com rótulo em 16 px e quebra em duas linhas; K19 empilha mínimo/máximo; tabelas admin viram cartões |
+| 360–599 px | 1 coluna | padrão de referência; assistentes com 3–4 perguntas; folhas modais em `bottom-sheet` de altura ≤85 vh |
+| 600–899 px | 2 painéis opcionais | lista+detalhe em Solicitações e Carteira; agenda em 7 colunas com blocos de 44 px |
+| 900–1279 px | layout desktop adaptado | agenda semanal completa, relatórios em tabela densa, K56 lado a lado |
+| ≥1280 px | 12 colunas, conteúdo máx. 1440 px | admin com navegação lateral persistente e trilha em drawer de 480 px |
+
+Regras transversais: `100dvh` com fallback; `env(safe-area-inset-*)` em cabeçalho e barras; orientação retrato e paisagem suportadas sem perda de estado; teclado virtual nunca cobre a barra de ação (redimensionamento por `visualViewport`); nenhuma funcionalidade exclusiva de hover; arraste da agenda tem equivalente por formulário e por teclado; alvos ≥44 px em todas as faixas; primeira carga ≤5 s em 3G com ≤300 KB comprimidos por aplicação; consumo por sessão típica ≤2 MB; imagens de rosto servidas em formato moderno com `srcset` e limite de bytes.
+
+**Acessibilidade (AA):** ordem de foco previsível; foco visível com 3:1; `aria-live` em K49, K50 e no resultado da busca; K48 como `checkbox` nativo com rótulo completo; selos com texto alternativo descritivo; nenhum estado só por cor; `prefers-reduced-motion` respeitado; leitores de tela nativos suportados; formulários com `autocomplete` correto; erros associados por `aria-describedby`; contraste verificado em CI por token, com falha de build em violação.
+
+---
+
+### A11. Microcopy canônica (verbatim, não parafraseável)
+
+| Onde | Texto |
+|---|---|
+| Chat, topo persistente | "Não envie senhas, códigos de portaria, chaves ou instruções de acesso por aqui. Combine a entrada no imóvel pelo aplicativo de mensagem ou por ligação." |
+| Solicitação e acordo (acesso) | "Combine a entrada no imóvel diretamente com a outra parte, pelo canal que preferirem. A plataforma não guarda senhas, códigos nem chaves." |
+| Solicitação (imagens) | "Se desejar, envie fotos dos ambientes diretamente à profissional pelo aplicativo de mensagem de sua preferência. A plataforma não armazena fotos do seu imóvel." |
+| Solicitação e acordo (visita) | "Visitas prévias ao imóvel são combinadas diretamente entre vocês, pelo canal que preferirem. A plataforma não agenda, não registra e não interfere nesse combinado." |
+| Quitação e minuta | "A plataforma não custodia valores e não recomenda transferências financeiras prévias ao comparecimento da profissional." |
+| Quitação (instrução) | "Transfira exatamente este valor no aplicativo do seu banco antes de confirmar o pagamento." |
+| Estágio 1 do link | "Estimativa baseada nas faixas publicadas pela profissional. O valor final é combinado entre vocês após o pedido completo." |
+| Link, aviso fixo | "Este link é para seus clientes pedirem orçamento para a casa deles. Você não pode solicitar serviço para si mesma por este link." |
+| Referências | "A plataforma não guarda nomes nem telefones das suas referências e não envia nada a elas. Guarde esses contatos onde você preferir." |
+| Carteira (contador) | "Clientes que você cadastrou e sessões com clientes próprios não entram neste contador. Ele mostra apenas atendimentos combinados pelo ZELO." |
+| Cliente próprio (primeira abertura) | "Este é um cliente seu, fora do ZELO. O registro é privado e não gera avaliação nem contador público." |
+| Cadastro de cliente próprio | "Estes dados são seus, sobre o seu cliente. Eles ficam guardados para você chegar ao imóvel. Não são enviados ao ZELO nem aparecem em orçamentos. Nada é enviado ao seu cliente: o sistema nunca manda mensagem, SMS, e-mail ou convite para o telefone informado." |
+| Agenda | "Você define. Pode mudar quando quiser. Não há punição por ficar indisponível." |
+| Piso com equipamento do imóvel | "O serviço de piso depende do equipamento existente no imóvel. Confirme o modelo e a compatibilidade com o produto antes do início." |
+| E8 | "Este serviço é executado pela profissional titular da conta. Se ela optar por trabalhar acompanhada, esse arranjo é particular, feito fora da plataforma, que não registra nem confere dados de acompanhantes." |
+| D2 | "Declaro que possuo equipamento de proteção e acesso adequado e capacitação para trabalho acima de 2 metros, e que assumo integralmente essa responsabilidade." |
+| Emergência | "Em caso de emergência, acione diretamente a Polícia Militar (190) ou o SAMU (192). A plataforma não presta serviço de emergência nem intervém em situações de risco." |
+| Conferência (LIVRE/experiência) | "A conferência documental com selo fica disponível após a confirmação do primeiro pagamento no plano anual. Seu perfil com cadastro básico validado já aparece na busca." |
+| Upsell | "Você pode continuar no plano gratuito. O plano pago adiciona [lista objetiva de recursos]." |
+| Carteira cheia | "Sua carteira gratuita tem 5 clientes. Arquive um cliente sem acordo ativo ou assine o plano pago para carteira ilimitada." |
+| Rede | "Sem conexão com a internet. Conecte-se para continuar." |
+| Rótulo não conferido | "Cadastro com formato de CPF validado e e-mail confirmado; sem conferência de documento oficial ou titularidade." |
+| Manual puro | "Não aplicável — não há sugestão da ferramenta para estes serviços." |
+| Portão do clube | "Clube de benefícios Granpaz, incluído nas assinaturas anuais. A adesão, os documentos e o atendimento são de responsabilidade exclusiva da Granpaz e de suas parceiras, em plataforma própria." |
+
+**Lint de léxico em CI (falha de build):** `seguro`, `cobertura`, `apólice`, `sinistro`, `indenização`, `curadoria`, `escala`, `jornada`, `turno`, `funcionária`, `colaboradora`, `empregada`, `patrão`, `patroa`, `salário`, `bico`, `quebra-galho`, `não verificada`, `taxa de resposta`, `velocidade de resposta`, `tempo médio de resposta`, `prontidão`. Varredura em bundles, templates de e-mail, prévias de servidor, textos de admin e nomes de variáveis expostos. Exceções só por lista aprovada juridicamente, versionada.
+
+---
+
+### A12. Templates de mensagem (18)
+
+Notificação/e-mail: nova solicitação (só dentro da janela) · contraproposta (8–20h) · acordo confirmado (8–22h, obrigatório) · acordo cancelado (8–22h, obrigatório) · solicitação liberada (8–22h) · lembrete de sessão 24h/4h (PRO, desativável) · lembrete de compromisso próprio (PRO, desativável) · pagamento declarado · divergência após 48h (obrigatório) · avaliação publicada (nunca antes da publicação cega) · recomendação publicada/ocultada · lista de espera · confirmação de cidade/UF (qualquer horário, obrigatório) · cobrança/atraso/cortesia (obrigatório) · primeira cobrança confirmada com liberação da conferência · aviso de 30 dias de pesos/coeficientes (e-mail+mural) · perda de mérito com 15 dias · segurança/denúncia (qualquer horário).
+
+Conteúdo proibido em qualquer template: contagem de recusas; medida de prontidão sob qualquer nomenclatura; comparação de faturamento ou contadores; linguagem de medo ou de perda de proteção; pressão temporal; revogação de recomendação; variação negativa do contador; ocultação protetiva de contato; rebaixamento por decurso de prazo; dado de terceiro; progresso ou tempo de tarefa; marcações locais não sincronizadas; termo securitário; nome do parceiro com portão fechado.
+
+---
+
+### A13. Rastreabilidade e ordem de produção
+
+| Ordem PRD §74.6 | Entregáveis de design correspondentes |
+|---|---|
+| 1 Identidade e papéis | C-01…C-21, AD-01/02/19, tokens, K01–K22 |
+| 2 Catálogo e busca | A-38…A-40, Z-01…Z-09, AD-09/22/23, K23–K30, K39–K46 |
+| 3 Agenda e calculadora | A-19…A-23, A-29…A-36, K19/K20/K21 |
+| 4 Solicitação, conversa, acordo | A-02…A-11, Z-11…Z-18, K55–K57 |
+| 5 Pagamento e lista resiliente | A-12…A-17, Z-19…Z-23, K47–K54, K58–K60 |
+| 6 Carteira e clientes próprios | A-24…A-28, K30/K52 |
+| 7 Assinatura e trava de fila | A-50, AD-04/10, K44/K45/K70 |
+| 8 Link e funil | A-46/A-47, P-01…P-06, contrato de prévia |
+| 9 Avaliação, suporte, autonomia | A-52…A-54, Z-24, C-22…C-29, AD-06/07/08 |
+| 10 Página de critérios e auditoria | P-07, AD-13 |
+| 11 Administração e monitoramento | AD-03…AD-24 |
+| 12 Fase 2 | Z-27…Z-29, K64 |
+
+Cada tela entrega, como pacote mínimo: layout nas 5 faixas, estados (vazio, carregando, erro, sem rede, indisponível), microcopy verbatim, contrato de dados com campos **ausentes** declarados, e critérios de aceite executáveis derivados das Partes 2–8 do PRD.
+
+---
+
+## PARTE B — CAMADA SISTÊMICA: STAKEHOLDERS, INCLUSÃO E CONSENSO
+
+### B1. Três posições legítimas em tensão
+
+| Posição | Argumento | Evidência no PRD | Limitação |
+|---|---|---|---|
+| **Profissional (autonomia e ativo comercial)** | Interface deve provar que ela decide preço, agenda e recusa, e proteger sua carteira como ativo próprio | §22 (faixas editáveis), §21 (grade declarada), §44.5 (isolamento absoluto), §70 (painel exportável) | O excesso de declarações e avisos aumenta carga cognitiva em aparelhos de 1–2 GB e em jornadas de campo com sol, mão suja e rede instável. Aviso demais vira ruído e reduz leitura do aviso que importa |
+| **Contratante (informação para decidir)** | Quer sinal de confiança antes de abrir a porta de casa; o rótulo factual é longo e o selo é pago | §8 (rótulo único), §8.2 (filtro opcional), §12 (transparência) | O desejo de "quem é confiável" não é atendível pelo produto: não há antecedentes, não há biometria, não há garantia. A interface não pode resolver essa lacuna com design persuasivo — isso criaria expectativa indenizatória |
+| **Plataforma (não custódia de risco)** | Cada campo guardado eleva exposição civil; a ausência estrutural é a defesa | §3 (escopo negativo), §3.7 (três testes), §79 (riscos) | A ausência transfere fricção real ao usuário: credenciais por canal externo, fotos por mensageiro, comprovantes fora do sistema. Parte dos fracassos de sessão será atribuída à marca, não às partes |
+
+**Cláusulas de consenso (>95%, tratadas como norma, não opinião):** WCAG 2.1 AA como piso de acessibilidade; LGPD arts. 5º/11 para dado sensível de saúde; Marco Civil para guarda de 6 meses de registros de acesso; validação Módulo 11 como verificação de **formato**, nunca de titularidade; ausência de geolocalização do dispositivo como requisito, não como preferência.
+
+### B2. Requisitos de inclusão derivados do perfil de uso
+
+| Restrição material | Decisão de interface | Métrica de validação |
+|---|---|---|
+| Aparelho de 1–2 GB, processo do navegador morto ao abrir câmera | K52 com esqueleto não nominal; listas virtualizadas; ≤300 KB; sem biblioteca externa de rede | zero perda de 12 marcações após encerramento forçado (§43.29) |
+| Rede com conectividade aparente sem saída | abort em 5 s; estado derivado de tentativa real | detecção ≤5 s; tela navegável |
+| Uso em campo, uma mão, atenção fragmentada | ações primárias na metade inferior; alvos 48 px; uma decisão por tela | tempo até primeira marcação ≤2 s em aparelho de entrada |
+| Baixa familiaridade com vocabulário jurídico | microcopy em linguagem comum fora dos contratos; termos de subordinação proibidos | zero interpretação de "preço fechado" no Estágio 1 (§76) |
+| iOS 16.4 exigindo instalação para notificação | tela de orientação + e-mail como canal equivalente; nenhum fluxo essencial depende de push | zero perda de solicitação por ausência de push |
+| Contratante pessoa jurídica com múltiplos imóveis | até 10 perfis, sem subusuários, com K07 e partição rígida de alertas | zero vazamento entre imóveis; 40% dos anfitriões operando sem portal multiusuário |
+
+### B3. Oportunidade de soma não-zero
+
+O painel de autonomia (A-52) e a página de critérios (P-07) são o mesmo contrato lido por públicos diferentes: a profissional obtém prova exportável de autonomia; a plataforma obtém guarda-corpo trabalhista; o contratante obtém explicação da ordem. Manter os dois alimentados por **uma única configuração versionada de pesos e coeficientes** elimina a classe de defeito "página publicada ≠ motor executado", que é indicador-zero e bloqueia publicação. Custo: acoplamento entre build de conteúdo institucional e deploy de motor; mitigação: publicação atômica com marcador de versão e vigência.
+
+---
+
+## PARTE C — CAMADA CRÍTICA: PRÉ-MORTEM, FMEA E CUSTOS OCULTOS
+
+### C1. Pré-mortem — cinco falhas prováveis, com probabilidade estimada
+
+| # | Falha | Probabilidade | Mecanismo | Correção de interface |
+|---|---|---|---|---|
+| F1 | Contratante lê o selo "Qualidade Comprovada" (Nível 3) como atestado de qualidade e busca responsabilização da plataforma | 0,55–0,70 | O rótulo do PRD §9.1 afirma qualidade; §1.1 e §12 negam garantia. Contradição semântica interna | Manter o texto canônico (o PRD é vinculante) e acopiar explicação em um toque no próprio selo, com o bloco 6 de P-07; **registrar como pendência jurídica explícita**, não como decisão de design |
+| F2 | Profissional interpreta "disponível até" como pressão de prontidão e passa a responder por ansiedade | 0,40–0,55 | Contagem regressiva é o padrão de mercado; reproduzi-lo importa a métrica banida por via visual | Sem contador animado, sem cor de urgência, sem notificação de prazo, sem ordenação por isso; texto factual de data/hora |
+| F3 | Perda de marcações por limpeza manual do navegador ou >24 h offline | 0,25–0,40 por trimestre de uso intenso | TTL rígido e ausência de banco local são requisitos, não defeitos | K49 permanente + aviso explícito no expurgo; perda é aceita e declarada (§79) |
+| F4 | Credencial digitada em formato livre passa pelo bloqueio heurístico e é gravada no chat | 0,30–0,50 | Heurística não cobre linguagem natural | K39 permanente + cláusula 7 + **nunca** criar campo estruturado como "alternativa segura"; conteúdo bloqueado não é gravado nem transmitido |
+| F5 | Confusão entre "Cliente Preferido" (ALIADA) e "Favoritos" (ZELO) | 0,35–0,50 | Ambos usam estrela no vocabulário comum | Ícones distintos (estrela cheia vs marcador de lista), rótulos canônicos, locais separados, zero comunicação entre mecanismos |
+
+### C2. FMEA de interface (S=severidade, O=ocorrência, D=dificuldade de detecção; RPN=S×O×D, escala 1–5)
+
+| Modo de falha | Efeito | S | O | D | RPN | Controle obrigatório |
+|---|---|---|---|---|---|---|
+| Rota de conferência existindo para LIVRE, ainda que oculta por CSS | Indicador-zero; quebra de portão | 5 | 3 | 2 | 30 | Guarda de rota com 404 + teste de DOM + teste de servidor; proibido `display:none` |
+| Campo de credencial criado "só na carteira privada" | Indicador-zero; exposição civil | 5 | 2 | 3 | 30 | Esquema de formulário sem o campo; lint de nomes de campo; teste de superfície |
+| Botão de anexar reaproveitado de componente de chat de terceiros | Indicador-zero | 5 | 2 | 2 | 20 | Composer proprietário só de texto; auditoria de dependências |
+| Lembrete/progresso de tarefa emitindo push | Indicador-zero (prontidão/produtividade) | 5 | 3 | 3 | 45 | Allowlist de eventos no emissor; teste de silêncio 24 h |
+| Prévia de link injetando nome de contratante ou do clube com portão fechado | Vazamento e indicador-zero | 5 | 2 | 2 | 20 | Verificador de saída no servidor de borda + incidente nomeado |
+| Cabeçalho de sessão exibindo cliente A ao abrir sessão B | Contaminação cruzada | 5 | 3 | 3 | 45 | K07 com dados revalidados por identificador a cada abertura; teste nas 3 combinações de origem |
+| K19 colapsando para valor único por arredondamento | Fere autonomia de preço | 4 | 3 | 2 | 24 | Dois campos obrigatórios; nenhum arredondamento no modelo, só na exibição |
+| Diferença % com divisão por zero em manual puro | Erro visível e indicador-zero | 4 | 2 | 2 | 16 | Reclassificação antes de gravar; "não aplicável" como valor de domínio |
+| Agenda por arraste sem alternativa | Exclusão de usuário de teclado/leitor | 4 | 3 | 2 | 24 | Formulário equivalente obrigatório |
+| Estado de perfil indisponível exposto >5 s | Indicador-zero | 4 | 3 | 3 | 36 | Invalidação ativa monitorada + geração sem cache na resposta seguinte |
+
+### C3. Três cenários-limite extremos
+
+**E1 — Domingo 20h, pedido para terça 9h, única janela terça 8–12h.** A interface deve bloquear **na origem**, antes da submissão, com as horas válidas a partir das 10h, porque 8h+2h=10h>9h. Se o designer desenhar apenas o estado "elegível, sem notificação", o produto aceita pedido inviável. Duas telas distintas são obrigatórias: bloqueio de submissão (Z-12) e informação de notificação diferida (Z-14). Confundir "data pretendida" com "momento do envio" é o erro de maior probabilidade neste produto (0,45 em ausência de teste dirigido).
+
+**E2 — Profissional com 12 clientes e 3 compromissos próprios retorna ao LIVRE.** A interface mostra 5 na lista ativa, os demais no histórico, e mantém os 3 compromissos com endereço e lista de tarefas. Se o design tratar "cota" como bloqueio de leitura, produz pressão comercial por exclusão de dado — vedado. Histórico restrito a 90 dias é **visibilidade**, nunca apagamento; acordos seguem baixáveis por 5 anos.
+
+**E3 — Atendente recebe relato de violência em curso.** A tela não pode oferecer "acionar suporte agora", "falar com especialista" ou qualquer botão que sugira intervenção. C-29 é estática e despersonalizada. Um único componente de "chamada rápida" reintroduz dever de intervenção e é o defeito de maior severidade jurídica do produto (S=5).
+
+### C4. Custos ocultos declarados
+
+| Custo | Magnitude | Quem paga |
+|---|---|---|
+| Fricção de canal externo (credenciais, fotos, comprovantes) | estimativa de 8–15% de sessões com atrito de combinado | ambas as partes; suporte recebe o relato sem poder arbitrar |
+| Duplicação de superfícies por ausência estrutural | 150 telas em vez de ~110 num produto com verificações e pagamento embutidos | equipe de três pessoas; prazo é portão, não formalidade |
+| Conferência humana exclusivamente anual | fila com alvo 24 h úteis e alerta de rejeição em 20% | assinante anual e operação; linha orçamentária ainda não quantificada (§80) |
+| Ausência de banco local | perda de marcações em limpeza de navegador ou >24 h offline | profissional, com aviso |
+| Rótulo factual longo em cartão de busca | consome ~2 linhas em 320 px, reduz densidade de resultados | contratante; mitigação é truncamento com expansão em um toque, **sem** alterar o texto |
+| Dois manifests no mesmo origin | risco de colisão de escopo e de permissão de notificação em iOS | engenharia; fallback para subdomínios |
+
+---
+
+## PARTE D — DECISÃO, TRADE-OFFS E PLANO DE VALIDAÇÃO
+
+### D1. Matriz multicritério das quatro decisões contestadas
+
+Pesos: conformidade 0,40 · usabilidade em campo 0,25 · custo de construção 0,20 · clareza para o contratante 0,15. Escala 0–5.
+
+| Decisão | Alternativa A | Alternativa B | Escore A | Escore B | Decisão |
+|---|---|---|---|---|---|
+| Exibição do prazo de resposta | contador regressivo (padrão de mercado) | data/hora factual "disponível até", sem cor nem animação | 2,15 | **4,45** | B. Perde-se senso de urgência; ganha-se ausência de métrica de prontidão por via visual |
+| Cabeçalho offline da lista | nome do cliente em cache local | rótulo de origem + títulos genéricos de catálogo | 1,80 | **4,60** | B. Perde-se confirmação nominal offline; ganha-se zero dado pessoal em memória persistente |
+| Rótulo factual no cartão | texto integral sempre | 1 linha + expansão em um toque, texto integral na tela de decisão | 3,10 | **4,05** | B, com o texto integral presente no DOM e na prévia de compartilhamento. Truncamento visual não é alteração de conteúdo |
+| Selo do Nível 3 | remover "Qualidade Comprovada" por decisão de design | manter texto canônico + explicação acoplada + pendência jurídica | 2,40 | **3,95** | B. O PRD é vinculante; a contradição sobe para parecer, não para o designer |
+
+Limitação do próprio framework: os pesos são heurísticos e favorecem conformidade porque o risco de maior severidade do PRD é a leitura da ordenação como indução econômica (§79). Se o parecer jurídico trimestral concluir que o peso de 35% do plano é sustentável com folga, o peso de conformidade cai para 0,30 e a decisão sobre prazo de resposta deve ser reavaliada — ainda assim B permanece vencedor por margem ≥1,5 ponto.
+
+### D2. Trade-offs assumidos
+
+Ganha-se defensabilidade jurídica e ausência estrutural verificável; perde-se conveniência (nenhuma foto, nenhum comprovante, nenhuma credencial no sistema). Ganha-se resiliência em aparelho de entrada sem dado pessoal no dispositivo; perde-se confirmação nominal offline e marcações após 24 h. Ganha-se transparência de ordenação; perde-se espaço de otimização comercial e cria-se superfície para manipulação artificial do fator de preenchimento — mitigada por resposta negativa pontuar igual e por auditoria trimestral de distribuição anômala. Ganha-se clareza de plano com conferência exclusiva do anual; perde-se conversão do mensal, que não obtém selo — decisão de negócio já tomada no PRD, não reabrível por design.
+
+### D3. Plano de validação executável
+
+| # | Teste | Método | Limiar de aprovação | Quando |
+|---|---|---|---|---|
+| V1 | Ausência estrutural | varredura automatizada de rotas, DOM, DTOs e bundles para cada item de §3 e §4 | zero ocorrência; 404 nas rotas interditas | cada build |
+| V2 | Léxico | lint em bundles, templates, prévias e admin | zero termo vedado, inclusive em negativa não excepcionada | cada build |
+| V3 | Resiliência em campo | aparelho de 1 GB: 12 marcações sem sinal, câmera nativa, alternância, encerramento forçado, quedas de 30 s e 5 min, rede sem saída | zero perda; detecção ≤5 s; zero dado pessoal gravado; expurgo confirmado | 3 semanas, antes do portão |
+| V4 | Compreensão do rótulo | perfis com e sem conferência em planos diferentes; perguntar o que foi conferido | zero leitura de "pago = identidade conferida"; zero leitura de "gratuito = inseguro" | 3 semanas |
+| V5 | Compreensão da estimativa | Estágio 1 → pergunta "é preço final?" → contraproposta | zero leitura de preço fechado; reclamação por divergência <10% dos pedidos | 4 semanas |
+| V6 | Aderência da ordenação | reconstruir amostra de buscas reais pelos 4 fatores registrados | zero divergência; soma 100%; desempate reproduzível | 2 semanas e trimestral |
+| V7 | Silêncio a terceiros | inserir telefones válidos de terceiros em cliente próprio e lista; monitorar emissor 24 h | zero SMS, e-mail, link ou push | 3 semanas |
+| V8 | Contaminação cruzada | duas sessões de origens distintas com restrições de insumo diferentes, nas 3 combinações | partição rígida; zero mistura de alertas | 2 semanas |
+| V9 | Blindagem pública | enumeração de slugs; >30 req/min; ocultar/rebaixar/encerrar e cronometrar em 1/3/6/10 s | zero descoberta por enumeração simples; resposta neutra; exposição <5 s | 3 semanas |
+| V10 | Funil do link | comparação cadastro-antes vs faixa-antes, abandono por etapa | conclusão ≥45%; adoção do link ≥35% em 60 dias; <40% reabre a decisão de fricção | 6 semanas |
+| V11 | Acessibilidade | auditoria por token + percurso com leitor de tela em 12 fluxos críticos | AA; zero bloqueio de fluxo por teclado ou voz | cada release |
+| V12 | Orçamento e regimes | 10 calculados, 5 mistos, 8 manuais puros; zerar parcela; remover e reincluir; exportar painel | zero divisão por zero; denominador correto; reclassificação registrada; contagem de recusas ausente do artefato de 5 anos | 2 semanas |
+
+### D4. Pendências que esta especificação não resolve e devolve como portão
+
+| # | Pendência | Origem | Consequência se não fechada |
+|---|---|---|---|
+| D4.1 | Selo "Qualidade Comprovada" (§9.1) versus "não garante qualidade" (§1.1, §12) | contradição semântica do PRD | risco consumerista; exige parecer ou substituição do texto |
+| D4.2 | Visibilidade pública da avaliação que a profissional faz do contratante (§46.2 "públicos") versus inexistência de perfil público de contratante (§5.1) | lacuna | 3 telas indefinidas; risco de pressão retaliatória |
+| D4.3 | Lembretes automáticos: PRO (§51.1) versus matriz §58 sem distinção de plano | ambiguidade | 1 guard e 2 linhas de matriz; afeta conversão do LIVRE |
+| D4.4 | Definição de "horas úteis" e calendário institucional | §7.3 sem calendário | prazos de 24/48 h da conferência intestáveis |
+| D4.5 | Nove pendências de §80 (reestimativa de prazo, parecer pré-código, duas linhas orçamentárias, dimensionamento de fila, plano de crise, carga tributária, densidade de parceiros, coeficientes publicados, exceções lexicais) | PRD | nenhuma delas é substituível por decisão de design; o documento UI/UX fica apto a protótipo, não a construção |
+
+**Estado de aptidão:** especificação completa para prototipagem navegável das 150 telas e para construção dos blocos 1–6 da ordem §74.6, condicionada ao fechamento de D4.1–D4.4 antes do congelamento visual e das nove pendências de §80 antes do primeiro commit de servidor.
+
+---

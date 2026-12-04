@@ -1,0 +1,1410 @@
+{
+  "id": 6,
+  "titulo": "Avaliação, Tempo e Segurança",
+  "resumo": "Diagnóstico, tempo real, corpo, mente e segurança emocional",
+  "icone": "escudo",
+  "fonte": "Limpeza Visionária v1.0, Módulo 6 (Aulas 6.1 a 6.7).",
+  "topicos": [
+    {
+      "id": "6.1",
+      "modulo": 6,
+      "titulo": "Diagnóstico de Sujidade",
+      "objetivos": [
+        "Classificar sujeiras em 3 estados para estimativa de esforço",
+        "executar o diagnóstico na entrevista e no início de cada cômodo",
+        "comunicar ao cliente o que sai e o que não sai"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "Os três estados da sujeira — e por que cada um pede tratamento diferente."
+        },
+        {
+          "t": "p",
+          "html": "Toda sujeira de uma casa está em um de três estados. Saber ler esse estado <strong>antes de começar</strong> é o que separa o orçamento certo do serviço perdido:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Estado",
+            "O que é",
+            "Tratamento",
+            "Tempo"
+          ],
+          "rows": [
+            [
+              "<strong>1. Poeira</strong> (superficial e seca)",
+              "Camada de partículas assentadas. Não \"grudou\" — está em cima.",
+              "Tarefa seca: pano seco, Suporte LT, varredura.",
+              "Curto."
+            ],
+            [
+              "<strong>2. Incrustação</strong> (grudada pelo tempo)",
+              "A sujeira entrou na superfície: gordura, calcário, sabão acumulado.",
+              "Produto da família certa + tempo de ação + repetição.",
+              "Mais longo."
+            ],
+            [
+              "<strong>3. Mancha</strong> (mudou o material)",
+              "Algo tingiu ou corroeu a superfície. A mancha É parte da superfície agora.",
+              "Melhorar o aspecto. Comunicar honestamente que pode ser permanente.",
+              "O que der — sem promessas."
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Como fazer o diagnóstico na prática (3 sentidos):"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Olhe:</strong> o estado aparente (poeira, brilho ausente, manchas).",
+            "<strong>Toque:</strong> deslize o dedo (com luva) em superfície discreta. Pele lisa e \"deslizante\" = película/graxa. Rugosidade = incrustação.",
+            "<strong>Teste em canto discreto:</strong> antes de aplicar produto novo em superfície grande, teste em cantinho escondido (atrás de móvel, borda inferior). 30 segundos que evitam 90% dos acidentes."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Como explicar ao cliente (a conversa de 2 minutos):"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>Incrustação:</strong> \"Esse fogão tem gordura de alguns meses. Com o produto e o tempo certos, sai — vai levar mais tempo hoje, mas sai.\"",
+            "<strong>Mancha antiga:</strong> \"Essa mancha no piso é antiga e mudou o material. Vou melhorar bastante o aspecto, mas preciso ser sincera: não posso prometer que sai 100%.\"",
+            "<strong>O que a manutenção traz:</strong> \"Fazendo essa limpeza pesada hoje, nas próximas visitas ela fica bem mais rápida e barata de manter.\""
+          ]
+        },
+        {
+          "t": "p",
+          "html": "Essa conversa protege você dos dois riscos opostos: o cliente decepcionado (\"prometeu e não saiu\") e o serviço subvalorizado (\"achei que era só poeira\")."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Incrustação",
+          "definicao": "Sujeira grudada pelo tempo. Não sai com pano seco. Pede produto + tempo de ação + repetição."
+        },
+        {
+          "termo": "Mancha",
+          "definicao": "Alteração química/física do material. A mancha É a superfície agora. Melhora parcial, sem promessa de remoção total."
+        },
+        {
+          "termo": "Teste em canto discreto",
+          "definicao": "30 segundos aplicando o produto num cantinho escondido antes de usar na superfície inteira. Evita 90% dos acidentes."
+        },
+        {
+          "termo": "Diagnóstico honesto",
+          "definicao": "Dizer ao cliente o que sai e o que não sai. Protege você e constrói confiança."
+        }
+      ],
+      "frasesChave": [
+        "Subestimar tempo é o erro que mais custa dinheiro: hora não medida é hora trabalhada de graça.",
+        "Vou melhorar bastante o aspecto, mas preciso ser sincera: não posso prometer que sai 100%.",
+        "Olhe, toque, teste em canto discreto — 30 segundos que evitam acidentes."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Na próxima visita, faça o giro de diagnóstico com a cliente. Classifique mentalmente cada cômodo nos 3 estados. Ao encontrar uma incrustação, explique em voz alta o que vai fazer e quanto tempo vai levar. Ao encontrar uma mancha antiga, aplique a comunicação honesta. Cronometre o giro: deve levar no máximo 5 minutos."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Incrustação",
+          "verso": "Sujeira grudada pelo tempo. Não sai com pano seco. Pede produto + tempo de ação + repetição."
+        },
+        {
+          "frente": "Mancha",
+          "verso": "Alteração química/física do material. A mancha É a superfície agora. Melhora parcial, sem promessa de remoção total."
+        },
+        {
+          "frente": "Teste em canto discreto",
+          "verso": "30 segundos aplicando o produto num cantinho escondido antes de usar na superfície inteira. Evita 90% dos acidentes."
+        },
+        {
+          "frente": "Diagnóstico honesto",
+          "verso": "Dizer ao cliente o que sai e o que não sai. Protege você e constrói confiança."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Subestimar tempo é o erro que mais custa dinheiro: hora não medida é hora trabalhada de graça."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Se durante o diagnóstico você identifica uma incrustação severa de gordura, como isso afeta o cálculo de tempo?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Exige adicionar múltiplos ciclos de tempo de ação ao cálculo base."
+            },
+            {
+              "letra": "B",
+              "texto": "Reduz o tempo, pois o produto derrete a sujeira sozinho sem necessidade de intervenção."
+            },
+            {
+              "letra": "C",
+              "texto": "Não altera o tempo, apenas o preço do produto utilizado."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "Incrustações não saem numa única aplicação. O protocolo exige aplicar, esperar, remover e repetir — somando esses ciclos ao tempo total. A opção (B) ignora que a remoção mecânica continua necessária. A opção (C) subestima o impacto no tempo."
+        },
+        {
+          "pergunta": "Qual a diferença técnica fundamental entre \"incrustação\" e \"mancha\"?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Incrustação sai com pano seco; mancha exige ácido."
+            },
+            {
+              "letra": "B",
+              "texto": "São sinônimos para sujeira acumulada há mais de um ano."
+            },
+            {
+              "letra": "C",
+              "texto": "Incrustação é sujeira na superfície; mancha é uma alteração química ou física que passou a fazer parte do material."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "A mancha alterou a estrutura (corroeu ou tingiu). Prometer remoção total de mancha gera conflito; o diagnóstico exige honestidade."
+        },
+        {
+          "pergunta": "Qual a função do \"teste em canto discreto\" antes de aplicar um produto novo?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Prevenir acidentes, manchas e danos irreversíveis em 30 segundos de validação."
+            },
+            {
+              "letra": "B",
+              "texto": "Calcular o tempo exato de evaporação do solvente."
+            },
+            {
+              "letra": "C",
+              "texto": "Aprovar o cheiro do produto com o cliente antes do uso."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "Superfícies reagem de forma imprevisível. O teste isola o risco a uma área invisível, protegendo o patrimônio do cliente e a reputação da profissional."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Você orçou 4 horas para uma casa. Ao chegar e fazer o giro de diagnóstico, percebe que o estado geral é de incrustação pesada (primeira visita em anos). A cliente tem compromisso e exige que você termine nas 4 horas originais. Aplique a comunicação de diagnóstico e gestão de expectativas: explique o que é incrustação, quanto tempo adicional precisa, e ofereça opções (terminar hoje com tempo extra cobrado, ou dividir em duas visitas).\n\n---",
+        "pergunta": "Como você reage à exigência de terminar nas 4 horas originais?",
+        "opcoes": [
+          {
+            "texto": "Comunicar o diagnóstico e oferecer opções: “O estado é de incrustação pesada — cada superfície exige ciclos de tempo de ação. Posso terminar hoje com tempo extra cobrado, ou dividirmos em duas visitas. O que prefere?”",
+            "consequencia": "Diagnóstico honesto virou gestão de expectativa: a cliente entende o porquê (incrustação = rodadas repetidas) e escolhe entre duas opções com preço claro. Nem promessa falsa, nem hora de graça.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Aceitar as 4 horas e “correr”, esfregando com força para dar conta.",
+            "consequencia": "Subestimar tempo é o erro que mais custa dinheiro: a incrustação não sairá (ela exige ciclos), o padrão cai e você sai exausta com preço de 4 horas por esforço de 6.",
+            "avaliacao": "errada"
+          },
+          {
+            "texto": "Prometer terminar em 4 horas e avisar do atraso só quando estourar.",
+            "consequencia": "Expectativa quebrada no fim: a cliente tem compromisso e o atraso chegou sem aviso. Gestão de expectativa se faz no início do serviço — nunca quando o problema já estourou.",
+            "avaliacao": "atencao"
+          }
+        ]
+      }
+    },
+    {
+      "id": "6.2",
+      "modulo": 6,
+      "titulo": "Cronometragem e Cálculo de Tempo",
+      "objetivos": [
+        "Calibrar agenda com base em dados reais cronometrados",
+        "aplicar a fórmula de tempo total (medição + deslocamento + entrevista + check-out + folga)",
+        "construir agenda realista"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "O erro que mais custa dinheiro na profissão."
+        },
+        {
+          "t": "p",
+          "html": "Você orçou 4 horas. A casa levou 7. Você recebeu o valor combinado e trabalhou 3 horas de graça — e ainda chegou atrasada no próximo cliente. <strong>O tempo não medido é o dinheiro que some.</strong>"
+        },
+        {
+          "t": "h",
+          "html": "Referências de partida (para calibrar com SEU cronômetro):"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Ambiente",
+            "Limpeza pesada",
+            "Manutenção"
+          ],
+          "rows": [
+            [
+              "Banheiro simples",
+              "30–40 min",
+              "15–20 min"
+            ],
+            [
+              "Cozinha",
+              "50–70 min",
+              "25–35 min"
+            ],
+            [
+              "Quarto",
+              "25–35 min",
+              "15–20 min"
+            ],
+            [
+              "Sala",
+              "35–45 min",
+              "20–30 min"
+            ],
+            [
+              "Pisos da casa inteira",
+              "+30–40 min",
+              "+20–25 min"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>Sempre adicione:</strong> deslocamento + entrevista (5 min) + check-out (10 min) + folga de 10% para imprevistos."
+        },
+        {
+          "t": "h",
+          "html": "O protocolo de calibração (3 medições):"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "Nas próximas <strong>3 limpezas pesadas</strong>, cronometre cada cômodo do início ao fim.",
+            "Compare com suas estimativas anteriores — onde você estava enganada? (Quase sempre na cozinha e nos pisos.)",
+            "Depois de 3 medições, você tem o seu <strong>\"tempo real\"</strong> por tipo de ambiente. A partir daí, sua agenda é construída sobre dados, não sobre esperança."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "A fórmula da agenda realista:"
+        },
+        {
+          "t": "quote",
+          "html": "<strong>Agenda = Tempo Medido + Deslocamento + Entrevista (5m) + Check-out (10m) + Margem de Imprevisto (10%)</strong>"
+        },
+        {
+          "t": "p",
+          "html": "Nunca aceite um serviço dentro de janela menor que essa fórmula. O cliente prefere ouvir \"isso leva 6 horas\" do que ver você saindo sem terminar."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Folga de 10%",
+          "definicao": "A margem estatística para imprevistos: cliente que pede algo, produto que acaba, trânsito. Sem folga, qualquer imprevisto vira atraso."
+        },
+        {
+          "termo": "Tempo real medido",
+          "definicao": "O tempo que VOCÊ leva, cronometrado. Não o tempo que você \"acha\" que leva. Dados > esperança."
+        },
+        {
+          "termo": "Calibração",
+          "definicao": "O processo de medir 3 vezes para descobrir seu tempo real. Depois disso, a agenda nasce certa."
+        }
+      ],
+      "frasesChave": [
+        "Subestimar tempo é o erro que mais custa dinheiro.",
+        "Agenda = Tempo Medido + Deslocamento + Entrevista + Check-out + 10%.",
+        "Três medições e você tem o seu tempo real. A partir daí, dados — não esperança."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Preencha a tabela de referência de tempo utilizando o cronômetro do celular durante o próximo serviço real. Cronometre cada cômodo. Compare com a tabela de referências. Anote onde você estava acima ou abaixo. Na próxima visita, ajuste a agenda com base nos SEUS números."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Folga de 10%",
+          "verso": "A margem estatística para imprevistos: cliente que pede algo, produto que acaba, trânsito. Sem folga, qualquer imprevisto vira atraso."
+        },
+        {
+          "frente": "Tempo real medido",
+          "verso": "O tempo que VOCÊ leva, cronometrado. Não o tempo que você \"acha\" que leva. Dados > esperança."
+        },
+        {
+          "frente": "Calibração",
+          "verso": "O processo de medir 3 vezes para descobrir seu tempo real. Depois disso, a agenda nasce certa."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Subestimar tempo é o erro que mais custa dinheiro."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual a função da folga de 10% no cálculo de tempo?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Compensar a lentidão natural da profissional."
+            },
+            {
+              "letra": "B",
+              "texto": "Garantir tempo extra para o Toque de Mestre."
+            },
+            {
+              "letra": "C",
+              "texto": "Absorver imprevistos operacionais sem comprometer o prazo combinado com o cliente."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "A folga cobre imprevistos: cliente que pede algo, produto que acaba, trânsito. Sem ela, qualquer imprevisto vira atraso. A opção (A) é incorreta: a folga não compensa lentidão. A opção (B): o Toque de Mestre já está incluído nos 10 min de check-out."
+        },
+        {
+          "pergunta": "Quais elementos compõem a fórmula da agenda realista, além do tempo medido de execução?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Deslocamento + Entrevista (5m) + Check-out (10m) + Margem de Imprevisto (10%)."
+            },
+            {
+              "letra": "B",
+              "texto": "Apenas o tempo de deslocamento e o intervalo para almoço."
+            },
+            {
+              "letra": "C",
+              "texto": "Tempo de marketing diário e descanso semanal remunerado."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "O tempo de serviço não começa quando a profissional pega no pano, mas quando ela inicia o protocolo de chegada e termina na validação final."
+        },
+        {
+          "pergunta": "Como a profissional deve calibrar o seu \"tempo real\" por cômodo para abandonar estimativas baseadas em \"esperança\"?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Perguntando a outras diaristas quanto tempo elas levam."
+            },
+            {
+              "letra": "B",
+              "texto": "Cronometrando rigorosamente as próximas 3 limpezas pesadas e extraindo a média real."
+            },
+            {
+              "letra": "C",
+              "texto": "Multiplicando o metragem quadrada da casa por 2 minutos."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "Dados empíricos próprios substituem heurísticas de mercado. Três medições fornecem a base estatística para precificação e agendamento."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Você mediu seu tempo real: cozinha leva 65 min, banheiro 38 min, dois quartos 30 min cada, sala 40 min, pisos 35 min. Some tudo, adicione deslocamento (30 min), entrevista (5 min), check-out (10 min) e folga de 10%. Qual o tempo total que você deve informar à cliente? Se ela insistir em 4 horas, como você responde?\n\n---",
+        "pergunta": "Qual tempo total você informa à cliente — e como responde se ela insistir em 4 horas?",
+        "opcoes": [
+          {
+            "texto": "Apresentar o cálculo: 238 min de execução + 45 min de apoio (deslocamento + entrevista + check-out) + 10% de folga ≈ 5h15. Explicar que é dado medido, não estimativa — e oferecer dividir em 2 visitas se precisar de menos.",
+            "consequencia": "Agenda baseada em dados: três medições e você tem o seu tempo real. A folga de 10% absorve imprevistos sem quebrar o prazo — e a opção de dividir respeita a cliente sem mentir no número.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Dizer “quatro horas e meia” sem folga, para aproximar do que ela quer.",
+            "consequencia": "Sem os 10%, qualquer imprevisto (cliente pedindo algo, produto acabando, trânsito) vira atraso no mesmo dia. Agenda apertada é atraso programado.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Aceitar as 4 horas para não perder o serviço e compensar correndo.",
+            "consequencia": "Hora de graça recorrente: toda visita dessa casa vai nascer atrasada. Abaixo do tempo real não se aceita — por pior que esteja o mês.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "6.3",
+      "modulo": 6,
+      "titulo": "Postura e Ética Profissional",
+      "objetivos": [
+        "Executar discrição absoluta sobre o que se ouve/vê na casa do cliente",
+        "respeitar o privado",
+        "aplicar o protocolo de achados",
+        "manter pontualidade como promessa ética"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "Confiança: o ativo que não aparece na prateleira."
+        },
+        {
+          "t": "p",
+          "html": "Quando um cliente deixa você sozinha dentro da casa dele, ele está entregando o que tem de mais íntimo: o espaço da família, os objetos, a rotina, as conversas. Nenhuma técnica deste curso vale sem a confiança que sustenta esse acesso."
+        },
+        {
+          "t": "h",
+          "html": "Os quatro comportamentos que constroem confiança:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Discrição:</strong> o que se ouve dentro da casa fica dentro da casa. Não ouvir de propósito, não comentar, não repetir. Nem \"contando engraçado\", nem para outros clientes, nem para a família. O teste: se o cliente saberia que você contou, ele confiaria de novo?"
+          ]
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Respeito ao privado:</strong> abra só o necessário ao serviço. Bolsas, papéis, celulares, correspondências: nunca tocar, nunca mover, nunca \"conferir\". Gavetas íntimas e documentos: fora de alcance sempre."
+          ]
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Honestidade (achados):</strong> vai acontecer — dinheiro esquecido, joia no chão, brinco debaixo da cama. O protocolo é único: <strong>avisar o cliente imediatamente e devolver.</strong> Na hora, em lugar visível, com naturalidade: \"Encontrei isso no chão do banheiro — acho que é seu?\""
+          ]
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Pontualidade:</strong> o tempo do cliente é uma promessa que você fez. Chegue na hora. Se algo atrasar, avise o quanto antes."
+          ]
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Discrição absoluta",
+          "definicao": "O que se ouve fica na casa. Não comentar, não repetir, não \"contar engraçado\". É a base da confiança."
+        },
+        {
+          "termo": "Achado",
+          "definicao": "Objeto de valor encontrado durante o serviço. Protocolo: avisar imediatamente e devolver."
+        },
+        {
+          "termo": "Respeito ao privado",
+          "definicao": "Abrir só o necessário. Bolsas, papéis, documentos: nunca tocar."
+        }
+      ],
+      "frasesChave": [
+        "O que se ouve dentro da casa fica dentro da casa.",
+        "Encontrei isso no chão do banheiro — acho que é seu?",
+        "Abra só o necessário ao serviço. O resto não é seu."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Simule mentalmente: você encontra R$ 50 em notas no chão do box. O cliente está na sala. Execute o protocolo: recolha com naturalidade, leve ao cliente, entregue com a frase padrão. Observe como a devolução imediata protege você de qualquer dúvida futura."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Discrição absoluta",
+          "verso": "O que se ouve fica na casa. Não comentar, não repetir, não \"contar engraçado\". É a base da confiança."
+        },
+        {
+          "frente": "Achado",
+          "verso": "Objeto de valor encontrado durante o serviço. Protocolo: avisar imediatamente e devolver."
+        },
+        {
+          "frente": "Respeito ao privado",
+          "verso": "Abrir só o necessário. Bolsas, papéis, documentos: nunca tocar."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "O que se ouve dentro da casa fica dentro da casa."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual comportamento DESTRÓI a confiança do cliente?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Ocultar o achado e torcer para não ser notado."
+            },
+            {
+              "letra": "B",
+              "texto": "Avisar o cliente imediatamente sobre um achado."
+            },
+            {
+              "letra": "C",
+              "texto": "Devolver o objeto em lugar visível com naturalidade."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "Ocultar transforma achado em apropriação. A devolução imediata protege você e constrói reputação inabalável."
+        },
+        {
+          "pergunta": "Qual a regra de ouro sobre conversas e informações ouvidas dentro da casa do cliente?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Podem ser compartilhadas com outras clientes como \"casos curiosos\", desde que sem citar nomes."
+            },
+            {
+              "letra": "B",
+              "texto": "Discrição absoluta: o que se ouve e vê fica dentro da casa, sem exceções."
+            },
+            {
+              "letra": "C",
+              "texto": "Devem ser anotadas no caderninho para personalizar o atendimento futuro."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "A quebra de sigilo, mesmo que anônima, vulnerabiliza o ambiente íntimo do cliente e destrói a base da relação comercial."
+        },
+        {
+          "pergunta": "Qual o protocolo correto ao encontrar dinheiro ou joias esquecidas em áreas de limpeza?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Guardar no bolso e entregar apenas se o cliente perguntar ou notar a falta."
+            },
+            {
+              "letra": "B",
+              "texto": "Deixar exatamente no mesmo lugar e não comentar nada para não invadir a privacidade."
+            },
+            {
+              "letra": "C",
+              "texto": "Avisar o cliente imediatamente, em lugar visível, e devolver com naturalidade na hora."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "A comunicação proativa elimina qualquer suspeita de má-fé e consolida a confiança para o acesso irrestrito futuro."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Durante a limpeza, você ouve uma discussão familiar intensa no cômodo ao lado. A cliente sai chorando e pede para você \"fazer de conta que não ouviu nada\". Aplique a discrição absoluta: continue o trabalho com naturalidade, não comente, não pergunte, não repita. Na saída, mantenha a cordialidade padrão sem mencionar o ocorrido.\n\n---",
+        "pergunta": "Como você conduz o restante do serviço depois desse pedido?",
+        "opcoes": [
+          {
+            "texto": "Discrição absoluta: continuar o trabalho com naturalidade, não comentar, não perguntar, não repetir para ninguém; na saída, cordialidade padrão sem mencionar o ocorrido.",
+            "consequencia": "O que se ouve dentro da casa fica dentro da casa — para sempre. Discrição é o ativo que faz o cliente te deixar sozinha em casa aberta. Zero comentários, em qualquer conversa, com qualquer pessoa.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Comentar com uma colega “sem nomes”, para desabafar.",
+            "consequencia": "Uma repetição basta: a história circula, o nome aparece e a confiança se quebra. Desabafo profissional não se faz com conteúdo da casa do cliente — é linha vermelha da ética.",
+            "avaliacao": "errada"
+          },
+          {
+            "texto": "Oferecer apoio emocional à cliente e perguntar se está tudo bem antes de seguir.",
+            "consequencia": "Boa intenção, fronteira errada: o privado não é seu território. A discrição inclui não se meter — cordialidade neutra é a postura que protege você e a cliente.",
+            "avaliacao": "atencao"
+          }
+        ]
+      }
+    },
+    {
+      "id": "6.4",
+      "modulo": 6,
+      "titulo": "Gestão de Imprevistos e Danos",
+      "objetivos": [
+        "Executar o protocolo de 4 passos para quebras",
+        "comunicar imediatamente sem minimizar",
+        "registrar e prevenir para a próxima visita"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "Quebra acontece. O que define a sua carreira é o que vem DEPOIS."
+        },
+        {
+          "t": "p",
+          "html": "Mesmo com toda a técnica, um dia algo quebra. A quebra em si quase nunca destrói um relacionamento profissional — <strong>o jeito como ela é tratada, sim.</strong> Um acidente comunicado com honestidade, na hora, com proposta de solução, quase sempre mantém o cliente. Um acidente escondido, descoberto depois, destrói a confiança para sempre."
+        },
+        {
+          "t": "h",
+          "html": "O protocolo de 4 passos:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Passo",
+            "Ação",
+            "Detalhe crítico"
+          ],
+          "rows": [
+            [
+              "<strong>1. Pare e avalie</strong>",
+              "Respire. Confirme o que quebrou. Recolha pedaços com cuidado.",
+              "Não toque em mais nada até avaliar."
+            ],
+            [
+              "<strong>2. Comunique IMEDIATAMENTE</strong>",
+              "Sem esperar o fim do serviço. Sem \"momento melhor\".",
+              "O atraso na comunicação transforma acidente em má-fé."
+            ],
+            [
+              "<strong>3. Ofereça a solução, cliente escolhe</strong>",
+              "Repor (comprar item igual) OU abater do valor do serviço.",
+              "Nunca minimize (\"não era nada bom\"). Quem decide o valor é o cliente."
+            ],
+            [
+              "<strong>4. Registre e previna</strong>",
+              "Anote no caderninho da casa o que exige cuidado especial.",
+              "A próxima visita já nasce protegida."
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "html": "O script de honestidade:"
+        },
+        {
+          "t": "p",
+          "html": "<em>\"Senhora, com sinceridade: quando eu estava limpando a bancada, o copo escorregou e quebrou. Já recolhi os pedaços com cuidado. Como você prefere que eu resolva: repor ou abater do serviço?\"</em>"
+        },
+        {
+          "t": "h",
+          "html": "A prevenção (mais barata que qualquer protocolo):"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Objetos frágeis mapeados na entrevista e no caderninho.",
+            "Cesta sem empilhar frágeis, nada arrastado.",
+            "Mãos secas e firmes ao mover objetos. Levantar e apoiar, nunca deslizar.",
+            "Teste em canto discreto antes de produto novo."
+          ]
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Protocolo de 4 passos",
+          "definicao": "Avaliar → Comunicar → Oferecer solução → Registrar. A sequência que transforma acidente em confiança."
+        },
+        {
+          "termo": "Comunicação imediata",
+          "definicao": "Avisar NA HORA. Não no fim do serviço. Não \"quando der\". O atraso transforma acidente em má-fé."
+        },
+        {
+          "termo": "Caderninho da casa",
+          "definicao": "O registro por cliente: o que quebrou, o que exige cuidado, o que não se move. A próxima visita já nasce protegida."
+        }
+      ],
+      "frasesChave": [
+        "Senhora, com sinceridade: o copo escorregou e quebrou. Já recolhi os pedaços. Como você prefere que eu resolva: repor ou abater?",
+        "A quebra não destrói a carreira. O acidente escondido destrói.",
+        "Nunca minimize. Quem decide o valor do objeto é o cliente, não você."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Memorize o script de honestidade. Simule em voz alta: você quebrou um abajur. Execute os 4 passos em sequência. Depois, anote no caderninho simulado: \"Abajur de vidro fino da mesinha: nunca mover; limpar fixo no lugar.\""
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Protocolo de 4 passos",
+          "verso": "Avaliar → Comunicar → Oferecer solução → Registrar. A sequência que transforma acidente em confiança."
+        },
+        {
+          "frente": "Comunicação imediata",
+          "verso": "Avisar NA HORA. Não no fim do serviço. Não \"quando der\". O atraso transforma acidente em má-fé."
+        },
+        {
+          "frente": "Caderninho da casa",
+          "verso": "O registro por cliente: o que quebrou, o que exige cuidado, o que não se move. A próxima visita já nasce protegida."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Senhora, com sinceridade: o copo escorregou e quebrou. Já recolhi os pedaços. Como você prefere que eu resolva: repor ou abater?"
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual o maior erro ao quebrar um objeto na casa do cliente?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Ocultar o acidente e torcer para não ser notado."
+            },
+            {
+              "letra": "B",
+              "texto": "Oferecer pagamento imediato em dinheiro."
+            },
+            {
+              "letra": "C",
+              "texto": "Avisar no fim do serviço para não atrapalhar o andamento."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "Ocultar transforma acidente em má-fé, destruindo permanentemente a confiança. Avisar no fim (C) é melhor que ocultar, mas o protocolo exige comunicação IMEDIATA. A opção (B) não é erro — é uma das soluções oferecidas."
+        },
+        {
+          "pergunta": "Qual a sequência exata do protocolo de 4 passos para lidar com quebras acidentais?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Esconder → Limpar → Terminar o serviço → Fugir."
+            },
+            {
+              "letra": "B",
+              "texto": "Parar e avaliar → Comunicar imediatamente → Oferecer solução (repor/abater) → Registrar e prevenir."
+            },
+            {
+              "letra": "C",
+              "texto": "Pedir desculpas → Continuar limpando → Torcer para o cliente não ver → Sair."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "A estrutura transforma uma crise em demonstração de responsabilidade e ética, preservando o relacionamento comercial."
+        },
+        {
+          "pergunta": "Quem tem a palavra final sobre o valor e a forma de compensação de um objeto quebrado?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "A profissional, baseada no que ela acha justo pagar."
+            },
+            {
+              "letra": "B",
+              "texto": "Uma tabela de depreciação padrão do mercado de limpeza."
+            },
+            {
+              "letra": "C",
+              "texto": "O cliente, pois é o proprietário do bem e define o impacto da perda."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "Minimizar o valor (\"era velho mesmo\") é arrogante. Oferecer as opções e deixar o cliente escolher respeita a autoridade dele sobre o próprio patrimônio."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Você está limpando uma estante com a Técnica da Cesta. Um porta-retratos de vidro escorrega e quebra. A cliente está na cozinha, de costas. Aplique os 4 passos: pare, avalie, recolha, comunique imediatamente. Construa a fala exata. Depois, registre no caderninho e defina a prevenção para a próxima visita.\n\n---",
+        "pergunta": "Quais são os seus próximos passos exatos neste acidente?",
+        "opcoes": [
+          {
+            "texto": "Parar, avaliar segurança, recolher os pedaços com cuidado e comunicar IMEDIATAMENTE: “Com sinceridade: o porta-retratos escorregou e quebrou. Já recolhi os pedaços. Como prefere que eu resolva: repor ou abater?” Depois registrar no caderninho e prevenir.",
+            "consequencia": "Protocolo de 4 passos executado: comunicação imediata sem minimizar, decisão com o cliente (quem define o valor do objeto é ele), registro para a próxima visita. A quebra não destrói a carreira — o acidente escondido destrói.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Recolher os pedaços e avisar a cliente só na saída, quando apresentar o serviço pronto.",
+            "consequencia": "Comunicação tardia: o cliente descobre o acidente depois que você já seguiu trabalhando — a confiança cai. O protocolo exige o aviso no momento em que acontece.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Descartar os pedaços no lixo e torcer para não ser notado — era só um porta-retratos pequeno.",
+            "consequencia": "Ocultar transforma acidente em má-fé: se descoberto (e acidentes aparecem), você perde o cliente, as indicações e a reputação construída em meses.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "6.5",
+      "modulo": 6,
+      "titulo": "Ergonomia e Ginástica Laboral",
+      "objetivos": [
+        "Aplicar biomecânica postural (abaixar, levantar, empurrar)",
+        "executar os 5 alongamentos de 2 minutos",
+        "estruturar hidratação estratégica durante a jornada"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "O seu corpo é a ferramenta principal — e não tem reposição no mercado."
+        },
+        {
+          "t": "p",
+          "html": "As dores de coluna, punho e joelho são o motivo número um de desistência na profissão. E quase todas se evitam com hábitos simples."
+        },
+        {
+          "t": "h",
+          "html": "Como abaixar e levantar (a regra das pernas):"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>Abaixar:</strong> sempre flexionando os joelhos, coluna reta. Agache com as pernas. O \"abaixar de cintura\" repetido centenas de vezes por dia desgasta a lombar.",
+            "<strong>Levantar peso:</strong> aproxime o peso do corpo, flexione os joelhos, levante com as pernas. Peso junto ao corpo pesa metade. Peso longe carrega a coluna.",
+            "<strong>Empurrar/puxar (Rodo Twister):</strong> força do tronco e do peso do corpo, punhos relaxados.",
+            "<strong>Ferramentas compridas são ergonomia:</strong> Suporte LT e Rodo Twister existem para poupar abaixadas. Use como regra.",
+            "<strong>Alterne posições a cada 10-15 minutos.</strong> Não passe 40 min na mesma posição."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Os 5 alongamentos de 2 minutos (início e fim do dia):"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Pescoço:</strong> incline a cabeça para cada lado (orelha → ombro), 5 seg de cada.",
+            "<strong>Ombros:</strong> role para trás 10 vezes.",
+            "<strong>Punhos:</strong> gire 10 vezes em cada sentido + abra/feche 10 vezes.",
+            "<strong>Coluna:</strong> braços esticados para cima, alongando. Inclinações laterais, 5 seg de cada.",
+            "<strong>Pernas:</strong> apoie na parede, estique perna para trás (coxa) + ponta do pé na parede (panturrilha), 5 seg de cada."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Hidratação estratégica:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Garrafa própria na estação móvel (separada dos produtos, rotulada).",
+            "Beba em pequenos goles a cada pausa de cômodo.",
+            "Antes de sentir sede, já beba: sede é sinal de que o corpo já está faltando água."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>O alerta:</strong> dor que persiste, formigamento, dor que irradia → procure avaliação de saúde. Este material previne, mas não substitui cuidado profissional."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Regra das pernas",
+          "definicao": "Abaixar com joelhos, coluna reta. Levantar peso junto ao corpo. Nunca dobrar a cintura com pernas esticadas."
+        },
+        {
+          "termo": "Alongamento de 2 minutos",
+          "definicao": "A rotina de 5 movimentos no início e fim do dia. Sem dor, até onde o corpo vai."
+        },
+        {
+          "termo": "Hidratação estratégica",
+          "definicao": "Garrafa na estação, goles a cada pausa de cômodo. Antes da sede."
+        }
+      ],
+      "frasesChave": [
+        "Abaixar com joelhos, levantar peso junto ao corpo.",
+        "Alterne posições a cada 10-15 minutos.",
+        "Antes de sentir sede, já beba.",
+        "Dor que persiste não é 'coisa do trabalho' — é sinal para procurar avaliação."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Execute a rotina de 5 alongamentos agora, cronometrando para garantir 2 minutos. Depois, no próximo serviço, pratique o agachamento correto (joelhos, coluna reta) ao pegar algo no chão. Compare: sua lombar doeu menos? Anote."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Regra das pernas",
+          "verso": "Abaixar com joelhos, coluna reta. Levantar peso junto ao corpo. Nunca dobrar a cintura com pernas esticadas."
+        },
+        {
+          "frente": "Alongamento de 2 minutos",
+          "verso": "A rotina de 5 movimentos no início e fim do dia. Sem dor, até onde o corpo vai."
+        },
+        {
+          "frente": "Hidratação estratégica",
+          "verso": "Garrafa na estação, goles a cada pausa de cômodo. Antes da sede."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Abaixar com joelhos, levantar peso junto ao corpo."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual a forma correta de levantar um balde pesado do chão?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Aproximar o balde do corpo, flexionar os joelhos e levantar com as pernas."
+            },
+            {
+              "letra": "B",
+              "texto": "Dobrar a cintura com pernas esticadas e puxar o balde para cima."
+            },
+            {
+              "letra": "C",
+              "texto": "Puxar o balde com os braços esticados, usando a força do ombro."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "Peso junto ao corpo + pernas flexionadas = a coluna não carrega. A opção (B) é a receita para lesão lombar. A opção (C) sobrecarrega ombros e coluna."
+        },
+        {
+          "pergunta": "Qual a frequência recomendada para alternar posições e evitar lesões por esforço repetitivo (LER)?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "A cada 2 horas de trabalho contínuo."
+            },
+            {
+              "letra": "B",
+              "texto": "A cada 10-15 minutos, variando a biomecânica do movimento."
+            },
+            {
+              "letra": "C",
+              "texto": "Apenas no intervalo de almoço."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "A estase postural prolongada sobrecarrega articulações específicas. A microvariação distribui a carga mecânica pelo corpo."
+        },
+        {
+          "pergunta": "Qual a regra de hidratação estratégica durante a jornada de alta performance?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Beber grandes quantidades de água apenas ao sentir sede intensa."
+            },
+            {
+              "letra": "B",
+              "texto": "Substituir a água por isotônicos e café para manter o estado de alerta."
+            },
+            {
+              "letra": "C",
+              "texto": "Beber em pequenos goles a cada pausa de cômodo, antecipando a sede."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "A sede é um sinal tardio de desidratação, que já causa queda cognitiva e fadiga muscular. A hidratação preventiva sustenta a energia."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Você está há 3 horas limpando na mesma posição (agachada, esfregando o box). Sente a lombar travando e o punho direito formigando. Aplique: pausa de 30 segundos, alongamento de punhos e coluna, troca de posição (levante-se, use o Suporte LT para o resto). Se o formigamento persistir após o serviço, defina a ação: procurar avaliação de saúde.\n\n---",
+        "pergunta": "Como você reage agora — e o que define para depois do serviço?",
+        "opcoes": [
+          {
+            "texto": "Pausa de 30 segundos; alongar punhos e coluna; trocar de posição — levantar e completar com o Suporte LT em pé, alternando tarefas a cada 10-15 min. Se o formigamento persistir após o serviço, procurar avaliação de saúde.",
+            "consequencia": "Biomecânica aplicada: pernas carregam (não a coluna), posições alternam, pausas curtas devolvem circulação. E o formigamento persistente é tratado como sinal de saúde — não como “Coisa do trabalho”.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Finalizar rápido o box “para depois descansar de verdade”, sem trocar de posição.",
+            "consequencia": "Dor que persiste não é rotina de profissão: três horas na mesma posição é carga acumulada na lombar e no punho. Postergar o cuidado transforma incômodo em lesão.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Tomar um analgésico e seguir esfregando na mesma posição até terminar.",
+            "consequencia": "O analgésico mascara o sintoma; a carga articular continua. Dor é informação do corpo — abafar a informação não protege a coluna.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "6.6",
+      "modulo": 6,
+      "titulo": "Psicologia do Trabalho e Limites Emocionais",
+      "objetivos": [
+        "Aplicar respostas práticas aos 4 tipos de clientes invasivos",
+        "manter foco sob pressão ancorando na Ordem de Ouro",
+        "separar crítica técnica de crítica pessoal"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "O cansaço emocional existe — e desgasta tanto quanto o físico."
+        },
+        {
+          "t": "p",
+          "html": "Você trabalha dentro da casa das pessoas. Isso significa conviver, durante horas, com personalidades, ansiedades e invasões. Esta aula dá <strong>protocolos de trabalho</strong>, prontos para usar."
+        },
+        {
+          "t": "h",
+          "html": "Os 4 tipos de clientes invasivos e as respostas:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Tipo",
+            "Comportamento",
+            "Resposta prática"
+          ],
+          "rows": [
+            [
+              "<strong>O acompanhante constante</strong>",
+              "Fica do lado, comenta cada movimento",
+              "\"Posso ir explicando o que estou fazendo! E seguindo essa ordem, termino tudo no horário combinado.\""
+            ],
+            [
+              "<strong>O conversador sem parada</strong>",
+              "Conversa sem parar, atrapalha o ritmo",
+              "\"Adoro conversar! Deixa eu terminar essa parte aqui para eu poder te ouvir com calma depois.\""
+            ],
+            [
+              "<strong>O invasor da vida pessoal</strong>",
+              "Perguntas íntimas, pedidos pessoais",
+              "\"Prefiro não falar da minha vida pessoal — mas essa casa vai ficar um espetáculo, pode confiar!\""
+            ],
+            [
+              "<strong>O pressor de tempo</strong>",
+              "\"Falta muito?\", \"Não vai demorar?\"",
+              "\"Estou na cozinha agora; faltam mais ou menos duas horas no total, conforme combinado.\""
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Foco sob pressão: a âncora da Ordem de Ouro."
+        },
+        {
+          "t": "p",
+          "html": "Quando o cliente observa, o prazo aperta e a ansiedade sobe:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>Um cômodo por vez.</strong> Não pense no total. Pense no espelho que está na sua frente.",
+            "<strong>Autoinstrução simples:</strong> \"agora espelho... agora bancada... agora piso.\"",
+            "<strong>Respire fundo uma vez</strong> quando sentir o aperto.",
+            "<strong>O check-out no fim</strong> é a garantia: nada essencial escapou."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Crítica técnica ≠ crítica pessoal."
+        },
+        {
+          "t": "p",
+          "html": "Quando o cliente reclama de um ponto: ouça sem se defender, verifique, corrija na hora, agradeça. Cliente que reclama com você é cliente que ainda quer que você volte."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Você escolhe com quem trabalha.</strong> Cliente que desgasta constantemente pode ser reavaliado — como qualquer decisão de negócio."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Assertividade",
+          "definicao": "Defender seu espaço e limites com gentileza, sem hostilizar e sem ceder."
+        },
+        {
+          "termo": "Âncora da Ordem de Ouro",
+          "definicao": "Voltar ao método quando a pressão sobe. Um passo de cada vez. A mente trabalha bem com um passo."
+        },
+        {
+          "termo": "Crítica técnica",
+          "definicao": "Reclamação sobre o trabalho. Não é sobre você. Ouça, verifique, corrija, agradeça."
+        }
+      ],
+      "frasesChave": [
+        "Adoro conversar! Deixa eu terminar essa parte aqui para eu poder te ouvir com calma depois.",
+        "Estou na cozinha agora; faltam mais ou menos duas horas, conforme combinado.",
+        "Agora espelho... agora bancada... agora piso.",
+        "Cliente que reclama com você é cliente que ainda quer que você volte."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Memorize as 4 respostas práticas. Simule em voz alta cada uma delas. Depois, pratique a autoinstrução: diga mentalmente \"agora espelho... agora bancada...\" enquanto executa uma tarefa. Observe como a instrução ocupa a mente com o trabalho, não com a pressão."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Assertividade",
+          "verso": "Defender seu espaço e limites com gentileza, sem hostilizar e sem ceder."
+        },
+        {
+          "frente": "Âncora da Ordem de Ouro",
+          "verso": "Voltar ao método quando a pressão sobe. Um passo de cada vez. A mente trabalha bem com um passo."
+        },
+        {
+          "frente": "Crítica técnica",
+          "verso": "Reclamação sobre o trabalho. Não é sobre você. Ouça, verifique, corrija, agradeça."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Adoro conversar! Deixa eu terminar essa parte aqui para eu poder te ouvir com calma depois."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Um cliente fica parado atrás de você perguntando \"falta muito?\" a cada 10 minutos. Qual a resposta correta?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Ignorar a pergunta e continuar trabalhando em silêncio."
+            },
+            {
+              "letra": "B",
+              "texto": "Responder com o número e a etapa atual: \"Estou na cozinha; faltam duas horas, conforme combinado.\""
+            },
+            {
+              "letra": "C",
+              "texto": "Pedir para o cliente sair do cômodo para você trabalhar."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "A resposta com número e etapa transmite controle e reafirma o combinado. Ignorar (A) gera mais ansiedade. Pedir para sair (C) é hostil. A âncora é o método e o número."
+        },
+        {
+          "pergunta": "Qual a técnica de \"âncora\" para manter o foco sob pressão e observação constante do cliente?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Pensar no valor total do pagamento para se motivar."
+            },
+            {
+              "letra": "B",
+              "texto": "Acelerar os movimentos ao máximo para terminar logo e sair."
+            },
+            {
+              "letra": "C",
+              "texto": "Focar em \"um cômodo por vez\" com autoinstrução verbal simples (ex: \"agora espelho, agora bancada\")."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "A mente sob ansiedade não processa o todo. A microinstrução reduz a carga cognitiva e ancora a execução na Ordem de Ouro."
+        },
+        {
+          "pergunta": "Como a profissional deve processar uma crítica técnica do cliente sobre um detalhe não limpo?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Como um ataque pessoal, justificando que o tempo foi curto."
+            },
+            {
+              "letra": "B",
+              "texto": "Ouvir sem defensiva, verificar, corrigir na hora e agradecer o feedback."
+            },
+            {
+              "letra": "C",
+              "texto": "Ignorar a crítica para não validar a insatisfação do cliente."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "Crítica técnica não é crítica pessoal. O cliente que reclama ainda está engajado e oferece a chance de salvar a fidelização."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Um cliente fica parado atrás de você o tempo todo perguntando \"falta muito?\" e criticando a ordem em que você limpa. Seu corpo está tenso e o ritmo caiu. Aplique: a resposta prática do pressor de tempo + a âncora da Ordem de Ouro (um cômodo por vez, autoinstrução) + um ciclo de respiração. Recupere o controle do serviço.\n\n---",
+        "pergunta": "Como você recupera o controle do serviço sob pressão?",
+        "opcoes": [
+          {
+            "texto": "Responder com número e etapa: “Estou na cozinha; faltam mais ou menos duas horas, conforme combinado”. Depois ancorar na Ordem de Ouro com autoinstrução (“agora espelho... agora bancada...”) e um ciclo de respiração.",
+            "consequencia": "A resposta com número e etapa transmite controle e reafirma o combinado; a âncora ocupa a mente com o método, não com a pressão. Cliente continua atrás de você — mas quem conduz o ritmo é o seu roteiro.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Responder “sim, falta pouquinho” para acalmar e seguir.",
+            "consequencia": "Dado vago aumenta a ansiedade: em 10 minutos vem a mesma pergunta, agora com desconfiança. O que acalma é número e etapa — não promessa vaga.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Pedir com firmeza para o cliente sair do ambiente, porque está atrapalhando.",
+            "consequencia": "Hostilidade quebra a relação e eleva a tensão dos dois lados. O método oferece resposta e âncora — não expulsão.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "6.7",
+      "modulo": 6,
+      "titulo": "Nutrição e Hidratação para Alta Performance",
+      "objetivos": [
+        "Estruturar marmitas leves para a jornada",
+        "selecionar lanches de bolso que evitam pico e queda de energia",
+        "aplicar hidratação constante com meta prática"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "Energia constante é hábito, não sorte."
+        },
+        {
+          "t": "p",
+          "html": "A jornada de limpeza é trabalho físico intenso de horas. A maioria dos desmaios, tonturas e quedas de rendimento tem origem simples: comida pesada na hora errada, água insuficiente, \"só café até as 15h\"."
+        },
+        {
+          "t": "h",
+          "html": "Protocolo 1: Marmitas leves (preparadas na véspera)."
+        },
+        {
+          "t": "p",
+          "html": "A refeição do dia de trabalho tem composição simples:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Componente",
+            "Função",
+            "Exemplos"
+          ],
+          "rows": [
+            [
+              "<strong>Base</strong> (energia que dura)",
+              "Carboidrato em porção pequena a média",
+              "Arroz, macarrão, batata, mandioca"
+            ],
+            [
+              "<strong>Proteína</strong> (sustância)",
+              "Porção modesta",
+              "Frango, ovo, carne moída, feijão"
+            ],
+            [
+              "<strong>Vegetal</strong> (fibra e frescor)",
+              "O que estiver na estação e no bolso",
+              "Salada simples, legume cozido"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>Por que leve:</strong> refeição pesada (fritura, porção enorme) direciona energia para a digestão — resultado: sono das 14h que rouba a produtividade da tarde."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Como organizar:</strong> cozinhe na véspera (ou em um dia, para 2-3 dias). Duas ou três marmitas de uma vez, na bolsa térmica. Mastigue com calma (5-10 min de pausa real)."
+        },
+        {
+          "t": "h",
+          "html": "Protocolo 2: Lanches de bolso (contra o pico e a queda)."
+        },
+        {
+          "t": "p",
+          "html": "A armadilha do açúcar: doce em excesso dá pico rápido seguido de queda forte (o \"apagão\" das 16h). Os lanches que sustentam:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Fruta da estação (banana: barata, prática, energia estável).",
+            "Pão simples, amendoim torrado, biscoito simples.",
+            "Café com moderação: manhã sim, tarde em excesso não (rouba o sono da noite)."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Protocolo 3: Hidratação constante."
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Garrafa de 1 litro na estação móvel.",
+            "Reabastecida ao menos 2x ao longo do dia.",
+            "Golos em cada pausa de cômodo.",
+            "Antes da sede, já beba."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>Os limites desta aula:</strong> hábitos gerais de energia. Não prescreve dietas, não indica suplementos. Casos específicos merecem acompanhamento de profissional de nutrição."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Marmita leve",
+          "definicao": "Base + proteína + vegetal, preparada na véspera. Leve no tamanho = energia sem sono."
+        },
+        {
+          "termo": "Lanche de bolso",
+          "definicao": "Fruta, pão, amendoim. O que sustenta entre refeições sem pico de açúcar."
+        },
+        {
+          "termo": "Pico e queda",
+          "definicao": "O ciclo do açúcar em excesso: energia rápida seguida de \"apagão\". Evite com lanches estáveis."
+        }
+      ],
+      "frasesChave": [
+        "Marmita leve na véspera: base + proteína + vegetal.",
+        "Banana é a campeã: barata, prática, energia estável.",
+        "Garrafa de 1 litro, reabastecida 2x, goles a cada pausa de cômodo.",
+        "Café: manhã sim, tarde em excesso não."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Prepare hoje a marmita para o próximo serviço: base (arroz), proteína (frango), vegetal (legume da estação). Coloque na bolsa térmica. Separe 2 lanches de bolso (banana + amendoim). Encha a garrafa de 1 litro. Verifique: tudo cabe na sacola? A marmita está leve (não pesada)?"
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Marmita leve",
+          "verso": "Base + proteína + vegetal, preparada na véspera. Leve no tamanho = energia sem sono."
+        },
+        {
+          "frente": "Lanche de bolso",
+          "verso": "Fruta, pão, amendoim. O que sustenta entre refeições sem pico de açúcar."
+        },
+        {
+          "frente": "Pico e queda",
+          "verso": "O ciclo do açúcar em excesso: energia rápida seguida de \"apagão\". Evite com lanches estáveis."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Marmita leve na véspera: base + proteína + vegetal."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Por que a refeição do dia de trabalho deve ser leve e preparada na véspera?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Porque comida leve é mais barata que comida pesada."
+            },
+            {
+              "letra": "B",
+              "texto": "Porque a marmita leve ocupa menos espaço na bolsa."
+            },
+            {
+              "letra": "C",
+              "texto": "Porque refeição pesada direciona energia para a digestão, causando sono e queda de produtividade à tarde."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "O corpo direciona sangue e energia para digerir refeições pesadas. Resultado: sono das 14h, queda de rendimento. A opção (A) é secundária. A opção (B) é prática, mas não a razão principal."
+        },
+        {
+          "pergunta": "Qual o risco fisiológico de consumir doces e açúcares refinados em excesso durante a jornada?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Pico glicêmico rápido seguido de queda brusca (hipoglicemia de rebote), causando o \"apagão\" da tarde."
+            },
+            {
+              "letra": "B",
+              "texto": "Fornecimento de energia estável e duradoura por 6 horas."
+            },
+            {
+              "letra": "C",
+              "texto": "Aumento da hidratação celular, reduzindo a necessidade de água."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "O açúcar simples gera um pico de insulina que derruba a glicose sanguínea logo em seguida, resultando em fadiga extrema e perda de foco."
+        },
+        {
+          "pergunta": "Qual a composição estrutural ideal da marmita para sustentar o trabalho físico sem causar sonolência?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Exclusivamente proteínas e gorduras, zerando carboidratos."
+            },
+            {
+              "letra": "B",
+              "texto": "Base (carboidrato moderado) + Proteína (saciedade) + Vegetal (fibras e micronutrientes)."
+            },
+            {
+              "letra": "C",
+              "texto": "Massas pesadas com molhos gordurosos para maximizar calorias."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "A combinação de fibras, proteínas e carboidratos complexos garante liberação lenta de glicose, mantendo a energia estável. ---"
+        }
+      ],
+      "simulacao": {
+        "cenario": "São 15h. Você está no terceiro serviço do dia. Não comeu direito (só café e um pão de manhã). Sente tontura leve e o ritmo caiu. Aplique: pare, beba água, coma o lanche de bolso (banana + amendoim). Avalie: se a tontura persistir após 10 minutos, interrompa e informe o cliente. Para o próximo dia: marmita preparada na véspera + lanches na bolsa.\n\n---",
+        "pergunta": "O que você faz agora — e como garante que isso não se repita amanhã?",
+        "opcoes": [
+          {
+            "texto": "Parar, sentar, beber água e comer o lanche de bolso (banana + amendoim); aguardar alguns minutos avaliando a tontura; se persistir, interromper e informar o cliente. Para o próximo dia: marmita leve na véspera + lanches na bolsa + garrafa de 1 litro reabastecida.",
+            "consequencia": "Energia recuperada na dose certa: água + lanche de bolso estabilizam sem pico e queda. E a prevenção é estrutural — base, proteína e vegetal na véspera; goles a cada pausa de cômodo.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Seguir trabalhando “só até terminar este cômodo”, sem comer nem beber nada.",
+            "consequencia": "A queda de energia só piora: tontura em pé sobre piso úmido é risco de acidente. Fome não vira disciplina — vira queda.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Resolver com um café forte e um doce do mercado, para “energia rápida”.",
+            "consequencia": "Cafeína à tarde + açúcar = pico e queda: 30 minutos depois a energia está pior, e o sono da noite também. Lanche de bolso é estável; “energia rápida” é dívida.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    }
+  ]
+}

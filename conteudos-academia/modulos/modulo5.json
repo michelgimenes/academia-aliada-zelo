@@ -1,0 +1,1273 @@
+{
+  "id": 5,
+  "titulo": "Especializações por Ambiente",
+  "resumo": "Banheiro de hotelaria, cozinha, vidros, finalização e pets",
+  "icone": "casa",
+  "fonte": "Limpeza Visionária v1.0, Módulo 5 (Aulas 5.1 a 5.5).",
+  "topicos": [
+    {
+      "id": "5.1",
+      "modulo": 5,
+      "titulo": "Banheiros de Hotelaria",
+      "objetivos": [
+        "Executar a sequência restrita de 5 passos no banheiro",
+        "aplicar produtos com tempo de ação embutido",
+        "remover calcário com repetição em vez de força",
+        "executar desinfecção técnica na ordem correta"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "O banheiro é o ambiente que \"mede\" o seu serviço."
+        },
+        {
+          "t": "p",
+          "html": "É quase uma regra universal: o cliente julga a limpeza da casa inteira pelo banheiro. Por quê? Porque é o ambiente com mais superfícies diferentes por metro quadrado — porcelana, vidro, inox, rejunte, espelho, plástico — e o único onde \"quase limpo\" se nota a um metro de distância. Uma bancada com marca passa despercebida na sala. Uma marca no vaso ou no box grita."
+        },
+        {
+          "t": "p",
+          "html": "O padrão que este curso chama de <strong>\"banheiro de hotelaria\"</strong> é aquele do bom hotel: tudo brilhando, cheiro neutro, nada fora do lugar, simetria visual. E a chave para chegar lá em tempo recorde não é correr — é seguir a ordem certa."
+        },
+        {
+          "t": "h",
+          "html": "A sequência fixa de 5 passos (e o porquê de cada posição):"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Ordem",
+            "Superfície",
+            "Por quê nesta posição"
+          ],
+          "rows": [
+            [
+              "1º",
+              "<strong>Espelho</strong>",
+              "O mais limpo e seco. Se você deixar por último, respingos do resto mancham o que já está pronto."
+            ],
+            [
+              "2º",
+              "<strong>Bancada</strong> (pia, torneira)",
+              "Segundo mais limpo. Cantinhos da torneira com cotonete."
+            ],
+            [
+              "3º",
+              "<strong>Vaso</strong> (fora, depois dentro)",
+              "O mais contaminado. Pano vermelho exclusivo. Base e traseira são os pontos mais esquecidos."
+            ],
+            [
+              "4º",
+              "<strong>Box</strong>",
+              "O produto desincrustante já agiu (aplicado no minuto zero). Remover agora."
+            ],
+            [
+              "5º",
+              "<strong>Chão</strong>",
+              "Sempre o último. Varredura → umidade controlada → Rodo Twister puxando para a porta."
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "html": "O truque de tempo embutido (Ciclo de Sinner operando):"
+        },
+        {
+          "t": "p",
+          "html": "Logo ao entrar no banheiro, antes de qualquer outra coisa:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Borrife o produto no <strong>interior do vaso</strong> (ele age enquanto você faz o resto).",
+            "Borrife o <strong>desincrustante no box</strong> (ele dissolve o calcário enquanto você limpa espelho e bancada)."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "Quando você chega no vaso e no box, o produto já fez 80% do trabalho. O seu braço só completa."
+        },
+        {
+          "t": "h",
+          "html": "Detalhamento de cada passo:"
+        },
+        {
+          "t": "p",
+          "html": "<strong>Espelho:</strong> produto no pano azul (nunca direto no espelho — respingo molha a bancada que você já limpou). S unidirecional. Acabamento seco. (Técnica completa na aula 5.3.)"
+        },
+        {
+          "t": "p",
+          "html": "<strong>Bancada:</strong> multiuso na pia, torneira e bancada. Os cantinhos onde a torneira encontra a bancada são resolvidos com cotonete (kit de detalhamento). Enxágue e seque. <strong>O brilho da torneira é um dos pontos que mais impressionam o cliente</strong> — ele olha ali primeiro."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Vaso:</strong> por fora primeiro, com pano vermelho, de cima para baixo: tampa → assento → borda → laterais → <strong>base e traseira</strong> (as duas partes que quase todo mundo esquece — e que o cliente percebe). Depois o interior: o produto já agiu — escova, enxágue de borda."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Box:</strong> o desincrustante já agiu. Remover com o lado macio da esponja. Cantos com escova pequena. <strong>Enxaguar bem</strong> — resíduo de produto no box é o que deixa mancha seca e opaca."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Chão:</strong> varredura técnica → umidade controlada (mop ou pano bem torcido) → Rodo Twister puxando a água para fora, na direção da porta."
+        },
+        {
+          "t": "h",
+          "html": "Remoção de calcário (o trio que sempre funciona):"
+        },
+        {
+          "t": "p",
+          "html": "O calcário são aquelas manchas esbranquiçadas e opacas que a água deixa no box, na torneira, no vidro. O método é sempre o mesmo trio:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Produto da família certa</strong> (desincrustante/removedor de calcário — família ácida, aula 3.1).",
+            "<strong>Tempo de ação</strong> (conforme o rótulo — geralmente 5 a 10 minutos).",
+            "<strong>Remoção leve</strong> (esponja macia ou escova pequena nos cantos)."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "Se a camada for grossa: <strong>repita a aplicação</strong> em vez de forçar. Duas rodadas leves vencem o que uma rodada de força não vence — e sem risco de riscar."
+        },
+        {
+          "t": "h",
+          "html": "Desinfecção técnica: limpeza primeiro, desinfetante depois."
+        },
+        {
+          "t": "p",
+          "html": "A sequência correta é:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Limpar</strong> (remover a sujeira — o desinfetante não atravessa sujeira).",
+            "<strong>Desinfetar</strong> (aplicar o desinfetante nas superfícies de contato: torneiras, descarga, maçaneta).",
+            "<strong>Respeitar o tempo de contato do rótulo</strong> antes de enxaguar ou deixar secar."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "Aplicar e enxaguar imediatamente <strong>não desinfeta</strong>. O tempo de contato indicado no rótulo é o que dá a ação."
+        },
+        {
+          "t": "h",
+          "html": "Dois cuidados especiais:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>Pedra polida na bancada</strong> (mármore, granito brilhante): só neutro e acabamento seco. Nunca ácidos.",
+            "<strong>Rejunte muito manchado de antigo:</strong> melhore o que o produto alcança e comunique ao cliente o que é antigo e não sai. Sem prometer remoção."
+          ]
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Banheiro de hotelaria",
+          "definicao": "O padrão do bom hotel: tudo brilhando, cheiro neutro, nada fora do lugar. É o nível que você entrega."
+        },
+        {
+          "termo": "Tempo de ação embutido",
+          "definicao": "Aplicar os produtos que precisam agir (vaso, box) logo no minuto zero, enquanto você faz o resto. O produto trabalha em paralelo."
+        },
+        {
+          "termo": "Calcário",
+          "definicao": "As manchas brancas e opacas que a água deixa. É sujeira mineral. Pede ácido + tempo de ação + remoção leve."
+        },
+        {
+          "termo": "Desinfecção técnica",
+          "definicao": "Limpar primeiro (remover sujeira), desinfetar depois (com tempo de contato do rótulo). Inverter a ordem não funciona."
+        },
+        {
+          "termo": "Base e traseira do vaso",
+          "definicao": "As duas partes que quase todo mundo esquece. O cliente percebe. Não esqueça."
+        },
+        {
+          "termo": "Pano vermelho",
+          "definicao": "O pano EXCLUSIVO do vaso sanitário. Nunca em outra superfície. Nunca."
+        }
+      ],
+      "frasesChave": [
+        "Espelho → Bancada → Vaso → Box → Chão.",
+        "Produtos com tempo de ação entram no minuto zero.",
+        "Duas rodadas leves vencem o que uma rodada de força não vence.",
+        "Limpeza primeiro, desinfetante depois — e respeite o tempo de contato do rótulo."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "No próximo banheiro que limpar, execute a sequência de 5 passos cronometrando cada etapa. Aplique o produto no vaso e no box no minuto zero. Quando chegar neles, compare o esforço necessário com o método \"esfregar na hora\". Anote a diferença de tempo e de cansaço no braço."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Banheiro de hotelaria",
+          "verso": "O padrão do bom hotel: tudo brilhando, cheiro neutro, nada fora do lugar. É o nível que você entrega."
+        },
+        {
+          "frente": "Tempo de ação embutido",
+          "verso": "Aplicar os produtos que precisam agir (vaso, box) logo no minuto zero, enquanto você faz o resto. O produto trabalha em paralelo."
+        },
+        {
+          "frente": "Calcário",
+          "verso": "As manchas brancas e opacas que a água deixa. É sujeira mineral. Pede ácido + tempo de ação + remoção leve."
+        },
+        {
+          "frente": "Desinfecção técnica",
+          "verso": "Limpar primeiro (remover sujeira), desinfetar depois (com tempo de contato do rótulo). Inverter a ordem não funciona."
+        },
+        {
+          "frente": "Base e traseira do vaso",
+          "verso": "As duas partes que quase todo mundo esquece. O cliente percebe. Não esqueça."
+        },
+        {
+          "frente": "Pano vermelho",
+          "verso": "O pano EXCLUSIVO do vaso sanitário. Nunca em outra superfície. Nunca."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Espelho → Bancada → Vaso → Box → Chão."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Por que o interior do vaso sanitário é tratado por último na sequência do banheiro?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Porque é a parte menos importante e o cliente não olha."
+            },
+            {
+              "letra": "B",
+              "texto": "Porque o produto químico foi aplicado no minuto zero e precisa de tempo de ação enquanto o resto é limpo."
+            },
+            {
+              "letra": "C",
+              "texto": "Porque o pano vermelho contamina as outras superfícies se usado antes."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "Aplica-se o Ciclo de Sinner. O produto age quimicamente enquanto a profissional executa a mecânica nas outras superfícies. A opção (A) é falsa: o interior do vaso é visível e importante. A opção (C) inverte a lógica: o pano vermelho é exclusivo do vaso justamente para NÃO contaminar — mas a razão da ordem é o tempo de ação, não a contaminação."
+        },
+        {
+          "pergunta": "Qual a sequência fixa de execução no banheiro de hotelaria para evitar recontaminação por respingos?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Vaso → Box → Bancada → Espelho → Chão."
+            },
+            {
+              "letra": "B",
+              "texto": "Chão → Vaso → Box → Bancada → Espelho."
+            },
+            {
+              "letra": "C",
+              "texto": "Espelho → Bancada → Vaso → Box → Chão."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "Começa-se pelo mais limpo e seco (espelho) e termina no mais contaminado e úmido (vaso/chão), evitando que respingos sujem o que já foi finalizado."
+        },
+        {
+          "pergunta": "Qual a técnica correta para remover calcário espesso no box de vidro sem riscar a superfície?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Aplicar produto ácido, respeitar o tempo de ação e repetir o ciclo se necessário, sem força bruta."
+            },
+            {
+              "letra": "B",
+              "texto": "Esfregar com palha de aço e desengordurante alcalino."
+            },
+            {
+              "letra": "C",
+              "texto": "Raspar com espátula de metal em ângulo de 45 graus."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "Calcário é sujeira mineral (pedra ácido). A repetição de ciclos químicos dissolve o depósito sem abrasão mecânica que risca o vidro."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Uma cozinha possui bancada de mármore polido e pia de inox. A cliente deixou gordura pesada em ambas. Determine qual família de produto usar em cada superfície para não destruir o brilho da pedra enquanto remove a gordura do metal. Justifique com base nas famílias químicas (aula 3.1) e explique à cliente por que você não pode usar o mesmo produto nas duas.\n\n---",
+        "pergunta": "Qual família de produto você usa em cada superfície — e como explica à cliente?",
+        "opcoes": [
+          {
+            "texto": "Inox: desengordurante alcalino no sentido das linhas. Mármore: apenas detergente neutro. Explicação simples: “Gordura sai com alcalino; pedra polida perde o brilho com ácido, por isso uso neutro na bancada”.",
+            "consequencia": "Famílias químicas corretas: alcalino vence a gordura do metal; neutro limpa a pedra sem tocar no acabamento. A cliente entende que são duas fechaduras diferentes — e o brilho das duas superfícies fica intacto.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Usar o mesmo desengordurante alcalino nas duas superfícies, enxaguando rápido na pedra.",
+            "consequencia": "No inox resolve; no mármore é risco: alcalinos fortes e enxágue incompleto podem opacar o polimento com o tempo. Pedra polida exige neutro — sem exceção.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Aplicar ácido nas duas, porque a cliente disse que “ácido remove tudo”.",
+            "consequencia": "Dano duplo: ácido não dissolve gordura e, no mármore, o ataque é permanente — a pedra perde o brilho e não recupera. Chave errada nas duas fechaduras.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5.2",
+      "modulo": 5,
+      "titulo": "Cozinha — Inox e Eletrodomésticos",
+      "objetivos": [
+        "Restaurar o brilho de aço inoxidável sem riscá-lo",
+        "executar a limpeza de micro-ondas com vapor",
+        "aplicar a Técnica da Cesta em bancadas de cozinha",
+        "respeitar os limites de desmontagem"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "A cozinha é onde o cliente \"toca\" no seu trabalho todos os dias."
+        },
+        {
+          "t": "p",
+          "html": "É onde a comida é preparada, onde qualquer resíduo incomoda mais, onde a gordura se acumula em película invisível. O padrão desta aula combina duas entregas simultâneas: <strong>higiene de verdade</strong> (superfície de manipulação de alimentos sem resíduo) e <strong>brilho</strong> (o inox que reflete, a bancada que desliza)."
+        },
+        {
+          "t": "h",
+          "html": "O Inox: o brilho que impressiona (e como conseguir SEMPRE)."
+        },
+        {
+          "t": "p",
+          "html": "O inox é o metal que mais aparece na cozinha: pia, torneira, fogão, geladeira, coifa. E é o que mais marca. O protocolo que sempre funciona tem 4 passos:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Passo",
+            "Ação",
+            "Detalhe crítico"
+          ],
+          "rows": [
+            [
+              "1",
+              "Limpe com <strong>neutro</strong> e pano macio <strong>no sentido das linhas do inox</strong>",
+              "O inox tem linhas finas (como madeira). Limpar no sentido dessas linhas evita rastros visíveis. Limpar contra as linhas deixa marcas."
+            ],
+            [
+              "2",
+              "<strong>Enxágue</strong> com pano úmido limpo",
+              "Remove todo resíduo de produto. Inox denuncia película — qualquer resíduo fica visível."
+            ],
+            [
+              "3",
+              "<strong>Acabamento seco em movimento único</strong>",
+              "Pano azul seco, passadas longas no mesmo sentido — sem voltar. É este passo que devolve o \"espelho\" do inox."
+            ],
+            [
+              "4",
+              "<strong>Detalhes</strong> com cotonete",
+              "Puxadores e cantos de torneira. O cantinho sujo \"mata\" o brilho do conjunto."
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>Como identificar o sentido das linhas:</strong> olhe de perto para a superfície de inox. Você vai ver linhas finas paralelas (como veios de madeira). O pano sempre passa PARALELO a essas linhas, nunca perpendicular."
+        },
+        {
+          "t": "h",
+          "html": "Micro-ondas: o truque do vapor."
+        },
+        {
+          "t": "p",
+          "html": "O interior do micro-ondas acumula respingos de comida que secam e grudam. Esfregar com força risca e não resolve. O método:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "Coloque uma <strong>tigela com água</strong> dentro do micro-ondas.",
+            "Ligue por <strong>2 a 3 minutos</strong> — o vapor amolece os resíduos grudados.",
+            "Limpe com pano úmido com detergente neutro.",
+            "Enxágue com pano limpo e seque.",
+            "O <strong>prato giratório</strong> sai para lavar na pia (isso é uso normal, não desmontagem)."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Fogão e geladeira (por fora):"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>Fogão:</strong> grades e queimadores de molho desde o início (água morna + detergente). Tampo com desengordurante + tempo de ação + remoção de cima para baixo + enxágue + acabamento seco.",
+            "<strong>Geladeira por fora:</strong> frente e puxadores com neutro e pano macio. <strong>Os puxadores acumulam gordura das mãos</strong> e são o \"detalhe\" que o cliente nota. (Higienização por dentro é extra — aula 7.2.)"
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Bancadas: Técnica da Cesta + organização visual."
+        },
+        {
+          "t": "p",
+          "html": "Com a bancada engordurada tratada (desengorduramento, aula 4.4), entra a Técnica da Cesta (aula 4.7) para limpar a superfície livre de uma vez. Na devolução: cada item volta ao lugar de origem, alinhado. <strong>Atenção ao limite:</strong> organização visual é devolver alinhado, NÃO reorganizar os pertences do cliente."
+        },
+        {
+          "t": "h",
+          "html": "Os dois limites desta aula:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Nada de desmontar eletrodomésticos.</strong> Limpar o que é uso normal (prato do micro-ondas, grades do fogão) faz parte. Abrir aparelho para \"limpar por dentro\" não — risco de dano e não é papel da limpeza.",
+            "<strong>Metais finos</strong> (cobre, latão, acabamentos dourados): só pano macio levemente úmido e acabamento seco. Nunca produtos ácidos ou abrasivos."
+          ]
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Linhas do inox",
+          "definicao": "A textura direcional do metal (como veios de madeira). O pano SEMPRE passa paralelo a elas. Contra as linhas = marcas visíveis."
+        },
+        {
+          "termo": "Acabamento seco em movimento único",
+          "definicao": "O passo final do inox: pano seco, passada longa, sem voltar. É o que devolve o \"espelho\"."
+        },
+        {
+          "termo": "Truque do vapor",
+          "definicao": "Tigela com água no micro-ondas por 2-3 min. O vapor amolece a sujeira grudada. Depois, pano úmido resolve sem força."
+        },
+        {
+          "termo": "Organização visual",
+          "definicao": "Devolver os objetos alinhados, no lugar de origem. NÃO é reorganizar, agrupar ou mudar de posição."
+        },
+        {
+          "termo": "Película de gordura",
+          "definicao": "A camada invisível que o vapor de cozinha deposita em tudo. Ela \"agarra\" poeira e vira crosta. Pede alcalino + tempo de ação."
+        }
+      ],
+      "frasesChave": [
+        "Acabamento seco em movimento único devolve o espelho do inox.",
+        "Limpar no sentido das linhas — nunca contra.",
+        "Vapor amolece; pano resolve; força risca.",
+        "Organização visual é devolver alinhado — nunca reorganizar por conta própria."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Identifique visualmente o sentido das linhas de uma geladeira ou pia de inox. Pratique o movimento de limpeza paralelo às linhas em 3 passadas. Depois, execute o acabamento seco em movimento único. Observe contra a luz: há marcas? Se sim, identifique se o erro foi direção, pano saturado ou excesso de produto."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Linhas do inox",
+          "verso": "A textura direcional do metal (como veios de madeira). O pano SEMPRE passa paralelo a elas. Contra as linhas = marcas visíveis."
+        },
+        {
+          "frente": "Acabamento seco em movimento único",
+          "verso": "O passo final do inox: pano seco, passada longa, sem voltar. É o que devolve o \"espelho\"."
+        },
+        {
+          "frente": "Truque do vapor",
+          "verso": "Tigela com água no micro-ondas por 2-3 min. O vapor amolece a sujeira grudada. Depois, pano úmido resolve sem força."
+        },
+        {
+          "frente": "Organização visual",
+          "verso": "Devolver os objetos alinhados, no lugar de origem. NÃO é reorganizar, agrupar ou mudar de posição."
+        },
+        {
+          "frente": "Película de gordura",
+          "verso": "A camada invisível que o vapor de cozinha deposita em tudo. Ela \"agarra\" poeira e vira crosta. Pede alcalino + tempo de ação."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Acabamento seco em movimento único devolve o espelho do inox."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual o erro ao limpar inox perpendicularmente às linhas do metal?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "O produto não adere à superfície e escorre."
+            },
+            {
+              "letra": "B",
+              "texto": "Fica com rastros visíveis porque o pano \"cruza\" a textura direcional do metal."
+            },
+            {
+              "letra": "C",
+              "texto": "O inox risca permanentemente com o atrito do pano."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "As linhas do inox são a textura direcional do metal. Limpar contra elas deixa marcas visíveis porque o pano \"cruza\" os veios. A opção (A) não tem fundamento físico. A opção (C) exagera: pano macio não risca inox permanentemente — deixa marcas temporárias visíveis."
+        },
+        {
+          "pergunta": "Qual o método seguro e eficiente para limpar o interior de um micro-ondas com respingos secos?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Esfregar com esponja mágica e produto multiuso concentrado."
+            },
+            {
+              "letra": "B",
+              "texto": "Desmontar o prato giratório e lavar na máquina de lavar louças."
+            },
+            {
+              "letra": "C",
+              "texto": "O \"truque do vapor\": tigela com água aquecida por 2-3 minutos para amolecer a sujeira, seguida de pano úmido."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "O vapor d'água hidrata e solta a gordura carbonizada sem exigir força mecânica que poderia riscar o esmalte interno."
+        },
+        {
+          "pergunta": "O que significa \"organização visual\" ao aplicar a Técnica da Cesta em bancadas de cozinha?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Devolver todos os objetos alinhados e exatamente no seu lugar de origem, sem reorganizar."
+            },
+            {
+              "letra": "B",
+              "texto": "Agrupar temperos por cor e tamanho para fins estéticos."
+            },
+            {
+              "letra": "C",
+              "texto": "Mover itens de uso diário para armários altos para liberar espaço."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "Organização visual é a devolução fiel do arranjo do cliente. Reorganizar invade o escopo e gera desconforto."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Uma cozinha possui bancada de mármore polido e pia de inox. A cliente deixou gordura pesada em ambas. Determine qual família de produto usar em cada superfície. Explique à cliente por que o ácido destruiria o mármore e por que o alcalino é correto para a gordura do inox — mas o neutro é obrigatório na pedra. Construa a resposta em linguagem simples.\n\n---",
+        "pergunta": "Como você restaura o brilho do inox sem riscá-lo — e protege o mármore?",
+        "opcoes": [
+          {
+            "texto": "Inox: limpar paralelo às linhas do metal com pano verde, acabamento seco em movimento único. Mármore: só neutro. Explicar: “O aço tem textura direcional; cruzar as linhas deixa rastro”.",
+            "consequencia": "Técnica de hotelaria: o acabamento seco na direção das linhas devolve o espelho do inox, e o neutro preserva o polimento do mármore. Duas superfícies, duas técnicas — resultado “uau” nas duas.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Usar esponja de aço no inox para tirar a gordura encardida rapidamente.",
+            "consequencia": "Aço risca: as linhas do inox viram riscos permanentes que acumulam sujeira e perdem o espelho. Nenhum acabamento de brilho recebe esponja de aço.",
+            "avaliacao": "errada"
+          },
+          {
+            "texto": "Limpar o inox em movimento circular com o mesmo pano da bancada de mármore.",
+            "consequencia": "Círculos cruzam a textura e deixam rastros visíveis; e o mesmo pano arrasta para o inox o que veio da pedra. Um pano por área — e sempre no sentido das linhas.",
+            "avaliacao": "atencao"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5.3",
+      "modulo": 5,
+      "titulo": "Vidros e Espelhos",
+      "objetivos": [
+        "Alcançar transparência cristalina em 3 passos padronizados",
+        "evitar os 4 erros que criam marcas",
+        "respeitar os limites de altura e segurança"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "Vidro é o ambiente do \"tudo ou nada\"."
+        },
+        {
+          "t": "p",
+          "html": "Nenhuma superfície \"quase limpa\" chama mais atenção que o vidro: uma marca, um fiapo, um rastro de produto e o espelho inteiro parece sujo. A boa notícia: com a técnica certa, vidro e espelho são dos serviços mais rápidos de dominar — <strong>três passos, sempre iguais</strong>, e o resultado é transparente de verdade."
+        },
+        {
+          "t": "h",
+          "html": "Os três passos da transparência total:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Passo",
+            "Ação",
+            "Detalhe crítico"
+          ],
+          "rows": [
+            [
+              "<strong>1. Aplicar no pano</strong>",
+              "Borrife o limpa-vidros no <strong>pano azul</strong> (nunca direto na superfície)",
+              "O respingo molha molduras, paredes e o que já foi limpo abaixo. O pano azul é fino e macio — deixa menos fiapo."
+            ],
+            [
+              "<strong>2. Rodinho de vidro</strong>",
+              "Faixas contínuas de cima para baixo, cada faixa encostando levemente na anterior",
+              "<strong>Seque a lâmina com pano seco entre as faixas.</strong> Lâmina molhada deixa linha. Lâmina seca deixa nada."
+            ],
+            [
+              "<strong>3. Pano seco nas bordas</strong>",
+              "O rodinho deixa pequenas gotas nas bordas e cantos",
+              "Passe o pano azul seco nas quatro bordas e cantos. É o último detalhe que separa \"transparente\" de \"quase transparente\"."
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "html": "A técnica em janelas:"
+        },
+        {
+          "t": "p",
+          "html": "Mesma sequência (produto no pano → rodinho em faixas → bordas secas) com dois ajustes:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Comece pelo canto superior e trabalhe de cima para baixo (Ordem de Ouro).",
+            "<strong>Trilhos com kit de detalhamento</strong> (cotonete e escova pequena). Trilho limpo é metade da impressão de janela nova."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Os 4 erros que criam marcas (e como evitá-los):"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Erro",
+            "O que acontece",
+            "Solução"
+          ],
+          "rows": [
+            [
+              "Limpar sob <strong>sol direto</strong>",
+              "O produto seca antes de ser removido e grava a marca",
+              "Escolha horário/posição sem sol direto, ou acelere (aplique e remova sem pausa)"
+            ],
+            [
+              "<strong>Excesso de produto</strong>",
+              "O excedente vira película que embaça",
+              "2 borrifadas no pano bastam por superfície padrão"
+            ],
+            [
+              "<strong>Pano saturado ou velho</strong>",
+              "Solta fiapos e espalha",
+              "Microfibra azul limpa, trocando a face quando saturar"
+            ],
+            [
+              "<strong>Rodinho voltando na faixa</strong>",
+              "Arrasta de volta o que já removeu",
+              "Recomece a faixa inteira. O rodo nunca volta para trás."
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Os limites da aula:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>Altura:</strong> vidros só até onde você alcança com segurança a partir do piso. Acima de 2 metros (fachadas, janelões) exige equipamento próprio — comunique ao cliente que fica fora do serviço.",
+            "<strong>Riscos no vidro:</strong> risco é dano permanente. Seu papel é avisar no diagnóstico, nunca prometer remoção."
+          ]
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Transparência cristalina",
+          "definicao": "O padrão do vidro: sem marca, sem fiapo, sem rastro. O cliente olha através e não vê nada."
+        },
+        {
+          "termo": "Lâmina seca entre faixas",
+          "definicao": "O detalhe que separa o profissional do comum. Lâmina molhada deixa linha. Lâmina seca deixa nada."
+        },
+        {
+          "termo": "Trilho",
+          "definicao": "O canal onde a janela desliza. Acumula poeira e migalha. Cotonete + escova pequena resolvem. Trilho limpo = metade da impressão de janela nova."
+        },
+        {
+          "termo": "Sol direto",
+          "definicao": "O inimigo do vidro. Produto sob sol seca antes de ser removido e grava a marca. Evite ou acelere."
+        }
+      ],
+      "frasesChave": [
+        "Nunca borrife direto no vidro — sempre no pano azul.",
+        "A lâmina molhada deixa linha; a lâmina seca deixa nada.",
+        "O rodo nunca volta para trás dentro da mesma faixa.",
+        "Trilho limpo é metade da impressão de janela nova."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Pratique os 3 passos num espelho de banheiro: produto no pano azul, rodinho em 4 faixas contínuas (secando a lâmina entre cada uma), pano seco nas bordas. Verifique contra a luz: há marcas? Se sim, identifique qual dos 4 erros causou. Repita até o resultado ser transparente."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Transparência cristalina",
+          "verso": "O padrão do vidro: sem marca, sem fiapo, sem rastro. O cliente olha através e não vê nada."
+        },
+        {
+          "frente": "Lâmina seca entre faixas",
+          "verso": "O detalhe que separa o profissional do comum. Lâmina molhada deixa linha. Lâmina seca deixa nada."
+        },
+        {
+          "frente": "Trilho",
+          "verso": "O canal onde a janela desliza. Acumula poeira e migalha. Cotonete + escova pequena resolvem. Trilho limpo = metade da impressão de janela nova."
+        },
+        {
+          "frente": "Sol direto",
+          "verso": "O inimigo do vidro. Produto sob sol seca antes de ser removido e grava a marca. Evite ou acelere."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Nunca borrife direto no vidro — sempre no pano azul."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual o risco de aplicar produto limpa-vidros borrifando diretamente no espelho?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "O espelho quebra com a pressão do spray."
+            },
+            {
+              "letra": "B",
+              "texto": "O vidro absorve o produto e perde o reflexo permanentemente."
+            },
+            {
+              "letra": "C",
+              "texto": "O produto escorre e mancha molduras, paredes e o que já foi limpo abaixo."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "A pulverização direta gera névoa e escorrimento por gravidade, contaminando áreas adjacentes e o que já foi limpo. A técnica exige aplicação no pano. A opção (A) é fisicamente improvável. A opção (B) inventa um mecanismo inexistente."
+        },
+        {
+          "pergunta": "Qual o detalhe crítico ao usar o rodinho de vidro para garantir transparência cristalina?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Secar a lâmina de borracha com um pano seco entre cada faixa contínua."
+            },
+            {
+              "letra": "B",
+              "texto": "Mergulhar o rodinho em água limpa a cada faixa."
+            },
+            {
+              "letra": "C",
+              "texto": "Aplicar pressão excessiva no centro do vidro para remover a água."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "A lâmina molhada arrasta o líquido acumulado e deposita uma linha visível na próxima faixa. Lâmina seca = acabamento invisível."
+        },
+        {
+          "pergunta": "Por que limpar vidros e janelas sob sol direto é considerado um erro técnico?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "O calor do sol altera o pH do produto limpa-vidros."
+            },
+            {
+              "letra": "B",
+              "texto": "O reflexo do sol impede a visão da profissional, causando riscos no vidro."
+            },
+            {
+              "letra": "C",
+              "texto": "O produto evapora antes de ser removido, gravando marcas e rastros na superfície."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "O tempo de ação e remoção deve ser controlado. Sob o sol, a evaporação rápida não dá tempo de remover o resíduo uniformemente."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Você está limpando os vidros de uma sala às 14h. O sol bate diretamente na janela. Você aplica o produto e percebe que ele está secando antes de você conseguir passar o rodinho, deixando marcas. Aplique a solução: reorganize a ordem do serviço para fazer os vidros em horário sem sol, ou acelere o passo (aplique e remova imediatamente, sem pausa). Justifique a decisão.\n\n---",
+        "pergunta": "O produto seca antes do rodinho passar. Como você resolve?",
+        "opcoes": [
+          {
+            "texto": "Reorganizar a ordem do serviço: fazer os vidros deste lado em horário sem sol direto (ou começar pelo lado sombreado). Se urgente, aplicar no pano e remover imediatamente, sem pausa entre passos.",
+            "consequencia": "Causa tratada na raiz: o sol evaporante é evitado ou o ritmo é ajustado para neutralizá-lo. Produto no pano azul (nunca direto no vidro), lâmina seca entre as faixas — transparência cristalina mantida.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Borrifar mais produto para “ganhar tempo” antes de rodar.",
+            "consequencia": "Mais produto não segura a evaporação: vira mais resíduo e mais marcas. O problema é o calor do sol, não a dose — dose maior só agrava o acabamento.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Pular os vidros deste lado e avisar a cliente só na saída.",
+            "consequencia": "Escopo não entregue e comunicação tardia: o certo é renegociar o momento (“faço estes vidros no fim da tarde, sem sol”) durante o serviço — não anunciar o furo no check-out.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5.4",
+      "modulo": 5,
+      "titulo": "O Toque de Mestre (Finalização)",
+      "objetivos": [
+        "Executar a finalização de 5 minutos que cria o efeito \"uau\"",
+        "aplicar a dobra de hotelaria, alinhamentos e perfumação neutra",
+        "justificar o investimento de tempo"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "Os últimos 5 minutos valem um serviço inteiro."
+        },
+        {
+          "t": "p",
+          "html": "Existe uma verdade curiosa sobre percepção: o cliente <strong>não avalia o serviço pelo esforço das últimas 4 horas</strong> — avalia pelo que vê nos <strong>primeiros 10 segundos</strong> depois de entrar. Por isso, a finalização é uma etapa própria, com 5 minutos dedicados aos detalhes que \"falam\": dobras, alinhamentos e cheiro."
+        },
+        {
+          "t": "p",
+          "html": "É o que este curso chama de <strong>Toque de Mestre</strong> — o acabamento que faz o cliente entrar, olhar e dizer \"uau\"."
+        },
+        {
+          "t": "h",
+          "html": "A dobra de hotelaria no papel higiênico:"
+        },
+        {
+          "t": "p",
+          "html": "A assinatura visual dos bons banheiros: a ponta do papel dobrada em triângulo (ou \"V\")."
+        },
+        {
+          "t": "p",
+          "html": "Como fazer: com o rolo na haste, pegue a ponta da folha e dobre-a em diagonal, formando um triângulo limpo e centrado. Um único movimento, dois segundos."
+        },
+        {
+          "t": "p",
+          "html": "Por que funciona: comunica cuidado, \"sela\" visualmente que o banheiro foi preparado de fresco e custa nada. Em cada banheiro, sempre."
+        },
+        {
+          "t": "h",
+          "html": "Toalhas: dobradas e alinhadas."
+        },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>Toalhas de bancada/pano de prato:</strong> dobradas em retângulo (2-3 dobras), alinhadas, bordas niveladas.",
+            "<strong>Toalhas penduradas:</strong> sacuda alinhando as pontas antes de pendurar. Barra inferior reta. Se houver mais de uma, mesma altura para todas.",
+            "<strong>Toalhas dobradas em prateleira:</strong> mesma dobra, mesma largura, empilhadas alinhadas."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "O alinhamento ENTRE toalhas é o que cria a leitura de \"ordem\"."
+        },
+        {
+          "t": "h",
+          "html": "Alinhamento de quadros e almofadas:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>Quadros:</strong> pare de frente, olhe de lado para ver se está torto. Ajuste com suavidade, tocando apenas a moldura. Um quadro torto \"desmonta\" a leitura de capricho do cômodo inteiro.",
+            "<strong>Almofadas:</strong> bata com a mão aberta no centro para encher, posicione os cantos apontados, organize com simetria (pares simétricos nos cantos do sofá; ordenadas na cabeceira da cama).",
+            "<strong>Manta:</strong> dobrada sobre o braço do sofá ou o pé da cama, dobras niveladas."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Perfumação final neutra:"
+        },
+        {
+          "t": "p",
+          "html": "O cheiro é a <strong>memória mais forte</strong> do serviço — o cliente lembra de \"como a casa ficou com cheiro\" por muito mais tempo do que lembra de detalhes visuais."
+        },
+        {
+          "t": "p",
+          "html": "As regras:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>Perfume de ambiente neutro, sempre.</strong> Neutro porque não incomoda ninguém (você já perguntou sobre alergias na entrevista).",
+            "<strong>Duas borrifadas ao ar, no centro do cômodo.</strong> Nunca sobre alimentos, roupas, cama ou objetos. O perfume é do ambiente, não das coisas.",
+            "<strong>Pouco é mais.</strong> O objetivo é cheiro de \"casa recém-cuidada\", não nuvem perfumada."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Por que o efeito \"uau\" é um investimento, não um gasto:"
+        },
+        {
+          "t": "p",
+          "html": "O Toque de Mestre custa 5 minutos por serviço e produz três retornos:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "O cliente percebe o padrão (e paga por ele).",
+            "O cliente mostra a casa para visitas com orgulho (e menciona você).",
+            "O cliente recontrata porque o padrão se repetiu."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "É a ponte direta para a fidelização do Módulo 7."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Toque de Mestre",
+          "definicao": "A finalização de 5 minutos: dobras, alinhamentos, perfume neutro. O que transforma \"limpo\" em \"uau\"."
+        },
+        {
+          "termo": "Dobra de hotelaria",
+          "definicao": "A ponta do papel higiênico dobrada em triângulo/V. A assinatura visual do banheiro preparado."
+        },
+        {
+          "termo": "Perfumação neutra",
+          "definicao": "Duas borrifadas de perfume neutro ao ar, no centro do cômodo. Nunca sobre alimentos ou roupas."
+        },
+        {
+          "termo": "Alinhamento simétrico",
+          "definicao": "Toalhas na mesma altura, almofadas em pares, quadros retos. O que cria a leitura visual de \"ordem\"."
+        }
+      ],
+      "frasesChave": [
+        "Perfume neutro, duas borrifadas ao ar no centro — nunca sobre alimentos e roupas.",
+        "O cliente avalia em 10 segundos o que você levou horas para fazer.",
+        "O 'uau' custa 5 minutos e paga: percepção de valor, indicação e recontratação.",
+        "Papel dobrado em triângulo: dois segundos que comunicam cuidado."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Pratique a dobra em triângulo (\"V\") no papel higiênico até que o movimento seja executado em menos de 3 segundos. Depois, execute o Toque de Mestre completo num banheiro: papel dobrado, toalhas alinhadas, perfume neutro. Cronometre: deve levar no máximo 5 minutos."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Toque de Mestre",
+          "verso": "A finalização de 5 minutos: dobras, alinhamentos, perfume neutro. O que transforma \"limpo\" em \"uau\"."
+        },
+        {
+          "frente": "Dobra de hotelaria",
+          "verso": "A ponta do papel higiênico dobrada em triângulo/V. A assinatura visual do banheiro preparado."
+        },
+        {
+          "frente": "Perfumação neutra",
+          "verso": "Duas borrifadas de perfume neutro ao ar, no centro do cômodo. Nunca sobre alimentos ou roupas."
+        },
+        {
+          "frente": "Alinhamento simétrico",
+          "verso": "Toalhas na mesma altura, almofadas em pares, quadros retos. O que cria a leitura visual de \"ordem\"."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Perfume neutro, duas borrifadas ao ar no centro — nunca sobre alimentos e roupas."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Onde deve ser aplicado o perfume de ambiente na finalização?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Diretamente sobre as toalhas e roupas de cama para o cheiro durar mais."
+            },
+            {
+              "letra": "B",
+              "texto": "Duas borrifadas ao ar, no centro do cômodo — nunca sobre alimentos, roupas ou objetos."
+            },
+            {
+              "letra": "C",
+              "texto": "Nos cantos do cômodo, perto das paredes, para o cheiro se espalhar."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "O perfume é do ambiente, não das coisas. Aplicar sobre tecidos pode manchar e incomodar. O centro do cômodo permite dispersão uniforme. A opção (A) viola a regra de nunca aplicar sobre tecidos. A opção (C) não é a técnica descrita."
+        },
+        {
+          "pergunta": "O que é a \"dobra de hotelaria\" e qual seu impacto psicológico no cliente?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "A ponta do papel higiênico dobrada em triângulo (V); comunica cuidado, assepsia e \"sela\" visualmente o banheiro."
+            },
+            {
+              "letra": "B",
+              "texto": "A dobra em leque das toalhas de banho; serve para secar as mãos rapidamente."
+            },
+            {
+              "letra": "C",
+              "texto": "A dobra dos tapetes de banheiro; evita que a cliente escorregue ao sair do box."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "É uma assinatura visual de custo zero que sinaliza que o ambiente foi preparado exclusivamente para o uso imediato."
+        },
+        {
+          "pergunta": "Qual o retorno comercial direto do investimento de 5 minutos no \"Toque de Mestre\"?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Redução do custo de insumos químicos no fim do mês."
+            },
+            {
+              "letra": "B",
+              "texto": "Aumento da velocidade de execução na próxima visita de manutenção."
+            },
+            {
+              "letra": "C",
+              "texto": "Geração do efeito \"uau\", que impulsiona a percepção de valor, a indicação e a recontratação."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "O cliente avalia o serviço pelos primeiros 10 segundos de impacto visual e olfativo. O acabamento fideliza mais que o esforço invisível."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Você finalizou a limpeza de uma casa de 3 quartos. Na finalização, percebe que a cliente tem um bebê de 6 meses que dorme no quarto. Aplique o Toque de Mestre adaptando: perfume neutro (ou nenhum, se houver sensibilidade), toalhas alinhadas sem fazer barulho, papel dobrado. Justifique cada adaptação com base na entrevista inicial (pergunta sobre alergias).\n\n---",
+        "pergunta": "Como você executa o Toque de Mestre com um bebê dormindo ao lado?",
+        "opcoes": [
+          {
+            "texto": "Adaptar: perfume neutro em dose mínima — ou nenhum, se houver sensibilidade na entrevista — longe do quarto; toalhas alinhadas em silêncio; papel em triângulo; finalização nos outros cômodos.",
+            "consequencia": "A pergunta da entrevista (“alguém tem alergia a cheiro forte?”) salvou a finalização: o efeito “uau” foi preservado sem risco ao bebê. Adapta-se a execução, nunca se cancela o cuidado.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Aplicar um perfume marcante para “impressionar”, mesmo com o bebê dormindo no quarto ao lado.",
+            "consequencia": "Risco de irritação respiratória em bebê — impressão negativa garantida. Perfume é ambiente: duas borrifadas neutras ao ar, nunca sobre tecidos, alimentos ou perto de quem dorme.",
+            "avaliacao": "errada"
+          },
+          {
+            "texto": "Pular a finalização inteira para não fazer barulho e acordar o bebê.",
+            "consequencia": "O “uau” custa 5 minutos e paga recontratação. Com bebê dormindo, a finalização se adapta (silêncio, dose mínima) — cancelá-la joga fora a última impressão, que é a que fica.",
+            "avaliacao": "atencao"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5.5",
+      "modulo": 5,
+      "titulo": "Gestão de Pelos de Pets e Odores",
+      "objetivos": [
+        "Remover pelos com as 3 técnicas rápidas",
+        "neutralizar odores biológicos com segurança",
+        "aplicar as proibições absolutas (nunca cloro, nunca amônia)",
+        "respeitar o pet durante o serviço"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "Casas com pet: um desafio próprio — e uma postura de respeito."
+        },
+        {
+          "t": "p",
+          "html": "Pelos que voam e grudam em todo tecido, marcas de patinha, e o odor que às vezes \"morou\" na casa antes de você chegar. Casas com animais exigem técnicas específicas. E uma postura: <strong>o pet é membro da família do cliente.</strong> Trate com respeito."
+        },
+        {
+          "t": "h",
+          "html": "Pelos: as três técnicas rápidas."
+        },
+        {
+          "t": "table",
+          "head": [
+            "Técnica",
+            "Onde usar",
+            "Como funciona"
+          ],
+          "rows": [
+            [
+              "<strong>Luva de borracha levemente úmida</strong>",
+              "Sofá, almofadas, mantas (tecidos)",
+              "Passe com movimentos longos na mesma direção. Os pelos grudam na luva úmida e se enrolam em \"rolinhos\". É a mais rápida para tecidos."
+            ],
+            [
+              "<strong>Rolo adesivo de mão</strong>",
+              "Acabamento em tecidos e superfícies que não podem receber umidade",
+              "Recolhe o que sobrou depois da luva. Rápido e prático."
+            ],
+            [
+              "<strong>Microfibra seca</strong>",
+              "Pisos e superfícies lisas",
+              "A textura \"agarra\" o pelo como ímã, antes de qualquer limpeza úmida."
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>A sequência no piso segue a regra de ouro:</strong> seco antes do úmido. Varredura técnica para recolher a \"camada\" de pelos → descarte no lixo fechado → só então o piso úmido. <strong>Pelos que encontram pano molhado viram \"fiozinhos\" grudados e difíceis.</strong>"
+        },
+        {
+          "t": "h",
+          "html": "Odores: a regra de segurança vem PRIMEIRO."
+        },
+        {
+          "t": "p",
+          "html": "Aqui está o alerta mais importante da aula — e ele é de segurança, não de técnica:"
+        },
+        {
+          "t": "quote",
+          "html": "<strong>NUNCA use cloro para limpar urina.</strong> Urina contém amônia — e cloro em contato com amônia libera o gás tóxico da aula 3.3."
+        },
+        {
+          "t": "quote",
+          "html": "<strong>NUNCA use amônia também.</strong> Além do risco em combinações, o cheiro de amônia se parece com o cheiro de urina para o animal — e o pet entende aquilo como \"aqui é o lugar de fazer de novo\"."
+        },
+        {
+          "t": "h",
+          "html": "A técnica correta para odores de urina:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Remova o máximo primeiro:</strong> papel ou pano descartável para absorver o fresco, sempre de fora para dentro da mancha (para não espalhar).",
+            "<strong>Use um neutralizador de odores enzimático</strong> de prateleira, seguindo o rótulo: aplicar e respeitar o tempo de ação. É ele que <strong>decompõe</strong> o odor de verdade, em vez de cobri-lo com perfume.",
+            "<strong>Ventile o ambiente</strong> durante e depois."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Os limites da aula:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>Estofados e tapetes especiais</strong> com manchas antigas de urina: o tratamento profundo exige equipamento específico. Seu papel é comunicar ao cliente que pode exigir serviço especializado. Melhore o que o neutralizador alcança e seja honesta no resto.",
+            "<strong>Camas e itens do pet:</strong> só lave o que o cliente autorizar e que seja lavável.",
+            "<strong>O pet durante o serviço:</strong> combinado na entrevista. Geralmente em cômodo fechado. Portas nunca abertas. Produtos fora do alcance. Nunca perfume forte no ambiente onde o pet fica."
+          ]
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Neutralizador enzimático",
+          "definicao": "O composto que DECOMPÕE a matéria orgânica odorífera em vez de mascará-la com perfume. É a solução correta para urina."
+        },
+        {
+          "termo": "Luva de borracha úmida",
+          "definicao": "A técnica mais rápida para pelos em tecidos. Os pelos grudam na luva e saem em \"rolinhos\"."
+        },
+        {
+          "termo": "Seco antes do úmido (pelos)",
+          "definicao": "Pelos + pano molhado = fiozinhos grudados. Sempre recolher a seco primeiro."
+        },
+        {
+          "termo": "Remarcação",
+          "definicao": "Quando o pet faz xixi de novo no mesmo lugar porque o cheiro de amônia \"convida\". Por isso nunca use amônia."
+        }
+      ],
+      "frasesChave": [
+        "NUNCA use cloro para limpar urina.",
+        "NUNCA use amônia — o cheiro atrai o pet a remarcar.",
+        "Neutralizador enzimático: decompõe o odor em vez de mascarar.",
+        "Pelos: seco antes do úmido. Sempre."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Pratique a técnica da luva de borracha úmida num sofá ou almofada: movimentos longos, mesma direção, recolhendo os \"rolinhos\" de pelo. Depois, passe o rolo adesivo para acabamento. Compare: quanto pelo saiu com a luva vs. quanto sobrou para o rolo?"
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Neutralizador enzimático",
+          "verso": "O composto que DECOMPÕE a matéria orgânica odorífera em vez de mascará-la com perfume. É a solução correta para urina."
+        },
+        {
+          "frente": "Luva de borracha úmida",
+          "verso": "A técnica mais rápida para pelos em tecidos. Os pelos grudam na luva e saem em \"rolinhos\"."
+        },
+        {
+          "frente": "Seco antes do úmido (pelos)",
+          "verso": "Pelos + pano molhado = fiozinhos grudados. Sempre recolher a seco primeiro."
+        },
+        {
+          "frente": "Remarcação",
+          "verso": "Quando o pet faz xixi de novo no mesmo lugar porque o cheiro de amônia \"convida\". Por isso nunca use amônia."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "NUNCA use cloro para limpar urina."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual o risco de aplicar cloro para limpar urina de gato no piso?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "A urina contém amônia; cloro + amônia libera gás tóxico que queima as vias respiratórias."
+            },
+            {
+              "letra": "B",
+              "texto": "O cloro mancha o piso permanentemente."
+            },
+            {
+              "letra": "C",
+              "texto": "O cloro não remove o cheiro e o gato volta a marcar o lugar."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "Urina contém amônia. Cloro + amônia = gás tóxico (cloraminas). É a mesma reação perigosa da aula 3.3. A opção (B) é secundária. A opção (C) descreve o risco da AMÔNIA (não do cloro) — a amônia atrai o pet a remarcar."
+        },
+        {
+          "pergunta": "Qual a técnica mais rápida e eficiente para remover pelos incrustados em sofás e tecidos?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Passar aspirador de pó em potência máxima antes de qualquer produto."
+            },
+            {
+              "letra": "B",
+              "texto": "Esfregar com esponja mágica seca para arrancar os fios."
+            },
+            {
+              "letra": "C",
+              "texto": "Utilizar luva de borracha levemente úmida em movimentos longos, formando \"rolinhos\" de pelo."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "A fricção da borracha úmida no tecido solta e agrupa os pelos rapidamente, sem empurrá-los para o fundo das fibras."
+        },
+        {
+          "pergunta": "Qual o produto correto para neutralizar odores biológicos (urina) de forma definitiva?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Amônia, para mascarar o cheiro original."
+            },
+            {
+              "letra": "B",
+              "texto": "Neutralizador enzimático, que decompõe a matéria orgânica odorífera."
+            },
+            {
+              "letra": "C",
+              "texto": "Água sanitária diluída em água morna."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "Enzimas \"digerem\" as proteínas e ácidos da urina. Mascaradores ou cloro não removem a fonte do odor e podem atrair o pet a remarcar. ---"
+        }
+      ],
+      "simulacao": {
+        "cenario": "Ao entrar num quarto com tapete e sofá, você identifica forte odor de urina de gato e pelos espalhados. O cliente pede para \"passar um paninho com cloro para desinfetar\". Construa a intervenção técnica e a comunicação educativa: explique o risco do cloro com amônia urinária, aplique a técnica correta (absorver → neutralizador enzimático → ventilar) e proteja sua saúde e o ambiente.\n\n---",
+        "pergunta": "Como você atende ao pedido “apanhinho com cloro” para a urina de gato?",
+        "opcoes": [
+          {
+            "texto": "Explicar o risco e executar: absorver o excesso, aplicar neutralizador enzimático (decompõe o odor), ventilar; comunicar: “Cloro com urina libera gás tóxico — uso o produto certo e o cheiro sai de verdade”.",
+            "consequencia": "Você evitou cloro + amônia urinária (gás tóxico que queima as vias respiratórias) e aplicou a técnica certa: enzimático neutraliza em vez de mascarar. Pet protegido, profissional protegida, odor resolvido.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Mascarar o cheiro com perfume forte no tapete e passar o pano úmido.",
+            "consequencia": "Perfume mascara por horas; o odor biológico volta — e a mistura de cheiros fica pior. Odores de urina só saem com decomposição (enzimático), nunca com camada de aroma.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Seguir o pedido: paninho com água sanitária no tapete.",
+            "consequencia": "Cloro sobre urina = gás tóxico (cloraminas) que agride suas vias respiratórias e as do pet; o cloro também descora o tapete. Além do risco, o odor volta porque nada foi neutralizado.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    }
+  ]
+}

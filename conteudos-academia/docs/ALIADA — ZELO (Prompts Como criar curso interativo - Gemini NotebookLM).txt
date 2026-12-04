@@ -1,0 +1,171 @@
+### INSTRUÇÕES PARAMETRIZADAS E AGNÓSTICAS
+
+---
+
+#### MANUAL DE VARIÁVEIS (SISTEMA DE INJEÇÃO)
+Antes de executar os modelos, preencha os parâmetros abaixo para manter a coerência semântica ao longo de todo o pipeline:
+
+* `{{DOMINIO_ESTUDO}}`: Área do conhecimento ou habilidade a ser ensinada.
+* `{{PUBLICO_ALVO}}`: Perfil demográfico e contextual do aprendiz (ex.: profissionais de saúde, brasileiros adultos iniciantes).
+* `{{NIVEL_COMPLEXIDADE}}`: Nível técnico/proficiência conforme escalas de referência (ex.: Iniciante/A1, Intermediário/B2, Avançado).
+* `{{SUBTEMAS_CHAVE}}`: Lista delimitada por vírgulas dos tópicos nucleares a serem abordados.
+* `{{CRITERIOS_FONTES}}`: Padrões de autoridade esperados (ex.: diretrizes governamentais, artigos revisados por pares, manuais técnicos).
+* `{{NUMERO_MODULOS}}`: Quantidade de unidades pedagógicas progressivas.
+* `{{NOME_PROJETO}}`: Identificador comercial ou educacional do curso/aplicação.
+* `{{METRICAS_AVALIACAO}}`: Formatos de checagem de conhecimento (ex.: múltipla escolha com distratores diagnósticos, simulação de tomada de decisão).
+
+---
+
+#### PROMPT 2: ARQUITETURA INSTRUCIONAL E DESIGN CURRICULAR
+*(Nota de uso: Execute este prompt dentro do NotebookLM após o upload dos materiais curados).*
+
+```markdown
+Contexto Operacional: Você atuará como Designer Instrucional Sênior especializado em Aprendizagem Ativa e Microlearning.
+
+Objetivo: Com base exclusivamente nas fontes indexadas neste notebook, construa a arquitetura pedagógica completa de um curso estruturado sobre {{DOMINIO_ESTUDO}}, desenhado para {{PUBLICO_ALVO}} no nível {{NIVEL_COMPLEXIDADE}}.
+
+Diretrizes Pedagógicas e de Engenharia de Conteúdo:
+1. Organize o conteúdo em exatamente {{NUMERO_MODULOS}} módulos sequenciais e cumulativos, cobrindo: {{SUBTEMAS_CHAVE}} (cada um dos tópicos de cada módulo).
+2. Cada tópico dos módulos deve obedecer à seguinte estrutura obrigatória:
+   a) Objetivos de Aprendizagem: Metas comportamentais claras (verbo observável via Taxonomia de Bloom).
+   b) Conteúdo Conceitual Crítico: Explicação técnica, densa e didática dos mecanismos centrais.
+   c) Glossário e Terminologia Aplicada: Conceitos e vocabulário com equivalência contextual/tradução para a realidade de {{PUBLICO_ALVO}}.
+   d) Frases-Chave / Padrões de Ação: Estruturas prontas para execução imediata no mundo real.
+   e) Atividade Prática / Análise de Caso: Desafio para aplicação imediata do conteúdo.
+   f) Mecanismo de Avaliação: Quiz de múltipla escolha com 3 a 5 itens, incluindo distratores pedagogicamente fundamentados e justificativa técnica da resposta correta.
+   g) Cenário de Simulação Imersiva: Descrição de uma situação-problema complexa exigindo tomada de decisão baseada nos tópicos do módulo.
+
+Restrições e Auditoria:
+- Ancoragem (Grounding): Utilize unicamente os dados presentes nas fontes deste notebook. Cite a fonte de referência para cada módulo.
+- Detecção de Faltas: Crie uma seção intitulada "Limitações das Fontes", mapeando conceitos indispensáveis ao nível {{NIVEL_COMPLEXIDADE}} que estão ausentes nos documentos fornecidos.
+- Não gere código de implementação nesta etapa. Foque na profundidade instrucional do planejamento curricular.
+```
+
+---
+
+#### PROMPT 3 (Opção 1): ENGENHARIA DE ARTEFATO INTERATIVO (SINGLE-PAGE APPLICATION)
+*(Nota de uso: O NotebookLM processa texto/documentos, mas não renderiza interfaces em tempo real. Este prompt gera o código-fonte executável de um arquivo `.html` autocontido para execução em navegadores).*
+
+```markdown
+Contexto Operacional: Você atuará como Arquiteto de Software Front-End e Especialista em EdTech.
+
+Objetivo: Converter o planejamento curricular validado e os dados das fontes deste notebook em uma aplicação web interativa funcional, entregue em um único bloco de código-fonte (HTML5/CSS3/JavaScript puro, sem dependências externas de compilação).
+
+Especificações do Sistema:
+- Nome da Aplicação: {{NOME_PROJETO}}
+- Público-Alvo: {{PUBLICO_ALVO}} (Nível: {{NIVEL_COMPLEXIDADE}})
+- Número de Módulos: {{NUMERO_MODULOS}}
+
+Componentes de Interface e Lógica Obrigatórios:
+1. Arquitetura SPA (Single-Page Application): Navegação dinâmica entre telas via abas ou roteamento básico via JS sem reload de página.
+2. Dashboard de Acompanhamento:
+   - Contador de módulos e tópicos concluídos;
+   - Matriz de notas dos quizzes;
+   - Barra de progresso percentual calculada via localStorage para retenção de estado entre recargas do navegador.
+3. Salas de Aula Modulares:
+   - Apresentação teórica com formatação visual limpa e divisores de conteúdo;
+   - Componente de Flashcards Interativos: Flip cards 3D com rotação CSS via clique, revelando termos técnicos, definições ou traduções;
+   - Motor de Quizzes: Mecânica de seleção de alternativas com feedback visual imediato (verde para acerto, vermelho para erro), desabilitação de opções após resposta e exibição de explicação causal;  Lógica de Quiz: Alternativas incorretas são bloqueadas e explicadas.
+   - Simulador de Diálogo/Cenário: Interface baseada em nós de decisão interativos, onde a escolha do usuário determina a resposta subsequente do sistema.
+   - Na página final, após todos os módulos e tópicos respondidos, implementar botão para reiniciar zerando os resultados atuais para novo inicio; desde que todas os módulos e tópicos tenham sido respondidos.
+
+Diretrizes Técnicas Estritas:
+- Zero Placeholders: O código gerado deve conter todos os textos, imagens, áudios, quizzes, flashcards e dados extraídos das fontes. Não use comentários como "// adicione os outros módulos ou tópicos aqui" ou classes sem implementação.
+- Totalmente Funcional: Todos os botões, eventos de clique, cálculos de pontuação e rotas internas devem operar localmente ao salvar o arquivo como `.html` e abri-lo em um navegador padrão.
+- Design: Interface responsiva (Mobile-First, mas acessível pelo desktop), tipografia acessível e paleta com as cores fornecidas pelo usuário ou neutra quando ausente.
+
+#### STACK TÉCNICO E DIRETRIZES PARA CONTEÚDO WEB INTERATIVO
+
+##### 1. LINGUAGENS E TECNOLOGIAS NECESSÁRIAS
+
+| Camada | Tecnologia | Função no Projeto |
+|---|---|---|
+| **Estrutura** | HTML5 semântico | Seções de módulos, quizzes, checklists, simulações |
+| **Apresentação** | CSS3 + Tailwind CSS (ou similar) | Responsividade mobile-first, microinterações visuais, modo escuro/claro |
+| **Interatividade** | JavaScript (ES6+) | Lógica de quizzes, temporizadores, drag-and-drop, progresso |
+| **Framework UI** | React.js ou Vue.js | Componentização dos 7 módulos, estado de progresso, renderização condicional |
+| **Animação** | Framer Motion ou GSAP | Transições entre tópicos, feedback visual em acertos/erros |
+| **Persistência** | LocalStorage | Salvar progresso da aluna entre sessões sem servidor próprio |
+
+**Stack mínima viável:** HTML + CSS + JavaScript puro (sem framework) já entrega 80% da interatividade necessária. Framework só se justifica se houver >20 telas com estado compartilhado — e este projeto tem ~49 tópicos (7 módulos × 7 aulas), então **React ou Vue são recomendados mas não obrigatórios**.
+
+---
+
+##### 2. O QUE MELHORAR NO CONTEÚDO PARA AMBIENTE INTERATIVO
+
+O conteúdo pedagógico atual está estruturado para leitura linear (livro didático). Para web interativa, exige transformação em **objetos de aprendizagem atômicos**:
+
+**a) Quizzes → Componentes com feedback imediato**
+- Cada pergunta de múltipla escolha vira um componente com: clique → destaque verde/vermelho → justificativa expandível.
+- Distratores devem exibir **por que estão errados** ao serem selecionados (não apenas "incorreto").
+
+**b) Simulações imersivas → Fluxos de decisão ramificados**
+- Os cenários (ex.: "cliente pede para lavar roupa no meio da faxina") viram **árvores de decisão**: a aluna escolhe entre 2-3 respostas e vê a consequência de cada uma.
+- Formato: botão de escolha → tela de resultado → explicação técnica.
+
+**c) Checklists → Interativos com checkbox e barra de progresso**
+- O checklist de check-out (10 min), o kit por cômodo e a estação móvel viram listas clicáveis com contador ("7 de 12 itens conferidos").
+
+**d) Frases-chave / Scripts → Botão "copiar para área de transferência"**
+- Os scripts de WhatsApp e fórmulas de negociação devem ter botão de copiar com um toque.
+
+**e) Glossário → Tooltips ou modal expansível**
+- Termos como *PUS*, *Ciclo de Sinner*, *Ordem de Ouro* aparecem sublinhados no texto; toque abre definição curta sem sair da tela.
+
+**f) Microlearning respeitado → Navegação por acordeão ou stepper**
+- Cada tópico (a, b, c, d, e, f, g) é uma seção colapsável. A aluna abre só o que precisa. Nada de scroll infinito.
+
+---
+
+##### 3. O QUE SOLICITAR À IA DE CÓDIGO (PROMPT ESTRUTURADO)
+
+Solicite em **blocos separados**, um componente por vez. Estrutura de pedido:
+
+---
+
+**BLOCO 1 — Shell do curso:**
+> "Crie uma SPA (Single Page Application) em React + Tailwind CSS, mobile-first, com navegação por 7 módulos e por tópicos, quando o módulo é pressionado abre a navegação dos tópicos do módulo. Cada módulo expande em navegação por tópicos. Barra de progresso global no topo. Persistência de progresso em LocalStorage."
+
+**BLOCO 2 — Componente de Quiz:**
+> "Crie um componente de quiz com: pergunta, 3-4 alternativas clicáveis, uma correta. Ao clicar: alternativa correta fica verde, incorreta fica vermelha com shake. Abaixo, aparece justificativa da correta e explicação do distrator selecionado. Botão 'Próxima'. Ao final do quiz, exibir score (X/Y). Dados dos quizzes fornecidos em JSON."
+
+**BLOCO 3 — Simulação de decisão:**
+> "Crie um componente de cenário imersivo: texto de situação-problema no topo, 2-3 botões de escolha. Cada escolha leva a uma tela de consequência (texto + ícone de sucesso/alerta/erro) com explicação técnica. Botão 'Tentar outra opção' e 'Avançar'. Formato de dados em JSON com nós de decisão."
+
+**BLOCO 4 — Checklist interativo:**
+> "Crie um checklist com itens clicáveis (checkbox customizado), barra de progresso percentual, e botão 'Resetar'. Agrupar por seção. Ao completar 100%, exibir mensagem de confirmação com animação."
+
+**BLOCO 5 — Glossário / Tooltips:**
+> "Crie um componente de texto onde termos marcados com `<term>` exibem tooltip com definição ao toque/hover. Definições carregadas de um objeto JSON. Mobile: toque abre modal pequeno na parte inferior da tela."
+
+---
+
+##### 4. FORMATO DE DADOS PARA ALIMENTAR A APLICAÇÃO
+
+Todo o conteúdo pedagógico deve ser convertido em **arquivos JSON estruturados**, separados por módulo. Exemplo:
+
+```
+/modulos
+  /modulo1.json   → { titulo, topicos: [{ objetivos, conteudo, glossario, frasesChave, atividade, quiz: [{pergunta, alternativas, correta, justificativas}], simulacao: {cenario, opcoes, consequencias} }] }
+  /modulo2.json
+  ...
+```
+
+Isso permite que a IA de código consuma os dados sem reescrever conteúdo, e que você atualize textos sem tocar no código.
+
+---
+
+##### 5. RESTRIÇÕES CRÍTICAS PARA O PÚBLICO-ALVO
+
+- **Mobile-first obrigatório.** A aluna acessa pelo celular entre jornadas. Nenhuma interação pode depender de hover (mouse).
+- **Baixo consumo de dados.** Sem vídeos pesados embutidos na página. Imagens comprimidas (WebP, <100KB). Sem bibliotecas >200KB.
+- **Progresso salvo localmente.**
+- **Acessibilidade:** contraste mínimo WCAG AA, botões com área de toque ≥44px, textos em fonte ≥16px.
+
+```
+
+---
+
+### ESPECIFICAÇÃO TÉCNICA E MODELO DE PROMPT OTIMIZADO PARA ANIMAÇÃO
+
+Abaixo está o modelo aprimorado do **Prompt 3**, calibrado para orientar modelos de linguagem especializados em código (Claude 3.7 Sonnet, GPT-4o, Cursor, Gemini 1.5 Pro) a programar uma Single-Page Application (SPA) educacional completa, autocontida em arquivo único (`.html`), incorporando os princípios de animação determinística via GSAP e manipulação de SVG vetorial do HyperFrames, eliminando qualquer dependência de vídeos fotorrealistas ou ativos externos estáticos.

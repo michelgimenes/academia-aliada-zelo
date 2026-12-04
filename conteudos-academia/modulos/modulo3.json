@@ -1,0 +1,829 @@
+{
+  "id": 3,
+  "titulo": "Química Aplicada à Limpeza",
+  "resumo": "Famílias de pH, diluição correta e segurança química",
+  "icone": "frasco",
+  "fonte": "Limpeza Visionária v1.0, Módulo 3 (Aulas 3.1 a 3.3).",
+  "topicos": [
+    {
+      "id": "3.1",
+      "modulo": 3,
+      "titulo": "Entendendo o Ph dos Produtos",
+      "objetivos": [
+        "Categorizar sujidades em três famílias para seleção química correta",
+        "aplicar a regra de escolha em qualquer situação de serviço",
+        "identificar superfícies que exigem obrigatoriamente produto neutro"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "Você não precisa ser química. Precisa de uma regra simples."
+        },
+        {
+          "t": "p",
+          "html": "A escolha do produto de limpeza não depende da marca, do preço nem da cor da embalagem. Depende de uma única pergunta: <strong>que tipo de sujeira eu estou enfrentando?</strong> Quando você responde essa pergunta, o produto certo aparece sozinho."
+        },
+        {
+          "t": "p",
+          "html": "Todo produto de limpeza tem uma \"personalidade\" — uma tendência natural de ataque. Em linguagem simples, os produtos se dividem em três famílias: <strong>ácidos, neutros e alcalinos</strong>. É como saber que faca serve para cortar, colher serve para misturar e espátula serve para raspar. Escolher o produto certo vira um reflexo simples quando você aprende a categorizar a sujeira primeiro."
+        },
+        {
+          "t": "h",
+          "html": "As três famílias e a sujeira que cada uma vence:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Família",
+            "Especialidade",
+            "Sujidade que vence",
+            "Exemplos de prateleira"
+          ],
+          "rows": [
+            [
+              "<strong>ÁCIDOS</strong>",
+              "Sujeira mineral",
+              "Calcário do box, manchas brancas de água, depósitos duros de torneira, resíduos de obra (cimento, reboco)",
+              "Removedor de calcário, limpa-box, removedor de resíduos de obra doméstico"
+            ],
+            [
+              "<strong>NEUTROS</strong>",
+              "Dia a dia",
+              "Poeira, marcas de mão, manutenção geral, superfícies delicadas",
+              "Detergente neutro, multiuso neutro"
+            ],
+            [
+              "<strong>ALCALINOS</strong>",
+              "Gordura",
+              "Óleo, graxa, película de cozinha no fogão e azulejo",
+              "Desengordurante, produtos de cozinha pesada"
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "html": "A regra de escolha em uma frase:"
+        },
+        {
+          "t": "quote",
+          "html": "<strong>Mineral pede ácido. Gordura pede alcalino. Dia a dia pede neutro.</strong>"
+        },
+        {
+          "t": "p",
+          "html": "Essa frase resolve a escolha de produto em quase todo serviço. Pense nela como um semáforo: você olha a sujeira, classifica, e a família do produto acende sozinha."
+        },
+        {
+          "t": "h",
+          "html": "Por que a escolha errada não funciona (e piora as coisas):"
+        },
+        {
+          "t": "p",
+          "html": "O erro mais comum — e mais inútil — é usar produto forte \"por precaução\". Vamos traduzir o que acontece na prática:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Usar <strong>ácido em gordura</strong>: o ácido não dissolve gordura. A gordura continua lá, e o ácido pode manchar a superfície ao redor. Chave errada para fechadura errada — a porta não abre e você ainda arranha a fechadura.",
+            "Usar <strong>alcalino em calcário</strong>: o alcalino não dissolve mineral. O calcário continua opaco, e o produto alcalino pode deixar película que piora o aspecto.",
+            "Usar <strong>ácido em pedra polida</strong> (mármore, granito brilhante): o ácido <strong>corrói o brilho</strong> da pedra. Uma bancada de mármore que recebe produto ácido fica opaca para sempre — não é sujeira, é dano permanente."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Os três cuidados práticos que protegem você e a casa:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Leia o rótulo antes de usar qualquer produto desconhecido.</strong> O rótulo diz para que ele serve (a família) e como usar com segurança. Dois minutos de leitura evitam horas de prejuízo."
+          ]
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Em bancadas e superfícies polidas de pedra (mármore, granito brilhante), prefira SEMPRE o neutro.</strong> Produtos ácidos podem opacar o acabamento brilhante de forma irreversível. Com esses materiais, a suavidade é o padrão — e o neutro é a única aposta segura."
+          ]
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Ácido é ferramenta pontual.</strong> Use só onde a sujeira é mineral, respeitando o tempo do rótulo e enxaguando depois. Ácido não é \"produto do dia a dia\" — ele entra, resolve e sai. Nunca fica."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Como identificar a família no rótulo:"
+        },
+        {
+          "t": "p",
+          "html": "Você não precisa medir pH com fita. O rótulo já entrega a informação:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Se o rótulo diz \"remove calcário\", \"desincrustante\", \"limpa-box\" → família <strong>ácida</strong>.",
+            "Se diz \"desengordurante\", \"remove gordura\", \"cozinha pesada\" → família <strong>alcalina</strong>.",
+            "Se diz \"neutro\", \"multiuso suave\", \"detergente\" → família <strong>neutra</strong>.",
+            "Na dúvida? <strong>Neutro é sempre a aposta segura.</strong> Ele não danifica nenhuma superfície comum e resolve a sujidade do dia a dia."
+          ]
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Família ácida",
+          "definicao": "Produtos que dissolvem sujeira mineral: calcário, manchas de água, cimento. Exemplos: limpa-box, removedor de calcário. Use só onde precisa e enxágue depois."
+        },
+        {
+          "termo": "Família alcalina",
+          "definicao": "Produtos que dissolvem gordura: óleo, graxa, película de cozinha. Exemplos: desengordurante. São os \"guerreiros\" da cozinha."
+        },
+        {
+          "termo": "Família neutra",
+          "definicao": "Produtos suaves para o dia a dia: poeira, marcas de mão. São os \"educados que agradam todo mundo\". Na dúvida, vá de neutro."
+        },
+        {
+          "termo": "pH",
+          "definicao": "A \"personalidade\" do produto: se ele ataca mineral (ácido), gordura (alcalino) ou é suave (neutro). Você não mede — lê no rótulo."
+        },
+        {
+          "termo": "Calcário",
+          "definicao": "Aquelas manchas brancas e opacas que a água deixa no box, na torneira, no vidro. É sujeira mineral. Pede ácido + tempo de ação."
+        },
+        {
+          "termo": "Película de gordura",
+          "definicao": "A camada invisível e pegajosa que o vapor de cozinha deposita em fogão, azulejo e armário. Ela \"agarra\" poeira e vira crosta marrom. Pede alcalino."
+        },
+        {
+          "termo": "Pedra polida",
+          "definicao": "Mármore, granito brilhante. Superfícies que <strong>NUNCA</strong> recebem produto ácido — o ácido corrói o brilho de forma permanente. Só neutro."
+        },
+        {
+          "termo": "Rótulo",
+          "definicao": "O \"manual de instruções\" do produto. Diz a família, a diluição, o tempo de ação e os cuidados. Leia sempre antes de usar."
+        }
+      ],
+      "frasesChave": [
+        "Mineral pede ácido. Gordura pede alcalino. Dia a dia pede neutro.",
+        "Produto forte não é produto melhor: chave certa para a fechadura certa.",
+        "Na dúvida, neutro. Sempre.",
+        "Ácido entra, resolve e sai. Nunca fica."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Vá até a prateleira de produtos de um mercado (ou use os que tem em casa). Pegue 3 produtos diferentes. Leia o rótulo traseiro de cada um. Classifique: qual é ácido, qual é alcalino, qual é neutro? Para cada um, escreva: \"Este produto serve para ___\". Depois, defina qual você usaria em: (a) box com calcário, (b) fogão com gordura, (c) bancada de mármore com poeira."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Família ácida",
+          "verso": "Produtos que dissolvem sujeira mineral: calcário, manchas de água, cimento. Exemplos: limpa-box, removedor de calcário. Use só onde precisa e enxágue depois."
+        },
+        {
+          "frente": "Família alcalina",
+          "verso": "Produtos que dissolvem gordura: óleo, graxa, película de cozinha. Exemplos: desengordurante. São os \"guerreiros\" da cozinha."
+        },
+        {
+          "frente": "Família neutra",
+          "verso": "Produtos suaves para o dia a dia: poeira, marcas de mão. São os \"educados que agradam todo mundo\". Na dúvida, vá de neutro."
+        },
+        {
+          "frente": "pH",
+          "verso": "A \"personalidade\" do produto: se ele ataca mineral (ácido), gordura (alcalino) ou é suave (neutro). Você não mede — lê no rótulo."
+        },
+        {
+          "frente": "Calcário",
+          "verso": "Aquelas manchas brancas e opacas que a água deixa no box, na torneira, no vidro. É sujeira mineral. Pede ácido + tempo de ação."
+        },
+        {
+          "frente": "Película de gordura",
+          "verso": "A camada invisível e pegajosa que o vapor de cozinha deposita em fogão, azulejo e armário. Ela \"agarra\" poeira e vira crosta marrom. Pede alcalino."
+        },
+        {
+          "frente": "Pedra polida",
+          "verso": "Mármore, granito brilhante. Superfícies que <strong>NUNCA</strong> recebem produto ácido — o ácido corrói o brilho de forma permanente. Só neutro."
+        },
+        {
+          "frente": "Rótulo",
+          "verso": "O \"manual de instruções\" do produto. Diz a família, a diluição, o tempo de ação e os cuidados. Leia sempre antes de usar."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Mineral pede ácido. Gordura pede alcalino. Dia a dia pede neutro."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual produto deve ser utilizado para limpar uma bancada de granito brilhante com poeira acumulada?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Detergente neutro (família neutra)."
+            },
+            {
+              "letra": "B",
+              "texto": "Removedor de calcário (família ácida)."
+            },
+            {
+              "letra": "C",
+              "texto": "Desengordurante pesado (família alcalina)."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "Pedras polidas reagem a ácidos perdendo o brilho de forma irreversível. A opção (B) causaria dano permanente à superfície. A opção (C) é desnecessária para poeira e pode deixar película. O neutro remove a sujidade do dia a dia sem alterar quimicamente a superfície."
+        },
+        {
+          "pergunta": "Qual família química é especializada em dissolver sujeira mineral (calcário, cimento)?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Família Alcalina."
+            },
+            {
+              "letra": "B",
+              "texto": "Família Neutra."
+            },
+            {
+              "letra": "C",
+              "texto": "Família Ácida."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "Ácidos reagem com minerais (base), dissolvendo depósitos de água dura e resíduos de obra. A regra é: \"Mineral pede ácido\"."
+        },
+        {
+          "pergunta": "O que acontece ao aplicar um produto da família ácida em uma superfície com gordura acumulada?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "A gordura é saponificada e removida instantaneamente."
+            },
+            {
+              "letra": "B",
+              "texto": "O ácido não dissolve gordura, falha na limpeza e pode manchar a superfície adjacente."
+            },
+            {
+              "letra": "C",
+              "texto": "O ácido neutraliza a gordura, transformando-a em água e sabão."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "A química de limpeza é específica. Ácidos não quebram cadeias lipídicas; usar a \"chave errada\" desperdiça produto e danifica o material."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Um fogão apresenta crosta marrom de gordura de meses. A cliente sugere jogar \"ácido muriático\" para \"derreter tudo\". Explique tecnicamente por que o ácido não dissolve gordura (chave errada para fechadura errada), por que ele danificaria o esmalte do fogão, e aplique o protocolo correto: família alcalina + tempo de ação + repetição. Construa a resposta em linguagem simples que a cliente entenda.\n\n---",
+        "pergunta": "Qual protocolo você aplica no fogão com crosta de gordura — e como explica à cliente?",
+        "opcoes": [
+          {
+            "texto": "Explicar que “mineral pede ácido, gordura pede alcalino”: aplicar desengordurante (alcalino), deixar agir alguns minutos, remover e repetir rodadas curtas até sair — sem ácido.",
+            "consequencia": "Chave certa para a fechadura certa: a gordura é vencida pelo alcalino com tempo de ação. O ácido não dissolve gordura alguma e ainda atacaria o esmalte do fogão. Duas ou três rodadas leves vencem a crosta — sem força e sem dano.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Usar o ácido muriático diluído “só um pouquinho” no fogão, como a cliente sugeriu.",
+            "consequencia": "Mesmo diluído, o ácido ataca esmalte e metais, opaca o acabamento e libera vapores irritantes — e continua sem dissolver a gordura. Chave errada para fechadura errada, com dano permanente de brinde.",
+            "avaliacao": "errada"
+          },
+          {
+            "texto": "Aplicar multiuso neutro e esfregar forte na hora, porque neutro “serve para tudo”.",
+            "consequencia": "O neutro é seguro para a superfície, mas insuficiente para gordura incrustada sem tempo de ação: você vai gastar braço, cansar e não resolver. Na dúvida, neutro — mas para gordura pesada, alcalino + tempo.",
+            "avaliacao": "atencao"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.2",
+      "modulo": 3,
+      "titulo": "Diluição Inteligente",
+      "objetivos": [
+        "Preparar soluções seguindo a regra de medição e rotulagem",
+        "calcular a economia real de insumos",
+        "identificar os três efeitos negativos do excesso de concentração"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "O instinto que custa dinheiro: \"mais produto = mais limpeza\"."
+        },
+        {
+          "t": "p",
+          "html": "Quase todo mundo cresceu vendo a mãe ou a avó despejar \"um bom tanto\" de produto no balde. A lógica parecia certa: se um pouco limpa, muito limpa mais. Na prática, é exatamente o contrário. Produto concentrado demais tem três efeitos ruins — e nenhum deles é \"limpar mais\":"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Deixa resíduo.</strong> A superfície fica com uma película invisível que opaca o brilho e funciona como \"adesivo de poeira\" (aula 1.3). Em dois dias, parece que ninguém limpou.",
+            "<strong>Pode danificar o acabamento.</strong> Excesso de produto forte mancha, principalmente com tempo de contato longo. O que era para limpar destrói.",
+            "<strong>Queima o seu dinheiro.</strong> O frasco que deveria render um mês acaba em duas semanas. E você repõe do próprio bolso."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>A diluição certa é onde mora a economia de 70%.</strong> Não é trocar por produto mais barato. É usar a quantidade exata que o fabricante projetou. Um frasco de concentrado diluído corretamente rende dezenas de serviços. Diluído \"no olhômetro\", rende meia dúzia."
+        },
+        {
+          "t": "h",
+          "html": "Como ler o rótulo (a informação que resolve tudo):"
+        },
+        {
+          "t": "p",
+          "html": "Todo produto sério tem, no verso, uma seção de \"modo de uso\". É ali que mora a resposta. Sua leitura tem três passos:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Procure o modo de uso</strong> no verso do frasco.",
+            "<strong>Identifique a dose para a sua situação:</strong> manutenção leve ou sujeira pesada. O rótulo geralmente traz as duas.",
+            "<strong>Converta a dose em medida doméstica:</strong> a própria tampa do produto, um copo medidor de cozinha ou uma colher dosadora servem perfeitamente. Nada de \"olhômetro\"."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Preparando a solução, passo a passo:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Passo",
+            "Ação",
+            "Por quê"
+          ],
+          "rows": [
+            [
+              "1",
+              "Encha o borrifador com <strong>água até a metade</strong>",
+              "Água primeiro evita espuma excessiva ao adicionar o produto"
+            ],
+            [
+              "2",
+              "Adicione a <strong>medida do produto</strong> usando copo medidor ou tampa",
+              "Nunca \"no olhômetro\" — o medidor garante a proporção exata"
+            ],
+            [
+              "3",
+              "<strong>Complete com água</strong>, feche e gire suavemente",
+              "Não agite com força (cria espuma). Gire para misturar"
+            ],
+            [
+              "4",
+              "<strong>Rotule na hora:</strong> nome, proporção e data",
+              "Borrifador sem etiqueta não entra na estação móvel (aula 2.3)"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>Exemplo prático:</strong> Para o borrifador multiuso de 1 litro, siga a dose do rótulo do seu concentrado (geralmente 2 a 3 tampas por litro). Para o piso, a dose indicada de tampa por balde. Cada produto tem a sua medida — <strong>o rótulo é a autoridade.</strong>"
+        },
+        {
+          "t": "h",
+          "html": "A regra de ouro da diluição:"
+        },
+        {
+          "t": "quote",
+          "html": "<strong>O rótulo manda. O medidor executa. A etiqueta registra.</strong>"
+        },
+        {
+          "t": "p",
+          "html": "Com essas três palavras de ordem, você economiza produto, protege superfícies, elimina resíduo e ainda garante que qualquer pessoa (incluindo você, daqui a um mês) saiba exatamente o que está dentro de cada borrifador."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Diluição",
+          "definicao": "A proporção exata de produto em água, ditada pelo rótulo. É onde mora a economia de 70%. Diluir certo não é \"enfraquecer\" — é usar como o fabricante projetou."
+        },
+        {
+          "termo": "\"Olhômetro\"",
+          "definicao": "Despejar produto \"a olho\", sem medir. É o caminho mais rápido para resíduo, desperdício e dinheiro jogado fora. Medidor sempre."
+        },
+        {
+          "termo": "Resíduo químico",
+          "definicao": "A película invisível que fica quando você usa produto demais. Opaca o brilho e atrai poeira. O cliente percebe: \"parece que sujou de novo\"."
+        },
+        {
+          "termo": "Medidor doméstico",
+          "definicao": "A tampa do próprio produto, um copo medidor de cozinha ou uma colher dosadora. Qualquer um serve — o importante é medir, não adivinhar."
+        },
+        {
+          "termo": "Concentrado",
+          "definicao": "O produto puro, antes de misturar com água. Quase nunca se usa puro — a diluição é que faz ele render e funcionar direito."
+        },
+        {
+          "termo": "Proporção",
+          "definicao": "A \"receita\" do rótulo: \"1 tampa para 1 litro de água\". É a relação entre produto e água que garante eficácia sem resíduo."
+        }
+      ],
+      "frasesChave": [
+        "O rótulo manda; o medidor executa; a etiqueta registra.",
+        "Mais produto não limpa mais — deixa resíduo, mancha e queima dinheiro.",
+        "Água primeiro, medidor sempre, etiqueta na hora.",
+        "Nunca no olhômetro. O olhômetro é o caminho para a sobra de resíduo e o desperdício."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Pegue um produto concentrado que você usa. Leia o rótulo e identifique a diluição para manutenção e para sujeira pesada. Prepare 1 litro da solução de manutenção usando a tampa como medidor. Rotule o borrifador. Depois, calcule: se o frasco tem 500ml e você usa 3 tampas (≈30ml) por litro, quantos litros de solução esse frasco rende? Compare com o rendimento \"no olhômetro\" (geralmente 3x mais produto por litro)."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Diluição",
+          "verso": "A proporção exata de produto em água, ditada pelo rótulo. É onde mora a economia de 70%. Diluir certo não é \"enfraquecer\" — é usar como o fabricante projetou."
+        },
+        {
+          "frente": "\"Olhômetro\"",
+          "verso": "Despejar produto \"a olho\", sem medir. É o caminho mais rápido para resíduo, desperdício e dinheiro jogado fora. Medidor sempre."
+        },
+        {
+          "frente": "Resíduo químico",
+          "verso": "A película invisível que fica quando você usa produto demais. Opaca o brilho e atrai poeira. O cliente percebe: \"parece que sujou de novo\"."
+        },
+        {
+          "frente": "Medidor doméstico",
+          "verso": "A tampa do próprio produto, um copo medidor de cozinha ou uma colher dosadora. Qualquer um serve — o importante é medir, não adivinhar."
+        },
+        {
+          "frente": "Concentrado",
+          "verso": "O produto puro, antes de misturar com água. Quase nunca se usa puro — a diluição é que faz ele render e funcionar direito."
+        },
+        {
+          "frente": "Proporção",
+          "verso": "A \"receita\" do rótulo: \"1 tampa para 1 litro de água\". É a relação entre produto e água que garante eficácia sem resíduo."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "O rótulo manda; o medidor executa; a etiqueta registra."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "O que acontece quando você usa produto concentrado demais na limpeza de uma bancada?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Fica uma película de resíduo que opaca o brilho e atrai poeira de volta."
+            },
+            {
+              "letra": "B",
+              "texto": "A superfície fica mais limpa e protegida por mais tempo."
+            },
+            {
+              "letra": "C",
+              "texto": "O produto evapora mais rápido e não deixa nenhuma marca."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "O excesso de concentração não limpa mais — cria película. A opção (B) inverte o efeito real. A opção (C) é falsa: o resíduo não evapora, fica na superfície. O texto define explicitamente: \"produto concentrado demais deixa resíduo que opaca o brilho e atrai poeira\"."
+        },
+        {
+          "pergunta": "Qual a sequência correta para preparar uma solução diluída no borrifador?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Colocar o produto puro, depois completar com água quente para misturar."
+            },
+            {
+              "letra": "B",
+              "texto": "Colocar água até a borda e despejar o produto \"no olhômetro\" por cima."
+            },
+            {
+              "letra": "C",
+              "texto": "Encher com água até a metade, adicionar a medida do produto, completar com água e girar suavemente."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "Água primeiro evita espuma excessiva; o medidor garante a proporção; girar suavemente homogeneíza sem criar bolhas que atrapalham a pulverização."
+        },
+        {
+          "pergunta": "Qual o impacto financeiro direto do uso de produtos \"no olhômetro\" (sem medição)?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Aumento da margem de lucro por usar menos água."
+            },
+            {
+              "letra": "B",
+              "texto": "Desperdício de insumo, reduzindo o rendimento do frasco e queimando o capital de giro."
+            },
+            {
+              "letra": "C",
+              "texto": "Redução do tempo de serviço, compensando o custo do produto."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "A diluição incorreta joga fora até 70% do potencial de rendimento do concentrado, corroendo o lucro real do serviço."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Você chega numa casa e encontra um borrifador sem etiqueta, com um líquido amarelado e cheiro forte. A cliente diz: \"Ah, é uma mistura que eu faço com vários produtos, limpa tudo.\" Aplique o protocolo: explique por que o borrifador sem etiqueta é perigoso, por que a mistura é proibida (Módulo 3.3), e ofereça preparar as soluções corretas com os produtos da casa, rotulando cada um.\n\n---",
+        "pergunta": "Como você conduz a situação do borrifador sem etiqueta com mistura de produtos?",
+        "opcoes": [
+          {
+            "texto": "Explicar o risco, esvaziar com cuidado (nunca despejar dois produtos juntos), enxaguar o frasco e preparar as soluções corretas com os produtos da casa — cada borrifador com nome da solução, proporção e data.",
+            "consequencia": "Etiqueta clara + uma solução por frasco = zero erro de aplicação. Você transformou uma “bomba de erro” em estação rotulada, usando só o que a casa já tem. É assim que a diluição correga economia de até 70% de insumo.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Rotular apenas os seus borrifadores e deixar o frasco da cliente “para resolver depois”.",
+            "consequencia": "O risco continua no ambiente: qualquer pessoa pode pegar o frasco enigmático e aplicar a mistura errada — ou pior, misturar com cloro. Etiqueta é inegociável em qualquer frasco no seu caminho de trabalho.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Usar a mistura pronta da cliente “para não desperdiçar” e não criar atrito.",
+            "consequencia": "Você aplicou uma química desconhecida em superfícies variadas — risco de dano, resíduo e, se houver cloro + ácido/amônia na mistura, de gás tóxico. Desperdício não justifica segurança zero.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3.3",
+      "modulo": 3,
+      "titulo": "Segurança Química",
+      "objetivos": [
+        "Prevenir acidentes por mistura de compostos",
+        "executar protocolos de proteção individual e ambiental",
+        "identificar sinais de exposição tóxica e agir imediatamente"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "Esta é a aula que protege a sua vida. Literalmente."
+        },
+        {
+          "t": "p",
+          "html": "Se as ferramentas são a metade visível do seu trabalho, os produtos são a metade invisível — e é nela que mora o risco mais grave da profissão: o acidente químico. Não é exagero. A mistura errada de dois produtos que parecem inofensivos pode gerar um gás invisível que queima as vias respiratórias e faz a pessoa desmaiar em minutos, em ambiente fechado."
+        },
+        {
+          "t": "h",
+          "html": "A regra que se escreve em letras maiúsculas:"
+        },
+        {
+          "t": "quote",
+          "html": "<strong>NUNCA, em nenhuma circunstância, misture produtos de limpeza.</strong>"
+        },
+        {
+          "t": "p",
+          "html": "Os dois casos clássicos que você precisa saber de cor:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Mistura",
+            "O que acontece",
+            "Por que é grave"
+          ],
+          "rows": [
+            [
+              "<strong>Cloro + Amônia</strong> (presente em muitos limpadores multiuso e de vidro)",
+              "Libera gás tóxico invisível (cloraminas)",
+              "Queima as vias respiratórias; em ambiente fechado, pode causar desmaio em poucos minutos"
+            ],
+            [
+              "<strong>Cloro + Produto ácido</strong> (removedores de calcário)",
+              "Libera gás cloro",
+              "Mesmo efeito: queima respiratória, risco de síncope"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "O perigo é maior porque as duas embalagens parecem inofensivas separadas. <strong>É a mistura que cria o gás — e ele não avisa.</strong> Não tem cheiro de \"perigo\" antes de você já estar respirando."
+        },
+        {
+          "t": "h",
+          "html": "A regra operacional que acompanha a proibição:"
+        },
+        {
+          "t": "quote",
+          "html": "<strong>Um produto por vez. Entre um produto e outro, enxágue com água.</strong>"
+        },
+        {
+          "t": "p",
+          "html": "Terminou com o produto A? Enxágue a superfície (ou troque o pano) antes de aplicar o produto B. Esse simples hábito elimina quase todos os cenários de mistura acidental."
+        },
+        {
+          "t": "h",
+          "html": "\"Receitinhas da internet\": o alerta que vale para sempre."
+        },
+        {
+          "t": "p",
+          "html": "Existe uma infinidade de \"misturas caseiras\" circulando na internet — combinações que prometem milagre. Muitas dessas receitas combinam exatamente os pares perigosos (cloro com isso, cloro com aquilo) sob um nome simpático de \"truque caseiro\". O que parece economia pode virar gás tóxico no seu banheiro."
+        },
+        {
+          "t": "p",
+          "html": "A postura profissional é única: <strong>produtos prontos, do rótulo, um por vez.</strong> Se o cliente comentar que faz \"uma mistura caseira que funciona\", oriente com gentileza: <em>\"Produtos combinados podem liberar gás perigoso. Um produto por vez é mais seguro para a senhora e para mim.\"</em>"
+        },
+        {
+          "t": "h",
+          "html": "As suas proteções permanentes:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Proteção",
+            "Quando",
+            "Por quê"
+          ],
+          "rows": [
+            [
+              "<strong>Luvas</strong>",
+              "Sempre, em todo serviço, de começo a fim",
+              "Produtos fortes ressecam, irritam e queimam a pele com contato repetido"
+            ],
+            [
+              "<strong>Máscara simples</strong>",
+              "Produto com cheiro forte em ambiente fechado, ou muita poeira",
+              "Protege o que você respira; custa pouco"
+            ],
+            [
+              "<strong>Ventilação</strong>",
+              "Sempre: janelas e portas abertas antes de começar",
+              "Nunca trabalhe horas com cheiro forte acumulado em ambiente fechado — abra o ambiente ANTES, não depois"
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Sinal de alerta — o que fazer se sentir:"
+        },
+        {
+          "t": "p",
+          "html": "Ardor nos olhos, tosse, tontura ou falta de ar → <strong>PARE. Saia do ambiente. Respire ar fresco.</strong> Se o desconforto continuar, procure ajuda médica — e leve a embalagem do produto usado."
+        },
+        {
+          "t": "h",
+          "html": "Os hábitos que completam a proteção:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Leia o rótulo antes de usar qualquer produto novo — inclusive as instruções de perigo.",
+            "Borrifador sempre rotulado e nunca em embalagem de bebida ou alimento.",
+            "Produtos longe de crianças, pets e alimentos.",
+            "Não invente solução: produto acabou? Use outro da mesma família (3.1) — nunca mistura improvável para \"render mais\"."
+          ]
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Gás tóxico",
+          "definicao": "O subproduto invisível e perigoso de misturas erradas. Não tem cheiro de \"aviso\" — quando você percebe, já está respirando."
+        },
+        {
+          "termo": "Cloro",
+          "definicao": "O hipoclorito de sódio (água sanitária). Sozinho, é seguro. Misturado com amônia ou ácido, vira gás perigoso."
+        },
+        {
+          "termo": "Amônia",
+          "definicao": "Presente em muitos limpadores de vidro e multiuso. Sozinha, é segura. Misturada com cloro, libera cloraminas tóxicas."
+        },
+        {
+          "termo": "Enxágue intermediário",
+          "definicao": "Passar água na superfície entre o produto A e o produto B. É a barreira que impede a mistura acidental."
+        },
+        {
+          "termo": "Ventilação prévia",
+          "definicao": "Abrir janelas e portas ANTES de começar a usar produtos. Não depois. O ar precisa circular enquanto você trabalha."
+        },
+        {
+          "termo": "FISPQ",
+          "definicao": "Ficha de Informações de Segurança de Produtos Químicos. Documento técnico do fabricante. Você não precisa ler inteira — mas o rótulo resume o essencial."
+        },
+        {
+          "termo": "\"Receitinha caseira\"",
+          "definicao": "Mistura de produtos divulgada na internet. Quase sempre combina os pares perigosos. Nunca teste, nunca valide."
+        }
+      ],
+      "frasesChave": [
+        "NUNCA misture produtos de limpeza.",
+        "Um produto por vez. Entre um e outro, enxágue com água.",
+        "Luvas sempre. Máscara no cheiro forte. Ventilação antes de começar.",
+        "Sentiu ardor, tosse ou tontura? Pare, saia, respire ar fresco."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Audite os borrifadores da sua estação móvel. Verifique: todos têm etiqueta legível? Nenhum contém mistura residual? Todos contêm uma única solução identificável? Se encontrar um sem etiqueta, esvazie, enxágue e prepare a solução correta com rótulo. Depois, pratique o enxágue intermediário: aplique um produto numa superfície, enxágue com água, seque, e só então aplique o segundo produto."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Gás tóxico",
+          "verso": "O subproduto invisível e perigoso de misturas erradas. Não tem cheiro de \"aviso\" — quando você percebe, já está respirando."
+        },
+        {
+          "frente": "Cloro",
+          "verso": "O hipoclorito de sódio (água sanitária). Sozinho, é seguro. Misturado com amônia ou ácido, vira gás perigoso."
+        },
+        {
+          "frente": "Amônia",
+          "verso": "Presente em muitos limpadores de vidro e multiuso. Sozinha, é segura. Misturada com cloro, libera cloraminas tóxicas."
+        },
+        {
+          "frente": "Enxágue intermediário",
+          "verso": "Passar água na superfície entre o produto A e o produto B. É a barreira que impede a mistura acidental."
+        },
+        {
+          "frente": "Ventilação prévia",
+          "verso": "Abrir janelas e portas ANTES de começar a usar produtos. Não depois. O ar precisa circular enquanto você trabalha."
+        },
+        {
+          "frente": "FISPQ",
+          "verso": "Ficha de Informações de Segurança de Produtos Químicos. Documento técnico do fabricante. Você não precisa ler inteira — mas o rótulo resume o essencial."
+        },
+        {
+          "frente": "\"Receitinha caseira\"",
+          "verso": "Mistura de produtos divulgada na internet. Quase sempre combina os pares perigosos. Nunca teste, nunca valide."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "NUNCA misture produtos de limpeza."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual o procedimento seguro caso você precise usar um desincrustante ácido logo após ter usado um produto à base de cloro no mesmo vaso sanitário?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Enxaguar abundantemente com água para remover o cloro antes de aplicar o ácido."
+            },
+            {
+              "letra": "B",
+              "texto": "Aplicar o ácido diretamente sobre o cloro para potencializar o efeito."
+            },
+            {
+              "letra": "C",
+              "texto": "Secar com pano e aplicar o ácido imediatamente sobre a superfície."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "Cloro + Ácido gera gás tóxico. O pano seco (C) retém resíduos químicos ativos — não remove o reagente. Apenas o fluxo de água dilui e remove o produto anterior com segurança. A opção (B) é exatamente a mistura proibida."
+        },
+        {
+          "pergunta": "Qual gás tóxico é liberado na mistura acidental de água sanitária (cloro) com limpadores multiuso à base de amônia?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Gás cloro puro."
+            },
+            {
+              "letra": "B",
+              "texto": "Monóxido de carbono."
+            },
+            {
+              "letra": "C",
+              "texto": "Cloraminas."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "A reação entre hipoclorito de sódio e amônia gera cloraminas, gases que queimam as vias respiratórias e causam síncope em ambientes fechados."
+        },
+        {
+          "pergunta": "Qual a primeira ação imediata e inegociável ao sentir ardor nos olhos e tontura durante o uso de produtos químicos?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Parar a execução, sair do ambiente imediatamente e respirar ar fresco."
+            },
+            {
+              "letra": "B",
+              "texto": "Terminar a tarefa rapidamente e depois sair do ambiente."
+            },
+            {
+              "letra": "C",
+              "texto": "Aplicar colírio neutro e continuar a limpeza com máscara."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "A exposição a gases tóxicos exige evacuação imediata para evitar desmaio e lesão pulmonar. A saúde precede a entrega do serviço. ---"
+        }
+      ],
+      "simulacao": {
+        "cenario": "Você entra no banheiro de uma cliente e sente ardência súbita nos olhos. A cliente informa, com naturalidade: \"Ah, eu misturei um pouco de tudo naquele balde ali — água sanitária, limpa-vidros e aquele produto de tirar ferrugem.\" Detalhe os 4 passos imediatos: (1) pare e saia do ambiente, (2) abra janelas e ventile, (3) avalie seus sintomas, (4) se persistirem, procure ajuda levando a embalagem. Depois, construa a conversa educativa com a cliente — firme, sem julgamento, protegendo a relação comercial.\n\n---",
+        "pergunta": "Quais são os seus 4 passos imediatos neste ambiente com mistura tóxica?",
+        "opcoes": [
+          {
+            "texto": "(1) Parar e sair do ambiente imediatamente; (2) abrir janelas e ventilar; (3) avaliar os sintomas; (4) se persistirem, procurar ajuda levando as embalagens. Depois, conversa educativa com a cliente sobre misturas.",
+            "consequencia": "Protocolo correto: você removeu a si mesma da fonte, diluiu o gás com ventilação e se protegeu com informação (embalagens = FISPQ). A conversa sem julgamento protege a família da cliente e a relação comercial.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Colocar uma máscara e terminar o banheiro rapidinho, com a janela aberta.",
+            "consequencia": "A exposição continua: cloro + ácido (ferrugem) liberam gás tóxico que se acumula em ambiente fechado. Sintomas como ardência ocular são o alarme do corpo — continuar trabalhando nele é envenenamento gradual.",
+            "avaliacao": "errada"
+          },
+          {
+            "texto": "Sair e se recuperar, mas não comentar nada com a cliente para não constrangê-la.",
+            "consequencia": "Você se protegeu, mas deixou a mistura perigosa no balde — o risco segue para a família e para o próximo serviço. Educar com firmeza e sem julgamento é parte da entrega de valor.",
+            "avaliacao": "atencao"
+          }
+        ]
+      }
+    }
+  ]
+}

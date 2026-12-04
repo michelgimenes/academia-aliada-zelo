@@ -1,0 +1,1580 @@
+{
+  "id": 4,
+  "titulo": "Metodologia e Técnicas de Execução",
+  "resumo": "Ordem de Ouro, técnica PUS, umidade controlada e check-out",
+  "icone": "camadas",
+  "fonte": "Limpeza Visionária v1.0, Módulo 4 (Aulas 4.1 a 4.7).",
+  "topicos": [
+    {
+      "id": "4.1",
+      "modulo": 4,
+      "titulo": "A Ordem de Ouro da Eficiência",
+      "objetivos": [
+        "Sequenciar a limpeza segundo as 4 leis de fluxo",
+        "justificar cada regra com base no comportamento físico da sujeira",
+        "montar o esqueleto completo de um serviço"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "O esqueleto de todo serviço — e por que ele funciona em qualquer casa."
+        },
+        {
+          "t": "p",
+          "html": "A Ordem de Ouro é a sequência lógica universal da limpeza. Ela funciona em qualquer casa, de qualquer tamanho, porque se baseia em três verdades simples sobre como a sujeira se move:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>A sujeira cai</strong> (gravidade).",
+            "<strong>A sujeira se espalha pelo caminho que você anda.</strong>",
+            "<strong>A sujeira úmida mancha o que está seco.</strong>"
+          ]
+        },
+        {
+          "t": "p",
+          "html": "Quando você limpa na sequência certa, cada movimento constrói o próximo. Quando você limpa fora de ordem, cada movimento destrói o anterior — e você refaz o trabalho."
+        },
+        {
+          "t": "h",
+          "html": "As quatro regras, uma a uma:"
+        },
+        {
+          "t": "p",
+          "html": "<strong>Regra 1: De cima para baixo.</strong> A poeira e os resíduos caem. Se você limpa o piso primeiro e depois tira a poeira da prateleira, a poeira da prateleira desce e \"refaz\" o seu piso. Por isso: primeiro o que está no alto (prateleiras, quadros, topo de móveis), depois o meio (bancadas, mesas), por último o chão. <strong>O chão é sempre o último a ser limpo em cada cômodo.</strong>"
+        },
+        {
+          "t": "p",
+          "html": "<strong>Regra 2: Do fundo para a porta.</strong> Dentro de cada cômodo, comece no ponto mais distante da porta e vá caminhando em direção à saída enquanto limpa. Por quê: o caminho que você anda é um caminho que suja (pés, estação móvel arrastada, respingos). Se você começa pela porta e anda para dentro, pisa e recoloca sujeira em áreas já limpas. Se começa do fundo e anda para fora, <strong>nunca pisa no que já está pronto.</strong>"
+        },
+        {
+          "t": "p",
+          "html": "<strong>Regra 3: Do seco para o úmido.</strong> Primeiro as tarefas secas (tirar poeira, recolher objetos, varrer), depois as úmidas (aplicar produto, lavar). Se você molha primeiro, a poeira seca que desce depois vira <strong>lama</strong> — e lama é sujeira que você terá de limpar de novo."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Regra 4: Do mais limpo para o mais sujo.</strong> Na casa inteira: comece pelos ambientes menos sujos (dormitórios, sala) e termine pelos mais sujos (cozinha, banheiros). Assim você não carrega sujeira pesada para dentro de áreas limpas."
+        },
+        {
+          "t": "h",
+          "html": "O esqueleto completo de um serviço (a sequência operacional):"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Passo",
+            "Ação",
+            "Por quê"
+          ],
+          "rows": [
+            [
+              "1",
+              "Abrir janelas / ventilar o ambiente",
+              "Ar circulando antes de qualquer produto"
+            ],
+            [
+              "2",
+              "Recolher objetos das superfícies (Técnica da Cesta)",
+              "Superfície livre = limpeza completa"
+            ],
+            [
+              "3",
+              "Aplicar produtos que precisam de tempo de ação (box, vaso, fogão)",
+              "O tempo de ação trabalha enquanto você faz o resto"
+            ],
+            [
+              "4",
+              "Tarefas secas: tirar poeira de cima para baixo",
+              "Seco antes do úmido"
+            ],
+            [
+              "5",
+              "Tarefas úmidas por cômodo: do mais limpo ao mais sujo, do fundo para a porta",
+              "Ordem de Ouro completa"
+            ],
+            [
+              "6",
+              "Pisos por último, terminando na direção da saída",
+              "O chão é sempre o último"
+            ],
+            [
+              "7",
+              "Check-out final + Toque de Mestre",
+              "Garantia de qualidade + efeito \"uau\""
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>Observação importante:</strong> a prioridade do cliente (entrevista inicial, aula 1.6) pode mudar por qual cômodo você começa a casa — mas <strong>dentro de cada cômodo, a Ordem de Ouro se mantém sempre.</strong>"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Ordem de Ouro",
+          "definicao": "A sequência lógica que elimina retrabalho: de cima para baixo, do fundo para a porta, do seco para o úmido, do mais limpo para o mais sujo. É o \"esqueleto\" de todo serviço."
+        },
+        {
+          "termo": "Recontaminação",
+          "definicao": "Sujar de novo o que já estava limpo por erro de ordem. Exemplo: limpar o piso e depois tirar poeira da prateleira — a poeira desce e \"refaz\" o piso. A Ordem de Ouro elimina isso."
+        },
+        {
+          "termo": "Tempo de ação embutido",
+          "definicao": "Aplicar os produtos que precisam agir (box, vaso, fogão) logo no início, enquanto você faz outras tarefas. O produto trabalha em paralelo."
+        },
+        {
+          "termo": "Varredura técnica",
+          "definicao": "A remoção de particulado seco (poeira, cabelos, migalhas) antes de qualquer líquido. É o \"seco antes do úmido\" no microcosmo do piso."
+        },
+        {
+          "termo": "Fluxo de saída",
+          "definicao": "A direção do trabalho: sempre do fundo do cômodo em direção à porta, e da casa em direção à saída. Você nunca pisa no que já limpou."
+        }
+      ],
+      "frasesChave": [
+        "O chão é sempre o último.",
+        "Você nunca pisa no que já está limpo.",
+        "Poeira primeiro, água depois — ou a poeira vira lama.",
+        "Produtos com tempo de ação entram cedo; pisos e check-out fecham o serviço."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Antes do próximo serviço, escreva em voz alta (ou no caderninho) a sequência completa que você vai seguir, aplicando as 4 regras. Depois, execute cronometrando. Ao final, compare: você voltou a algum cômodo já limpo? Pisou em piso já finalizado? Se sim, identifique qual regra foi quebrada e como corrigir na próxima."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Ordem de Ouro",
+          "verso": "A sequência lógica que elimina retrabalho: de cima para baixo, do fundo para a porta, do seco para o úmido, do mais limpo para o mais sujo. É o \"esqueleto\" de todo serviço."
+        },
+        {
+          "frente": "Recontaminação",
+          "verso": "Sujar de novo o que já estava limpo por erro de ordem. Exemplo: limpar o piso e depois tirar poeira da prateleira — a poeira desce e \"refaz\" o piso. A Ordem de Ouro elimina isso."
+        },
+        {
+          "frente": "Tempo de ação embutido",
+          "verso": "Aplicar os produtos que precisam agir (box, vaso, fogão) logo no início, enquanto você faz outras tarefas. O produto trabalha em paralelo."
+        },
+        {
+          "frente": "Varredura técnica",
+          "verso": "A remoção de particulado seco (poeira, cabelos, migalhas) antes de qualquer líquido. É o \"seco antes do úmido\" no microcosmo do piso."
+        },
+        {
+          "frente": "Fluxo de saída",
+          "verso": "A direção do trabalho: sempre do fundo do cômodo em direção à porta, e da casa em direção à saída. Você nunca pisa no que já limpou."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "O chão é sempre o último."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Por que o piso deve ser SEMPRE o último a ser limpo em cada cômodo?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Porque o piso é a parte menos importante da limpeza."
+            },
+            {
+              "letra": "B",
+              "texto": "Porque o produto do piso precisa de mais tempo de ação que os outros."
+            },
+            {
+              "letra": "C",
+              "texto": "Porque a poeira e os resíduos das superfícies acima caem sobre ele pela gravidade."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "A gravidade faz tudo descer. Limpar o piso antes das superfícies altas garante que a poeira que cair vai exigir retrabalho. A opção (A) é falsa: o piso é visível e importante. A opção (B) confunde ordem de execução com tempo de ação — são conceitos diferentes."
+        },
+        {
+          "pergunta": "O que a regra \"do seco para o úmido\" previne na execução da limpeza?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "A evaporação prematura dos produtos químicos."
+            },
+            {
+              "letra": "B",
+              "texto": "Que a poeira e particulados secos se transformem em lama ao entrar em contato com a água."
+            },
+            {
+              "letra": "C",
+              "texto": "O desgaste precoce das microfibras de alta gramatura."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "Partículas sólidas hidratadas formam lodo de difícil remoção que espalha sujeira e mancha superfícies claras."
+        },
+        {
+          "pergunta": "Qual a direção correta do fluxo de trabalho dentro de um cômodo para evitar recontaminação?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Do fundo do cômodo em direção à porta de saída."
+            },
+            {
+              "letra": "B",
+              "texto": "Da porta de entrada em direção ao fundo do cômodo."
+            },
+            {
+              "letra": "C",
+              "texto": "Em espiral, do centro do cômodo para as paredes."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "Iniciar pelo fundo e recuar em direção à porta garante que a profissional nunca pise nas áreas que acabaram de ser higienizadas."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Você entra num quarto com muita poeira nas prateleiras altas, cama desarrumada, objetos na bancada e piso sujo. Estruture verbalmente a sequência exata de execução baseada na Ordem de Ouro antes de tocar no primeiro objeto. Justifique cada passo com a regra correspondente.\n\n---",
+        "pergunta": "Qual é a sua sequência de execução neste quarto empoeirado?",
+        "opcoes": [
+          {
+            "texto": "Arrumar a cama e recolher objetos; aplicar produtos de tempo de ação cedo; poeira de cima para baixo (prateleiras altas → superfícies); piso por último, já com tudo acima limpo.",
+            "consequencia": "Ordem de Ouro completa: gravidade trabalha a seu favor — a poeira cai de cima e você remove tudo quando chega ao chão. Tempo de ação embutido nas superfícies engorduradas e zero recontaminação: você nunca pisa no que já está limpo.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Começar pelo piso, porque é o mais sujo e “a casa já fica com cara de limpa”.",
+            "consequencia": "A poeira das prateleiras altas vai cair no piso recém-limpo — retrabalho garantido. Limpar o piso antes das superfícies é limpar duas vezes o mesmo lugar: o maior ladrão de tempo do método.",
+            "avaliacao": "errada"
+          },
+          {
+            "texto": "Seguir a ordem em que a sujeira “chama mais atenção”, apagando incêndios pela casa.",
+            "consequencia": "Sem plano, cada lembrete de sujeira vira uma volta atrás — tempo perdido e energia gasta à toa. O plano é o que elimina o retrabalho: olhar a casa, definir prioridades, executar em sequência.",
+            "avaliacao": "atencao"
+          }
+        ]
+      }
+    },
+    {
+      "id": "4.2",
+      "modulo": 4,
+      "titulo": "Técnica Pus (Procedimento Único de Superfície)",
+      "objetivos": [
+        "Executar o PUS em qualquer superfície plana eliminando rastros",
+        "aplicar o movimento em \"S\" ou \"Z\" com sobreposição correta",
+        "justificar a proibição do movimento circular"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "Um único procedimento para toda superfície — e por que isso gera velocidade."
+        },
+        {
+          "t": "p",
+          "html": "PUS é o nome do procedimento padrão para limpar qualquer superfície plana: bancada, mesa, pia, vidro, porta, eletrodoméstico. A ideia central é simples: <strong>o mesmo passo a passo, sempre.</strong> Quando você repete o mesmo procedimento em toda superfície, seu corpo aprende o movimento e a velocidade sobe naturalmente — sem pressa, sem erro, sem \"reinventar\" o método a cada bancada. É a padronização gerando agilidade."
+        },
+        {
+          "t": "h",
+          "html": "Os três passos do PUS:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Passo",
+            "Ação",
+            "Detalhe crítico"
+          ],
+          "rows": [
+            [
+              "<strong>1. Aplicar</strong>",
+              "Borrife o produto certo (na superfície ou no pano, conforme aula 2.3)",
+              "2 a 3 borrifadas bastam. Mais que isso é resíduo."
+            ],
+            [
+              "<strong>2. Remover</strong>",
+              "Passe o pano limpo em movimentos unidirecionais em \"S\" ou \"Z\"",
+              "O pano NUNCA volta sobre a faixa já passada."
+            ],
+            [
+              "<strong>3. Acabar</strong>",
+              "Finalize com pano seco na mesma direção",
+              "Remove qualquer resíduo de umidade. Superfície limpa, seca e brilhante."
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "html": "O movimento em \"S\" ou \"Z\" — como funciona na prática:"
+        },
+        {
+          "t": "p",
+          "html": "Você limpa em faixas, movendo o pano de um lado ao outro em curvas suaves que formam um \"S\" ou \"Z\" deitado. Cada faixa encosta levemente na anterior (sobreposição pequena). Dois detalhes fazem toda a diferença:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>O pano nunca volta sobre a faixa já passada.</strong> Voltar é arrastar de volta a sujeira que você acabou de recolher.",
+            "<strong>A face do pano se renova a cada faixa.</strong> Dobre a microfibra em quatro (formando um quadrado). Cada faixa usa uma face limpa. Quando as quatro faces saturam, dobre de novo ou troque de pano. <strong>Pano saturado é o que deixa \"rastro cinza\" nas superfícies claras.</strong>"
+          ]
+        },
+        {
+          "t": "h",
+          "html": "O movimento circular: o erro que espalha a sujeira."
+        },
+        {
+          "t": "p",
+          "html": "O movimento circular é o instinto natural de quase todo mundo. E é o inimigo do acabamento. Por quê:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Ele arrasta a sujeira <strong>de volta e para os lados</strong>, redistribuindo o que você removeu.",
+            "Deixa <strong>marcas circulares visíveis</strong> nas superfícies brilhantes.",
+            "Não tem \"vetor de escape\" para a sujeira — ela fica presa no círculo."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "A regra é definitiva: <strong>nunca círculos — sempre faixas unidirecionais em S ou Z.</strong>"
+        },
+        {
+          "t": "h",
+          "html": "Como evitar marcas em superfícies brilhantes:"
+        },
+        {
+          "t": "p",
+          "html": "As marcas (ou \"rastros\") têm três causas — e cada uma tem solução dentro do PUS:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Causa",
+            "Solução no PUS"
+          ],
+          "rows": [
+            [
+              "Pano saturado",
+              "Troque a face ou o pano (dobre em quatro)"
+            ],
+            [
+              "Produto em excesso",
+              "2-3 borrifadas bastam"
+            ],
+            [
+              "Movimento circular ou de volta",
+              "Sempre S ou Z, sempre em frente"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>A sequência completa nas superfícies brilhantes:</strong> produto pouco, pano com faces limpas, movimento em S, acabamento seco na mesma direção. Refletindo luz e sem marca nenhuma."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "PUS",
+          "definicao": "Procedimento Único de Superfície. Os três passos que você repete em toda superfície: Aplicar → Remover → Acabar. Sempre igual."
+        },
+        {
+          "termo": "Movimento em \"S\" ou \"Z\"",
+          "definicao": "A varredura contínua e sobreposta sem retorno. O pano vai numa direção, curva, vai na próxima faixa. Nunca volta."
+        },
+        {
+          "termo": "Unidirecional",
+          "definicao": "Uma direção só. O pano vai \"para frente\" — nunca \"para trás\" sobre o que já passou."
+        },
+        {
+          "termo": "Dobra em quatro faces",
+          "definicao": "Dobrar a microfibra ao meio duas vezes, formando um quadrado com 4 lados limpos. Cada faixa usa uma face. Saturou, troca."
+        },
+        {
+          "termo": "Rastro cinza",
+          "definicao": "A marca que o pano saturado deixa em superfícies claras. Significa: hora de trocar a face do pano."
+        },
+        {
+          "termo": "Sobreposição",
+          "definicao": "Cada faixa nova encosta levemente na anterior. Garante que nenhum \"vão\" fica sem limpar."
+        }
+      ],
+      "frasesChave": [
+        "O pano nunca volta sobre a faixa já passada.",
+        "Nunca círculos — sempre faixas unidirecionais em S ou Z.",
+        "2 a 3 borrifadas bastam. Se não resolve, o problema é o produto ou o tempo de ação.",
+        "Pano saturado é pano trocado. Dobre em quatro, use face limpa por faixa."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Treine o PUS numa mesa de vidro ou bancada. Utilize um pano azul dobrado em 4 faces. Aplique 2 borrifadas no pano. Execute o \"S\" em 4 faixas, trocando de face a cada faixa. Finalize com pano seco na mesma direção. Verifique contra a luz: há marcas? Se sim, identifique qual dos três erros (pano saturado, excesso de produto, movimento errado) causou."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "PUS",
+          "verso": "Procedimento Único de Superfície. Os três passos que você repete em toda superfície: Aplicar → Remover → Acabar. Sempre igual."
+        },
+        {
+          "frente": "Movimento em \"S\" ou \"Z\"",
+          "verso": "A varredura contínua e sobreposta sem retorno. O pano vai numa direção, curva, vai na próxima faixa. Nunca volta."
+        },
+        {
+          "frente": "Unidirecional",
+          "verso": "Uma direção só. O pano vai \"para frente\" — nunca \"para trás\" sobre o que já passou."
+        },
+        {
+          "frente": "Dobra em quatro faces",
+          "verso": "Dobrar a microfibra ao meio duas vezes, formando um quadrado com 4 lados limpos. Cada faixa usa uma face. Saturou, troca."
+        },
+        {
+          "frente": "Rastro cinza",
+          "verso": "A marca que o pano saturado deixa em superfícies claras. Significa: hora de trocar a face do pano."
+        },
+        {
+          "frente": "Sobreposição",
+          "verso": "Cada faixa nova encosta levemente na anterior. Garante que nenhum \"vão\" fica sem limpar."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "O pano nunca volta sobre a faixa já passada."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Por que o movimento circular é proibido na técnica PUS?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Porque cansa mais o ombro e o punho da profissional."
+            },
+            {
+              "letra": "B",
+              "texto": "Porque o produto evapora mais rápido quando aplicado em círculos."
+            },
+            {
+              "letra": "C",
+              "texto": "Porque arrasta a sujeira de volta e para os lados, deixando marcas visíveis na superfície."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "O círculo não tem vetor de escape para a sujeira — ela fica presa no movimento e é redepositada. As marcas circulares são visíveis sob luz. A opção (A) é secundária (o problema principal é a qualidade). A opção (B) inventa um mecanismo físico inexistente."
+        },
+        {
+          "pergunta": "Como o pano de microfibra deve ser manipulado durante a execução do PUS para evitar rastros?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Mantido aberto e úmido durante toda a superfície."
+            },
+            {
+              "letra": "B",
+              "texto": "Dobrado em quatro faces, utilizando uma face limpa para cada faixa em \"S\" ou \"Z\"."
+            },
+            {
+              "letra": "C",
+              "texto": "Mergulhado no balde de produto a cada nova faixa."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "A dobra em quatro oferece múltiplas faces limpas. Quando a face satura, ela deve ser trocada para não espalhar a sujeira recolhida."
+        },
+        {
+          "pergunta": "Qual a causa primária do \"rastro cinza\" deixado em superfícies claras (como mármore branco) durante a limpeza?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Pano de microfibra saturado de sujeira e resíduo."
+            },
+            {
+              "letra": "B",
+              "texto": "Uso de produto da família alcalina em superfície neutra."
+            },
+            {
+              "letra": "C",
+              "texto": "Iluminação inadequada do ambiente no momento da limpeza."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "O rastro cinza é a sujeira que o pano não consegue mais reter sendo devolvida à superfície. Exige troca imediata da face do pano."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Você está limpando uma bancada de granito escuro com o PUS. Na terceira faixa, percebe que o pano está deixando um rastro acinzentado. A cliente está observando. Identifique o problema (pano saturado), execute a correção (trocar face ou pano) e explique em voz alta o que está fazendo, transformando o momento em demonstração de técnica profissional.\n\n---",
+        "pergunta": "O que você faz com o rastro cinza na terceira faixa do granito escuro?",
+        "opcoes": [
+          {
+            "texto": "Identificar pano saturado, trocar para a face limpa da dobra (ou outro pano), refazer a faixa unidirecional e narrar à cliente: “Troquei a face para o acabamento ficar perfeito”.",
+            "consequencia": "Problema diagnosticado e corrigido em segundos — e a correção virou demonstração de técnica. Dobra em quatro faces = face limpa por faixa; o pano que empurra é trocado, não insistido.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Passar o pano seco por cima do rastro para “polir” e continuar com a mesma face.",
+            "consequencia": "O rastro continua: o problema é o pano saturado que empurra em vez de recolher, não a falta de polimento. Sem trocar de face, cada faixa seguinte deposita mais resíduo.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Esfregar em movimento circular sobre a marca até ela sumir.",
+            "consequencia": "O círculo é proibido no PUS: arrasta a sujeira de volta e para os lados — as marcas circulares ficam visíveis na luz. A correção é sempre faixa unidirecional com face limpa.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "4.3",
+      "modulo": 4,
+      "titulo": "Limpeza de Alta Produtividade com Umidade Controlada",
+      "objetivos": [
+        "Operar o Mop Spray limitando a camada de água",
+        "executar a varredura técnica obrigatória antes do úmido",
+        "adaptar a técnica sem Mop Spray"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "O problema do balde tradicional (e por que ele custa caro)."
+        },
+        {
+          "t": "p",
+          "html": "O método tradicional de piso — balde pesado, pano encharcado, água suja espalhada — tem três custos que se somam ao longo do dia:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Ergonômico:</strong> você carrega e torce peso o dia inteiro. Coluna, punhos e joelhos pagam a conta.",
+            "<strong>De qualidade:</strong> água suja devolve sujeira ao piso e deixa resíduo. O piso \"limpo\" fica com película.",
+            "<strong>De tempo:</strong> piso encharcado demora a secar. Você fica \"presa\" esperando antes de andar por ali de novo."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "A técnica com umidade controlada resolve os três: <strong>pouquíssima água, aplicada no lugar certo, que seca em minutos.</strong>"
+        },
+        {
+          "t": "h",
+          "html": "Passo 1: Varredura técnica (o seco antes do úmido)."
+        },
+        {
+          "t": "p",
+          "html": "Nunca comece o piso pelo úmido. Primeiro, a varredura técnica: passe a vassoura macia (ou o aspirador doméstico da casa) recolhendo poeira, cabelos e migalhas — incluindo cantos, bordas de rodapé e embaixo de móveis alcançáveis."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Por quê:</strong> a poeira seca que encontra a água vira <strong>lama</strong>. E lama espalha e mancha. Seco primeiro, úmido depois — a Ordem de Ouro operando no microcosmo do piso."
+        },
+        {
+          "t": "h",
+          "html": "Passo 2: Operação do Mop Spray."
+        },
+        {
+          "t": "p",
+          "html": "O Mop Spray é o pulverizador com reservatório no cabo que borrifa o produto no piso com um apertar de gatilho. A operação padrão:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "Encha o reservatório com a solução diluída na medida do rótulo (aula 3.2). <strong>Nunca com ceras ou produtos que criem película</strong> — entopem o gatilho e deixam resíduo acumulado.",
+            "Borrife uma <strong>zona pequena por vez</strong> — cerca de 1 a 2 metros quadrados, em movimento de leque.",
+            "Passe o mop na zona borrifada, em faixas de S ou Z, do fundo do cômodo para a porta.",
+            "Avance para a zona seguinte e repita: borrifa, limpa, avança."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "O controle de névoa: a regra da \"camada fina\"."
+        },
+        {
+          "t": "p",
+          "html": "O piso deve receber uma <strong>camada fina de névoa, nunca uma poça.</strong> Como verificar: depois de passar o mop, o piso deve secar sozinho em poucos minutos e não deve ficar brilhante de água nem escorregadio. Se ficou poça, você borrifou demais — reduza."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Benefícios diretos:</strong> secagem rápida (você avança sem esperar), proteção dos revestimentos (madeira e laminado não toleram água parada) e ergonomia (nada de balde para carregar e torcer)."
+        },
+        {
+          "t": "h",
+          "html": "Sem Mop Spray? A mesma lógica funciona."
+        },
+        {
+          "t": "p",
+          "html": "Use o Suporte LT + microfibra bem torcida (apenas úmida, quase seca) ou pano cinza/branco torcido no mesmo padrão de zonas. O princípio é o mesmo: <strong>pouco líquido, zona pequena, faixas de S, avançar sem voltar.</strong>"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Umidade controlada",
+          "definicao": "Aplicação mínima de líquido que limpa e seca em minutos. O piso fica \"apenas úmido\" — nunca encharcado."
+        },
+        {
+          "termo": "Varredura técnica",
+          "definicao": "A remoção de todo particulado seco ANTES de qualquer líquido. É a regra \"seco antes do úmido\" aplicada ao piso."
+        },
+        {
+          "termo": "Mop Spray",
+          "definicao": "O pulverizador de piso com reservatório no cabo. Borrifa névoa fina com um aperto de gatilho."
+        },
+        {
+          "termo": "Camada fina",
+          "definicao": "A quantidade correta de líquido no piso: névoa, não poça. Seca em minutos."
+        },
+        {
+          "termo": "Zona de trabalho",
+          "definicao": "O pedaço de 1 a 2m² que você borrifa e limpa antes de avançar para o próximo. Nunca borrife o cômodo inteiro de uma vez."
+        }
+      ],
+      "frasesChave": [
+        "Regra da camada fina: piso apenas úmido.",
+        "Poeira + água = lama. Seco primeiro, sempre.",
+        "Borrifa, limpa, avança. Zona por zona, do fundo para a porta.",
+        "Nunca cera no Mop Spray: entope e deixa resíduo."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Na próxima limpeza de piso, execute a varredura técnica completa (vassoura ou aspirador) antes de qualquer líquido. Depois, opere o Mop Spray (ou Suporte LT com pano torcido) em zonas de 1m². Cronometre: quanto tempo o piso levou para secar completamente? Compare com o método anterior (balde e pano encharcado). Anote a diferença."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Umidade controlada",
+          "verso": "Aplicação mínima de líquido que limpa e seca em minutos. O piso fica \"apenas úmido\" — nunca encharcado."
+        },
+        {
+          "frente": "Varredura técnica",
+          "verso": "A remoção de todo particulado seco ANTES de qualquer líquido. É a regra \"seco antes do úmido\" aplicada ao piso."
+        },
+        {
+          "frente": "Mop Spray",
+          "verso": "O pulverizador de piso com reservatório no cabo. Borrifa névoa fina com um aperto de gatilho."
+        },
+        {
+          "frente": "Camada fina",
+          "verso": "A quantidade correta de líquido no piso: névoa, não poça. Seca em minutos."
+        },
+        {
+          "frente": "Zona de trabalho",
+          "verso": "O pedaço de 1 a 2m² que você borrifa e limpa antes de avançar para o próximo. Nunca borrife o cômodo inteiro de uma vez."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Regra da camada fina: piso apenas úmido."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual o erro primário ao iniciar a limpeza de piso molhando-o diretamente, sem varredura técnica prévia?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "O piso escorrega e causa acidentes de trabalho."
+            },
+            {
+              "letra": "B",
+              "texto": "A poeira seca se transforma em lama, espalhando sujeira e manchando a superfície."
+            },
+            {
+              "letra": "C",
+              "texto": "O produto perde o efeito químico quando entra em contato com a poeira."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "A Ordem de Ouro dita \"seco antes do úmido\". Partículas sólidas hidratadas formam lodo de difícil remoção que espalha e mancha. A opção (A) é um risco secundário, não o erro primário. A opção (C) inventa uma reação química inexistente."
+        },
+        {
+          "pergunta": "Qual a regra da \"camada fina\" na operação do Mop Spray?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "O piso deve ficar com uma poça de água visível para garantir a desinfecção."
+            },
+            {
+              "letra": "B",
+              "texto": "O produto deve ser aplicado até escorrer para os rodapés."
+            },
+            {
+              "letra": "C",
+              "texto": "O piso deve receber apenas uma névoa fina que seque sozinha em poucos minutos."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "Umidade controlada protege revestimentos sensíveis (madeira/laminado), acelera o fluxo de trabalho e evita escorregões."
+        },
+        {
+          "pergunta": "Por que produtos à base de cera ou silicone são proibidos no reservatório do Mop Spray?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Porque anulam o efeito do detergente neutro."
+            },
+            {
+              "letra": "B",
+              "texto": "Porque entopem o mecanismo do gatilho e criam acúmulo de resíduo no piso."
+            },
+            {
+              "letra": "C",
+              "texto": "Porque reagem com o plástico do reservatório liberando gás."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "Ceras não são para limpeza diária; elas se acumulam, deixam o piso opaco e engriam o sistema de pulverização do equipamento."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Você está limpando um piso de madeira laminada. A cliente pede para \"passar bastante água para limpar bem\". Explique por que água em excesso destrói o laminado com o tempo (infiltração nas juntas, inchamento), aplique a técnica de umidade controlada e demonstre o resultado: piso limpo, seco em minutos, sem risco.\n\n---",
+        "pergunta": "Como você responde ao pedido de “passar bastante água” no laminado?",
+        "opcoes": [
+          {
+            "texto": "Explicar que excesso de água infiltra nas juntas e incha o laminado com o tempo; executar com camada fina: mop bem torcido, zonas de 1 m² do fundo para a porta — piso seco em minutos.",
+            "consequencia": "Umidade controlada na prática: a regra é piso apenas úmido. A cliente entende o porquê (infiltração = dano material), você demonstra o resultado (limpo e seco na hora) e ganha autoridade técnica.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Comprometer-se com “água moderada”, mas deixar o mop encharcando as juntas igual.",
+            "consequencia": "A umidade nas juntas é cumulativa: hoje não se vê nada, em meses o laminado incha e risca no encaixe. Meio termo não existe na camada fina — ou o pano espreme, ou mancha.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Passar bastante água mesmo para não contrariar a cliente.",
+            "consequencia": "Você executou um dano com o próprio equipamento: infiltração nas juntas é avaria permanente e a responsabilidade fica no seu serviço. Contra a técnica, não se cede — se explica.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "4.4",
+      "modulo": 4,
+      "titulo": "Desengorduramento Profissional",
+      "objetivos": [
+        "Estruturar o ataque à gordura em paralelo com outras tarefas",
+        "aplicar a regra de repetição em vez de força",
+        "executar o molho de peças pesadas"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "O inimigo: a película de gordura."
+        },
+        {
+          "t": "p",
+          "html": "A cozinha é o ambiente mais trabalhoso da casa porque a gordura não fica parada: ela se <strong>vaporiza</strong> ao cozinhar e se deposita como uma película invisível e pegajosa sobre fogão, azulejos, bancadas, armários e até sobre o piso. Essa película agarra poeira e resíduos, virando aquela crosta marrom que parece \"impossível\"."
+        },
+        {
+          "t": "p",
+          "html": "O segredo profissional: <strong>nunca ataque a crosta com força — ataque com química certa + tempo de ação.</strong> O Ciclo de Sinner, sempre."
+        },
+        {
+          "t": "h",
+          "html": "O passo a passo do desengorduramento (5 passos):"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Passo",
+            "Ação",
+            "Detalhe crítico"
+          ],
+          "rows": [
+            [
+              "<strong>1. Aplicar primeiro, em tudo</strong>",
+              "Borrife o desengordurante (alcalino) em TODAS as superfícies engorduradas: fogão, bancada, azulejos, frente dos armários, puxadores, coifa",
+              "Você está \"semeando\" o tempo de ação. Cada superfície começa a soltar enquanto você faz outra coisa."
+            ],
+            [
+              "<strong>2. Respeitar o tempo de ação</strong>",
+              "5 a 10 minutos para gordura incrustada (conforme rótulo)",
+              "Enquanto o produto age, trabalhe nos itens menos gordurosos: mesa, lixeira, micro-ondas. <strong>O tempo não é espera — é trabalho paralelo.</strong>"
+            ],
+            [
+              "<strong>3. Remover de cima para baixo</strong>",
+              "Comece pelos azulejos de cima, desça para bancada, depois fogão",
+              "Pano verde em movimentos de S, dobrado em quatro, trocando a face com frequência. Pano saturado de gordura não remove: espalha."
+            ],
+            [
+              "<strong>4. Enxaguar</strong>",
+              "Passe pano úmido limpo (só água) por todas as superfícies trabalhadas",
+              "Remove o resíduo do produto junto com a gordura solta. Sem enxágue, fica película."
+            ],
+            [
+              "<strong>5. Acabamento seco</strong>",
+              "Finalize com pano seco; no inox, acabamento em movimento único",
+              "É o acabamento seco que devolve o brilho."
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "html": "A regra contra a força:"
+        },
+        {
+          "t": "p",
+          "html": "Se a gordura não saiu, a resposta <strong>nunca</strong> é esfregar com mais força. É: <strong>mais tempo de ação e repetir a aplicação.</strong> Aplicou, esperou, removeu e ainda tem crosta? Aplique de novo, espere de novo, remova de novo. Duas ou três rodadas curtas vencem qualquer gordura residencial sem destruir o seu corpo e sem riscar nada."
+        },
+        {
+          "t": "p",
+          "html": "<strong>A força bruta substitui a química mal e ainda machuca.</strong> É a violação mais direta do Ciclo de Sinner."
+        },
+        {
+          "t": "h",
+          "html": "O molho que acelera tudo:"
+        },
+        {
+          "t": "p",
+          "html": "Para as peças pesadas — grades e queimadores do fogão — prepare um \"molho\": água morna com detergente em uma bandeja ou balde, com as peças de molho <strong>desde o início do serviço.</strong> Quando você chegar nelas, o tempo de ação já fez a maior parte do trabalho: esfregar leve, enxaguar, secar."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Película de gordura",
+          "definicao": "A camada invisível e pegajosa que o vapor de cozinha deposita em tudo. Ela \"agarra\" poeira e vira crosta."
+        },
+        {
+          "termo": "Semear o tempo de ação",
+          "definicao": "Aplicar o produto em todas as superfícies de uma vez, no início, e deixar agir enquanto você trabalha em outra coisa."
+        },
+        {
+          "termo": "Trabalho paralelo",
+          "definicao": "Fazer outra tarefa enquanto o produto age. O tempo de ação não é \"esperar parada\" — é trabalhar em outro item."
+        },
+        {
+          "termo": "Rodada de aplicação",
+          "definicao": "Um ciclo completo: aplicar → esperar → remover. Se a gordura persiste, faz mais uma rodada. Nunca força."
+        },
+        {
+          "termo": "Molho",
+          "definicao": "Deixar peças pesadas (grades, queimadores) de molho em água morna com detergente desde o início do serviço."
+        }
+      ],
+      "frasesChave": [
+        "Aplicar primeiro, em tudo... o tempo não é espera, é trabalho paralelo.",
+        "Se a gordura não saiu, a resposta é mais tempo de ação e repetição — nunca força bruta.",
+        "Pano saturado de gordura não remove: espalha. Troque a face.",
+        "Sem enxágue, fica película. E película puxa poeira de volta."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Simule o desengorduramento de uma cozinha: aplique o produto em todas as superfícies (fogão, bancada, azulejo), marque 7 minutos no celular. Enquanto isso, limpe a mesa e a lixeira. Quando o alarme tocar, remova de cima para baixo com pano verde em S. Enxágue. Acabamento seco. Cronometre o tempo total e compare com o método \"esfregar tudo na hora\"."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Película de gordura",
+          "verso": "A camada invisível e pegajosa que o vapor de cozinha deposita em tudo. Ela \"agarra\" poeira e vira crosta."
+        },
+        {
+          "frente": "Semear o tempo de ação",
+          "verso": "Aplicar o produto em todas as superfícies de uma vez, no início, e deixar agir enquanto você trabalha em outra coisa."
+        },
+        {
+          "frente": "Trabalho paralelo",
+          "verso": "Fazer outra tarefa enquanto o produto age. O tempo de ação não é \"esperar parada\" — é trabalhar em outro item."
+        },
+        {
+          "frente": "Rodada de aplicação",
+          "verso": "Um ciclo completo: aplicar → esperar → remover. Se a gordura persiste, faz mais uma rodada. Nunca força."
+        },
+        {
+          "frente": "Molho",
+          "verso": "Deixar peças pesadas (grades, queimadores) de molho em água morna com detergente desde o início do serviço."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Aplicar primeiro, em tudo... o tempo não é espera, é trabalho paralelo."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "A gordura incrustada do fogão não saiu na primeira aplicação do desengordurante. Qual é a resposta correta?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Esfregar com mais força e usar o lado abrasivo da esponja."
+            },
+            {
+              "letra": "B",
+              "texto": "Desistir e informar à cliente que a gordura é permanente."
+            },
+            {
+              "letra": "C",
+              "texto": "Aplicar novamente o produto, esperar mais tempo de ação e remover de novo."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "A regra do método é repetição com tempo de ação, nunca força bruta. Duas ou três rodadas curtas vencem qualquer gordura residencial. A opção (A) viola o Ciclo de Sinner e risca superfícies. A opção (B) é derrota prematura — gordura incrustada sai com repetição."
+        },
+        {
+          "pergunta": "O que significa \"semear o tempo de ação\" no desengorduramento de cozinhas?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Aplicar o produto em todas as superfícies engorduradas no início e trabalhar em outras tarefas enquanto ele age."
+            },
+            {
+              "letra": "B",
+              "texto": "Aplicar o produto apenas nos cantos visíveis para testar a reação."
+            },
+            {
+              "letra": "C",
+              "texto": "Misturar o desengordurante com água morna antes da aplicação."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "O tempo de ação trabalha em paralelo com a profissional. Semear o produto otimiza o cronograma e reduz o esforço mecânico."
+        },
+        {
+          "pergunta": "Qual a técnica recomendada para grades e queimadores pesados do fogão?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Esfregar a seco com escova de aço antes de aplicar qualquer produto."
+            },
+            {
+              "letra": "B",
+              "texto": "Colocar de molho em água morna com detergente desde o início do serviço."
+            },
+            {
+              "letra": "C",
+              "texto": "Aplicar ácido muriático para derreter a gordura carbonizada."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "O molho prolongado (tempo de ação + temperatura) amolece a crosta, exigindo apenas remoção leve e preservando o esmalte das peças."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Uma cozinha possui gordura de meses no fogão e nos azulejos. A cliente está presente e observa você aplicando o produto e indo limpar a mesa em vez de esfregar imediatamente. Ela pergunta: \"Mas você não vai esfregar o fogão agora?\" Construa a resposta educativa baseada no Ciclo de Sinner: explique o tempo de ação, o trabalho paralelo e o resultado superior — sem ser arrogante.\n\n---",
+        "pergunta": "O que você responde à cliente e como conduz o desengorduramento?",
+        "opcoes": [
+          {
+            "texto": "Explicar o trabalho paralelo: “O produto está trabalhando no fogão agora. Vou limpar a mesa e a lixeira; quando o alarme tocar, removo com metade do esforço — veja a diferença”.",
+            "consequencia": "Tempo de ação semear em tudo e trabalhar em paralelo: o alarme toca, o pano verde em S remove de cima para baixo, e a rodada curta repete se precisar. A cliente vê método — não espera.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Esfregar o fogão imediatamente com força para agradar a cliente.",
+            "consequencia": "100% mecânica contra gordura de meses: esforço máximo, resultado parcial e braço inflamado. A cliente vê esforço, não resultado — e você termina o dia exausta.",
+            "avaliacao": "errada"
+          },
+          {
+            "texto": "Usar esponja de aço com água quente na hora, para “cortar” a gordura rápido.",
+            "consequencia": "Aço risca esmalte e inox — dano permanente. E sem tempo de ação, a gordura não solta. Se a gordura não saiu, a resposta é mais tempo de ação e repetição, nunca força bruta.",
+            "avaliacao": "atencao"
+          }
+        ]
+      }
+    },
+    {
+      "id": "4.5",
+      "modulo": 4,
+      "titulo": "Gestão de Resíduos e Lixo",
+      "objetivos": [
+        "Executar o protocolo sanitário de troca de sacos",
+        "higienizar lixeiras na frequência correta",
+        "respeitar o sistema de separação da casa"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "Por que o lixo é a \"prova final\" da limpeza."
+        },
+        {
+          "t": "p",
+          "html": "O lixo é o detalhe que mais entrega um serviço mal fechado: saco cheio até a boca, lixeira sem saco, cheiro acumulado. Para o cliente, a lixeira é o \"termômetro\" da higiene da casa — é onde ele testa, mesmo sem perceber, se a profissional cuidou dos detalhes."
+        },
+        {
+          "t": "h",
+          "html": "O protocolo padrão de troca de sacos (5 passos):"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Percorra a casa recolhendo todos os sacos</strong> — sempre na Ordem de Ouro: do mais limpo ao mais sujo, terminando nos banheiros.",
+            "<strong>Feche cada saco bem antes de tirar:</strong> amarre a boca com firmeza. Saco aberto derrama, derrama cheiro e desmancha o acabamento.",
+            "<strong>Tire o saco sem arrastar pela superfície da lixeira</strong> — o arrasto contamina a borda.",
+            "<strong>Coloque o saco novo imediatamente.</strong> A lixeira nunca fica \"nua\": além de sujar, é o tipo de detalhe que o cliente nota na hora.",
+            "<strong>Leve os sacos fechados até o ponto de descarte da casa</strong> — perguntado na entrevista: cada família tem o lugar e o horário próprios."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Higienização das lixeiras (quando e como):"
+        },
+        {
+          "t": "p",
+          "html": "Sempre que a lixeira estiver visivelmente suja (restos, líquido, manchas):"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "Esvazie completamente e retire o saco antigo.",
+            "Aplique multiuso no interior e na borda.",
+            "Esfregue com escova pequena ou pano dedicado (que não voltará para outras superfícies — sistema de cores).",
+            "Enxágue ou remova o resíduo com pano úmido.",
+            "Deixe secar de boca para baixo e coloque o saco novo."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>Frequência mínima:</strong> higienizar em cada limpeza pesada, e sempre que estiverem sujas nas de manutenção."
+        },
+        {
+          "t": "h",
+          "html": "Separação básica: a casa manda."
+        },
+        {
+          "t": "p",
+          "html": "A regra é simples: <strong>a casa manda no seu sistema de descarte.</strong> Na entrevista, pergunte como a família separa o lixo. Se tem sistema de separação (reciclável / orgânico / demais), respeite rigorosamente. Se não tem, siga o padrão simples. <strong>Criar sistema novo não é tarefa da limpeza.</strong>"
+        },
+        {
+          "t": "h",
+          "html": "O detalhe que fecha com higiene:"
+        },
+        {
+          "t": "p",
+          "html": "Nos banheiros, o lixo do cestinho deve ser fechado e retirado <strong>imediatamente no fim da limpeza de cada banheiro</strong> — nunca deixado para \"depois\" acumulando na estação móvel. O saco novo entra antes de você sair do cômodo."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Protocolo de resíduos",
+          "definicao": "A sequência fixa de troca de sacos: recolher, fechar, tirar sem arrastar, saco novo imediato, levar ao descarte."
+        },
+        {
+          "termo": "Lixeira \"nua\"",
+          "definicao": "Lixeira sem saco. Além de sujar, é o detalhe que o cliente nota na hora e que \"entrega\" um serviço mal fechado."
+        },
+        {
+          "termo": "Ponto de descarte",
+          "definicao": "O lugar onde a família coloca o lixo para coleta. Pergunte na entrevista — cada casa tem o seu."
+        },
+        {
+          "termo": "Separação da casa",
+          "definicao": "O sistema que a família já usa (reciclável, orgânico). Você respeita — nunca inventa um novo."
+        }
+      ],
+      "frasesChave": [
+        "A lixeira nunca fica nua: saco novo imediatamente.",
+        "Saco fechado antes de tirar. Sempre.",
+        "A casa manda no descarte. Respeite o sistema que já existe.",
+        "Lixo do banheiro: fechado e retirado antes de sair do cômodo."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "No próximo serviço, execute o protocolo completo de resíduos cronometrando. Verifique: todos os sacos foram fechados antes de tirar? Nenhuma lixeira ficou \"nua\"? O lixo do banheiro saiu antes de você deixar o cômodo? A separação da casa foi respeitada?"
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Protocolo de resíduos",
+          "verso": "A sequência fixa de troca de sacos: recolher, fechar, tirar sem arrastar, saco novo imediato, levar ao descarte."
+        },
+        {
+          "frente": "Lixeira \"nua\"",
+          "verso": "Lixeira sem saco. Além de sujar, é o detalhe que o cliente nota na hora e que \"entrega\" um serviço mal fechado."
+        },
+        {
+          "frente": "Ponto de descarte",
+          "verso": "O lugar onde a família coloca o lixo para coleta. Pergunte na entrevista — cada casa tem o seu."
+        },
+        {
+          "frente": "Separação da casa",
+          "verso": "O sistema que a família já usa (reciclável, orgânico). Você respeita — nunca inventa um novo."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "A lixeira nunca fica nua: saco novo imediatamente."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual o procedimento correto ao retirar o saco de lixo de uma lixeira?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Fechar bem o saco, retirar sem arrastar pela borda e colocar saco novo imediatamente."
+            },
+            {
+              "letra": "B",
+              "texto": "Arrastar o saco pela borda da lixeira para facilitar a retirada."
+            },
+            {
+              "letra": "C",
+              "texto": "Deixar a lixeira sem saco até o fim do serviço para economizar tempo."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "O arrasto contamina a borda. A lixeira \"nua\" suja e é percebida pelo cliente. O protocolo exige: fechar → tirar sem arrastar → saco novo imediato."
+        },
+        {
+          "pergunta": "O que caracteriza uma lixeira \"nua\" e por que é considerado um erro de finalização?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Lixeira com saco branco em vez de preto; gera contraste visual negativo."
+            },
+            {
+              "letra": "B",
+              "texto": "Lixeira posicionada fora do local original; altera o fluxo da casa."
+            },
+            {
+              "letra": "C",
+              "texto": "Lixeira sem saco novo após a troca; suja o recipiente e denuncia descuido nos detalhes."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "A lixeira nua exige que o cliente coloque o saco manualmente ou suje o recipiente, anulando a percepção de serviço completo."
+        },
+        {
+          "pergunta": "Como a profissional deve lidar com o sistema de separação de lixo da casa do cliente?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Implementar o padrão universal de reciclagem, reorganizando as lixeiras."
+            },
+            {
+              "letra": "B",
+              "texto": "Respeitar rigorosamente o sistema de descarte e separação que a família já utiliza."
+            },
+            {
+              "letra": "C",
+              "texto": "Misturar tudo em um único saco para facilitar a coleta urbana."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "O escopo da limpeza não inclui reengenharia de hábitos domésticos. A casa manda no seu sistema de descarte."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Ao finalizar a limpeza de um banheiro, o saco de lixo rompe e derrama resíduos úmidos no piso recém-limpo. Aplique o protocolo: contenha o derramamento, recolha com pano dedicado (não o mesmo do piso), higienize a lixeira, coloque saco novo, e refaça apenas a área afetada do piso — sem retrabalho no cômodo inteiro.\n\n---",
+        "pergunta": "Qual é o protocolo correto para esta situação de resíduos?",
+        "opcoes": [
+          {
+            "texto": "Contenhar o derramamento com um pano dedicado (não o do piso), recolher, higienizar a lixeira, colocar saco novo imediatamente e refazer apenas a área afetada do piso.",
+            "consequencia": "Protocolo sanitário completo: pano dedicado evita espalhar contaminação, a lixeira não fica “nua” e o retrabalho é cirúrgico — só a área afetada, não o cômodo inteiro. Saco fechado antes de tirar, sempre.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Limpar o derramamento com o mesmo pano do piso e refazer o banheiro inteiro por segurança.",
+            "consequencia": "O mesmo pano espalha contaminação (resíduo úmido + chão). E refazer o cômodo inteiro é retrabalho puro — minutos da agenda queimados por falta de método de contenção.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Retirar o saco rompido sem fechar, arrastando pela borda, e deixar a lixeira sem saco para “não tocar de novo”.",
+            "consequencia": "O arrasto contamina a borda da lixeira e a lixeira “nua” é percebida imediatamente pela cliente — a regra é saco novo imediato, sem exceção.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "4.6",
+      "modulo": 4,
+      "titulo": "Protocolo de Check-out",
+      "objetivos": [
+        "Conduzir a inspeção final invertendo o olhar visual",
+        "aplicar o teste de reflexo e a lanterna",
+        "resolver achados imediatamente"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "A inspeção que protege a sua reputação."
+        },
+        {
+          "t": "p",
+          "html": "O check-out são os <strong>últimos 10 minutos</strong> de todo serviço, dedicados a conferir a casa antes de entregá-la. É a etapa que separa o profissional do amador: o amador entrega e torce para não ter esquecido nada; a visionária entrega <strong>sabendo</strong> que não esqueceu — porque conferiu."
+        },
+        {
+          "t": "p",
+          "html": "O custo desses 10 minutos é minúsculo. O ganho é enorme: sem retrabalho no dia seguinte, sem \"esqueci o trilho da janela\", sem a mancha que o cliente descobriu e você não."
+        },
+        {
+          "t": "h",
+          "html": "O olhar de baixo para cima (a inversão da Ordem de Ouro):"
+        },
+        {
+          "t": "p",
+          "html": "A inspeção <strong>inverte</strong> a Ordem de Ouro — porque agora você procura o que teria \"caído\" ou sido esquecido. Por cômodo:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Comece pelo chão:</strong> cabelos, migalhas, pontinhos, marcas nos cantos. O chão é onde tudo desce e onde o olho do cliente cai primeiro. Verifique também cantos de paredes e bordas de rodapés.",
+            "<strong>Suba o olhar em camadas:</strong> rodapés → mobília → bancadas → molduras de porta → superfícies altas e topo de móveis.",
+            "<strong>Cantos e superfícies altas são prioridade</strong> — são os dois lugares mais esquecidos de qualquer limpeza.",
+            "<strong>Pontos escuros com a lanterna:</strong> atrás e embaixo de móveis, fundo das portas, embaixo do armário."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "O teste do reflexo:"
+        },
+        {
+          "t": "p",
+          "html": "Para superfícies brilhantes (inox, vidro, bancada polida, pisos): posicione-se de ângulo e observe como a luz bate na superfície. Marcas, rastros e resíduo aparecem no reflexo mesmo quando a olhada frontal não mostra nada. Se o reflexo mostra marca, <strong>volte ao PUS naquele ponto na hora.</strong>"
+        },
+        {
+          "t": "h",
+          "html": "Resolver na hora — e entregar:"
+        },
+        {
+          "t": "p",
+          "html": "Cada \"achado\" do check-out é resolvido <strong>imediatamente</strong> — não anotado para depois. Quando o cômodo passa, ele está pronto para sempre. Terminada a inspeção, faça o Toque de Mestre (aula 5.4) e só então aviste o cliente."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Check-out",
+          "definicao": "A inspeção de 10 minutos antes de entregar. Você olha a casa com os olhos do cliente — de baixo para cima."
+        },
+        {
+          "termo": "Teste do reflexo",
+          "definicao": "Olhar a superfície de ângulo, contra a luz. Marcas e rastros aparecem no reflexo. Achou? PUS na hora."
+        },
+        {
+          "termo": "Lanterna de inspeção",
+          "definicao": "A lanterna pequena do kit de detalhamento. Revela sujeira em pontos escuros que a luz da casa esconde."
+        },
+        {
+          "termo": "Achado",
+          "definicao": "Qualquer ponto que a inspeção revela: marca, poeira, rastro. Regra: achado resolvido imediatamente."
+        }
+      ],
+      "frasesChave": [
+        "Achado resolvido imediatamente.",
+        "O chão primeiro — é onde o olho do cliente cai.",
+        "Cantos e superfícies altas: os dois pontos mais esquecidos.",
+        "O reflexo revela o que a olhada frontal esconde."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Após o próximo serviço, execute o check-out completo com cronômetro (10 minutos). Use a lanterna em pelo menos 3 pontos escuros. Faça o teste do reflexo em todas as superfícies brilhantes. Anote quantos \"achados\" encontrou e corrija cada um. Na próxima visita, compare: quantos achados a menos?"
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Check-out",
+          "verso": "A inspeção de 10 minutos antes de entregar. Você olha a casa com os olhos do cliente — de baixo para cima."
+        },
+        {
+          "frente": "Teste do reflexo",
+          "verso": "Olhar a superfície de ângulo, contra a luz. Marcas e rastros aparecem no reflexo. Achou? PUS na hora."
+        },
+        {
+          "frente": "Lanterna de inspeção",
+          "verso": "A lanterna pequena do kit de detalhamento. Revela sujeira em pontos escuros que a luz da casa esconde."
+        },
+        {
+          "frente": "Achado",
+          "verso": "Qualquer ponto que a inspeção revela: marca, poeira, rastro. Regra: achado resolvido imediatamente."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Achado resolvido imediatamente."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual é a direção do olhar na inspeção de check-out?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "De cima para baixo, seguindo a Ordem de Ouro."
+            },
+            {
+              "letra": "B",
+              "texto": "Do centro do cômodo para as bordas, em espiral."
+            },
+            {
+              "letra": "C",
+              "texto": "De baixo para cima: chão primeiro, subindo em camadas até as superfícies altas."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "O check-out INVERTE a Ordem de Ouro. Você procura o que \"caiu\" ou foi esquecido — e o chão é onde tudo desce e onde o olho do cliente cai primeiro. A opção (A) é a direção da execução, não da inspeção."
+        },
+        {
+          "pergunta": "Qual a função do \"teste do reflexo\" durante o check-out?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Revelar marcas, rastros e resíduos em superfícies brilhantes que a visão frontal não capta."
+            },
+            {
+              "letra": "B",
+              "texto": "Verificar se a iluminação do cômodo está adequada para a cliente."
+            },
+            {
+              "letra": "C",
+              "texto": "Inspecionar a integridade de espelhos e vidros contra trincas."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "O ângulo de incidência da luz expõe falhas no PUS (pano saturado ou excesso de produto) que exigem correção imediata."
+        },
+        {
+          "pergunta": "Qual a regra de ação para qualquer \"achado\" (ponto de sujeira ou falha) identificado no check-out?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Anotar no caderninho para corrigir na próxima visita de manutenção."
+            },
+            {
+              "letra": "B",
+              "texto": "Resolver imediatamente na hora, antes de entregar o cômodo."
+            },
+            {
+              "letra": "C",
+              "texto": "Informar à cliente que o ponto foi notado, mas o tempo acabou."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "O check-out é a garantia de qualidade. Achados não são feedbacks futuros, são retrabalhos que devem ser sanados antes da saída."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Durante o check-out com a lanterna, você nota que o rejunte do box ficou com uma sombra escura que não saiu com o produto aplicado. Analise: é incrustação ativa (sai com mais uma rodada) ou mancha permanente (alteração do material)? Defina a ação correta e a comunicação exata para a cliente, aplicando a honestidade técnica.\n\n---",
+        "pergunta": "É incrustação ou mancha permanente? Qual ação e qual comunicação?",
+        "opcoes": [
+          {
+            "texto": "Testar em canto discreto com mais uma rodada: se clarear, é incrustação — repetir rodadas curtas; se não, é mancha do material e você comunica com honestidade: “Melhorei bastante o aspecto, mas essa sombra é do próprio rejunte”.",
+            "consequencia": "Diagnóstico honesto na prática: teste em canto discreto separa incrustação (ativa, sai com repetição) de mancha (permanente, alteração do material). A expectativa alinhada protege a percepção de valor do serviço.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Repetir rodadas de produto forte sem comunicar nada à cliente.",
+            "consequencia": "Tempo perdido se for mancha permanente (não sai com nada) e expectativa quebrada quando a cliente descobrir que a sombra continua. Sem diagnóstico, você não sabe o que prometer — nem o que cobrar.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Prometer que sai 100% com um produto mais forte, para não perder pontos.",
+            "consequencia": "Promessa impossível: quando a sombra continuar, a cliente vai lembrar exatamente de quem prometeu. Falsa expectativa destrói em um minuto a confiança de horas de serviço.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "4.7",
+      "modulo": 4,
+      "titulo": "A Técnica da Cesta (Gestão de Objetos e Superfícies)",
+      "objetivos": [
+        "Executar a limpeza de superfícies complexas com objetos frágeis em tempo mínimo",
+        "aplicar as regras de segurança da cesta",
+        "respeitar o limite entre higienização e organização"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "O problema: limpar \"em volta\" é devagar e incompleto."
+        },
+        {
+          "t": "p",
+          "html": "Bancadas, prateleiras e mesas cheias de objetos decorativos são o pesadelo de produtividade. O jeito comum — limpar em volta de cada objeto, deslizando o pano entre um e outro — tem dois defeitos:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>É lento:</strong> você trabalha em zigue-zague entre dez objetos.",
+            "<strong>É incompleto:</strong> a área debaixo de cada objeto nunca é limpa — e é ali que acumula a poeira que o cliente descobre quando move a coisa."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "A Técnica da Cesta substitui esse método por um fluxo rápido e completo."
+        },
+        {
+          "t": "h",
+          "html": "O passo a passo da cesta (7 passos):"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Passo",
+            "Ação",
+            "Detalhe crítico"
+          ],
+          "rows": [
+            [
+              "1",
+              "Escolha um <strong>recipiente limpo</strong>",
+              "Cesta plástica limpa da sua estação, ou balde seco da casa. Nunca algo sujo ou úmido."
+            ],
+            [
+              "2",
+              "<strong>Registre o arranjo</strong>",
+              "Foto rápida (com permissão) ou memória visual consciente: onde cada coisa estava."
+            ],
+            [
+              "3",
+              "<strong>Retire os objetos em uma única passada</strong>",
+              "Pesados no fundo, leves por cima. Frágeis separados, sem contato entre eles."
+            ],
+            [
+              "4",
+              "<strong>Limpe a superfície livre de uma vez</strong>",
+              "PUS completo: aplicou, removeu em S, acabou. Uma superfície cheia que levaria 10 min \"em volta\" leva 1 min vazia."
+            ],
+            [
+              "5",
+              "<strong>Higienize os objetos rapidamente</strong>",
+              "Pano na base e faces dos itens. É na base que acumula a poeira que denuncia o serviço."
+            ],
+            [
+              "6",
+              "<strong>Devolva cada objeto ao seu lugar, alinhado</strong>",
+              "Use a foto ou memória. Mesmo posicionamento. <strong>Nunca reorganize por conta própria.</strong>"
+            ],
+            [
+              "7",
+              "<strong>Confira o conjunto</strong>",
+              "Um passo atrás: tudo no lugar, superfície brilhando."
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "html": "As regras de segurança da cesta:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>Objetos frágeis ou valiosos informados pelo cliente NÃO se movem.</strong> Comunique que essa peça ficará como está. Nunca arrisque peça de valor por conta própria.",
+            "<strong>Nunca empilhe frágeis</strong> na cesta e <strong>nunca arraste</strong> objetos pela superfície — sempre levantar e apoiar.",
+            "<strong>Não reorganize por conta própria.</strong> Devolver ao lugar de origem é diferente de reorganizar os pertences do cliente. Organização pessoal não é papel da limpeza — é escopo (aula 1.7)."
+          ]
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Técnica da Cesta",
+          "definicao": "O fluxo de esvaziar a superfície, limpar de uma vez e devolver tudo no lugar. Transforma 10 minutos de zigue-zague em 1 minuto de PUS."
+        },
+        {
+          "termo": "Registro do arranjo",
+          "definicao": "A foto ou memória visual de como os objetos estavam antes de você mover. É a sua \"garantia\" de devolver tudo certo."
+        },
+        {
+          "termo": "Organização visual",
+          "definicao": "Devolver os objetos alinhados, no lugar de origem. NÃO é reorganizar, agrupar ou mudar de posição."
+        },
+        {
+          "termo": "Objeto frágil informado",
+          "definicao": "Peça que o cliente avisou na entrevista: \"cuidado com aquele vaso\". Não se move. Ponto."
+        }
+      ],
+      "frasesChave": [
+        "Devolver exatamente como estava: alinhado e no lugar de origem — nunca reorganizar por conta própria.",
+        "Uma superfície cheia que levaria 10 minutos em volta leva 1 minuto vazia.",
+        "Pesados no fundo, frágeis nunca empilhados, nada arrastado.",
+        "Objeto frágil informado não se move. Comunique e respeite."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Pegue uma estante ou bancada com 10 objetos decorativos. Aplique a Técnica da Cesta cronometrando o processo completo. Valide: a disposição final é idêntica à original? Quanto tempo levou? Compare com o tempo que levaria limpando \"em volta\" de cada objeto."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Técnica da Cesta",
+          "verso": "O fluxo de esvaziar a superfície, limpar de uma vez e devolver tudo no lugar. Transforma 10 minutos de zigue-zague em 1 minuto de PUS."
+        },
+        {
+          "frente": "Registro do arranjo",
+          "verso": "A foto ou memória visual de como os objetos estavam antes de você mover. É a sua \"garantia\" de devolver tudo certo."
+        },
+        {
+          "frente": "Organização visual",
+          "verso": "Devolver os objetos alinhados, no lugar de origem. NÃO é reorganizar, agrupar ou mudar de posição."
+        },
+        {
+          "frente": "Objeto frágil informado",
+          "verso": "Peça que o cliente avisou na entrevista: \"cuidado com aquele vaso\". Não se move. Ponto."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Devolver exatamente como estava: alinhado e no lugar de origem — nunca reorganizar por conta própria."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Na Técnica da Cesta, por que é proibido \"reorganizar\" os objetos de forma mais estética ao devolvê-los?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Porque toma muito tempo e atrasa o serviço."
+            },
+            {
+              "letra": "B",
+              "texto": "Porque a cesta não comporta objetos organizados de forma diferente."
+            },
+            {
+              "letra": "C",
+              "texto": "Porque ultrapassa o escopo de higienização e invade a organização pessoal do cliente."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "O escopo da profissional é higienização de superfícies, não organização pessoal. Mudar o layout gera desconforto, quebra de confiança e invade o espaço privado do cliente. A opção (A) é secundária. A opção (B) não faz sentido operacional."
+        },
+        {
+          "pergunta": "Qual o passo crítico de segurança antes de mover objetos de uma estante na Técnica da Cesta?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Cobrir os objetos com um pano seco para evitar poeira."
+            },
+            {
+              "letra": "B",
+              "texto": "Registrar o arranjo original (foto ou memória visual consciente) para devolução exata."
+            },
+            {
+              "letra": "C",
+              "texto": "Aplicar lustra-móveis na base dos objetos antes de movê-los."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "O registro garante que a \"organização visual\" (devolução ao estado original) seja fiel, evitando reclamações sobre itens \"fora do lugar\"."
+        },
+        {
+          "pergunta": "Como proceder com um objeto frágil ou de alto valor que o cliente alertou na entrevista inicial?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Não mover sob nenhuma hipótese; limpar ao redor e comunicar a limitação."
+            },
+            {
+              "letra": "B",
+              "texto": "Mover com extrema cautela, segurando com as duas mãos enluvadas."
+            },
+            {
+              "letra": "C",
+              "texto": "Envolver em plástico bolha antes de colocar na cesta."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "A regra de segurança é absoluta: objeto frágil informado não se move. O risco de quebra e responsabilidade civil supera o benefício da limpeza da base. ---"
+        }
+      ],
+      "simulacao": {
+        "cenario": "Durante a Técnica da Cesta numa estante, você identifica um objeto de porcelana fina que o cliente NÃO mencionou na entrevista. Ele parece valioso. Você já retirou 8 dos 10 objetos. Decida: move ou não? Se não mover, como limpa a área ao redor sem deixar marca? Se mover, quais precauções toma? Justifique com base nas regras de segurança.\n\n---",
+        "pergunta": "Você move ou não move a porcelana fina? Como executa?",
+        "opcoes": [
+          {
+            "texto": "Objeto frágil não mencionado não se move: limpar a superfície fixo no lugar, com pano pouco úmido e cuidado nas bordas, e comunicar à cliente ao final da tarefa.",
+            "consequencia": "Regra de segurança aplicada: objeto frágil informado (ou percebido) fica fixo. A área ao redor é limpa com técnica — e a cliente percebe o respeito ao privado. Zero risco de quebra.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Mover com duas mãos e devolver “aproximadamente” no lugar, alinhando de forma mais bonita.",
+            "consequencia": "Violação dupla: frágil foi movido sem autorização e o arranjo final não é o original. Devolver diferente do registro invade a organização pessoal do cliente e gera desconforto.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Mover com uma mão rapidamente, porque “é só mudar de canto”.",
+            "consequencia": "Porcelana fina em uma mão é risco de quebra — e quebra leva ao protocolo de 4 passos com comunicação imediata. Pesados no fundo, frágeis nunca empilhados, nada arrastado.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    }
+  ]
+}

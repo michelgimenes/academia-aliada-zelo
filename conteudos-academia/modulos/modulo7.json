@@ -1,0 +1,1897 @@
+{
+  "id": 7,
+  "titulo": "Business: Transformando Limpeza em Negócio",
+  "resumo": "Preço, extras, fidelização, financeiro e formalização MEI",
+  "icone": "cifrao",
+  "fonte": "Limpeza Visionária v1.0, Módulo 7 (Aulas 7.1 a 7.8) + Apêndice A.",
+  "topicos": [
+    {
+      "id": "7.1",
+      "modulo": 7,
+      "titulo": "Precificação Estratégica",
+      "objetivos": [
+        "Calcular o preço mínimo baseado em custos reais e hora de trabalho",
+        "diferenciar faturamento de lucro",
+        "aplicar a precificação por esforço (manutenção, pesada, extras)",
+        "comunicar o preço com segurança"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "A confusão que faz o dinheiro \"sumir\": faturamento ≠ lucro."
+        },
+        {
+          "t": "p",
+          "html": "A profissional que cobra R$ 180 por um serviço e volta para casa pensando \"ganhei R$ 180\" está cometendo o erro financeiro mais caro da profissão. Porque daqueles R$ 180, saem custos que ela pagou do próprio bolso sem perceber:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Item",
+            "Valor"
+          ],
+          "rows": [
+            [
+              "Valor do serviço (faturamento)",
+              "R$ 180"
+            ],
+            [
+              "– Deslocamento (ônibus/combustível, ida e volta)",
+              "– R$ 14"
+            ],
+            [
+              "– Alimentação do dia",
+              "– R$ 12"
+            ],
+            [
+              "– Insumos usados (produtos, sacos, panos amortizados)",
+              "– R$ 10"
+            ],
+            [
+              "= <strong>Lucro real deste serviço</strong>",
+              "<strong>R$ 144</strong>"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "\"Ganhei R$ 180\" e \"ganhei R$ 144\" são números diferentes. E quando você soma um mês inteiro de serviços sem essa conta, a diferença acumulada é o motivo de o dinheiro \"sumir\" no fim do mês. A profissional que não desconta custos está, literalmente, pagando para trabalhar."
+        },
+        {
+          "t": "h",
+          "html": "As quatro linhas de custo de todo serviço:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Deslocamento:</strong> o custo de ir e voltar (passagem de ônibus, combustível, aplicativo). Calcule por serviço — é um custo que pertence àquele cliente, não ao seu bolso."
+          ]
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Alimentação:</strong> a marmita e os lanches do dia (aula 6.7) fazem parte do custo de operar. Você come porque trabalha — é custo operacional."
+          ]
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Insumos:</strong> os produtos e materiais que você consumiu. Como calcular: o que você gasta de insumos no mês ÷ número de serviços do mês = custo médio por serviço. Exemplo: R$ 80 de insumos no mês ÷ 8 serviços = R$ 10 por serviço."
+          ]
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>O seu tempo (a hora que você vale):</strong> quanto você precisa ganhar por mês para viver? Divida pelas horas de trabalho disponíveis. Exemplo: preciso de R$ 3.000/mês e trabalho 120 horas/mês → minha hora vale R$ 25. Esse é o valor mínimo da sua hora."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "A fórmula do preço mínimo:"
+        },
+        {
+          "t": "quote",
+          "html": "<strong>Preço mínimo = Deslocamento + Alimentação + Insumos + (Horas × Valor da Hora)</strong>"
+        },
+        {
+          "t": "p",
+          "html": "Abaixo disso, não se aceita — por pior que esteja o mês. Cobrar abaixo do preço mínimo é pagar para trabalhar. E a profissional que paga para trabalhar não sustenta carreira."
+        },
+        {
+          "t": "h",
+          "html": "Precificação por esforço: nem toda hora vale igual."
+        },
+        {
+          "t": "p",
+          "html": "A mesma casa de 4 horas pode ter valores diferentes dependendo do estado:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Tipo de serviço",
+            "O que é",
+            "Preço"
+          ],
+          "rows": [
+            [
+              "<strong>Limpeza de manutenção</strong>",
+              "Casa já no padrão, visita regular",
+              "Preço base — rápida e leve"
+            ],
+            [
+              "<strong>Limpeza pesada</strong>",
+              "Primeira visita ou incrustação acumulada",
+              "Mais caro — mais produto, mais tempo de ação, mais esforço físico"
+            ],
+            [
+              "<strong>Extras</strong> (geladeira, armários, vidros internos, forno)",
+              "Serviços complementares",
+              "Cobrados à parte, com preço e tempo próprios"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "O diagnóstico da aula 6.1 sustenta essa conversa: \"Essa cozinha tem gordura de meses — vai levar mais tempo e mais produto. Por isso o valor é X.\" O cliente entende quando você explica o porquê."
+        },
+        {
+          "t": "h",
+          "html": "A postura na hora de falar o preço:"
+        },
+        {
+          "t": "p",
+          "html": "Segurança, sem desculpas. \"Fica R$ X para essa casa, incluindo tudo.\" Dito com firmeza, sem \"só\", sem \"desculpa o preço\", sem hesitação. Quem hesita convida o cliente a negociar o que não se negocia: o seu sustento."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Faturamento",
+          "definicao": "O valor total que entra. NÃO é o que você ganha — é o que entra antes de descontar custos."
+        },
+        {
+          "termo": "Lucro real",
+          "definicao": "O que sobra depois de descontar deslocamento, alimentação e insumos. É o dinheiro que realmente vai para o seu bolso."
+        },
+        {
+          "termo": "Preço mínimo",
+          "definicao": "O valor abaixo do qual você não aceita. Cobrir custos + pagar a sua hora. Abaixo disso = pagar para trabalhar."
+        },
+        {
+          "termo": "Precificação por esforço",
+          "definicao": "Cobrar pelo trabalho entregue, não só pelas horas. Manutenção é mais leve que pesada. Extras têm preço próprio."
+        },
+        {
+          "termo": "Valor da hora",
+          "definicao": "Quanto você precisa ganhar por hora para atingir sua meta mensal. Renda desejada ÷ horas disponíveis."
+        },
+        {
+          "termo": "Insumos",
+          "definicao": "Produtos e materiais consumidos no serviço. Uma das quatro linhas de custo."
+        }
+      ],
+      "frasesChave": [
+        "Faturamento não é lucro: descontar deslocamento, alimentação e insumos antes de comemorar.",
+        "Abaixo do preço mínimo, não se aceita — por pior que esteja o mês.",
+        "Fica R$ X para essa casa, incluindo tudo.",
+        "Cobrar pelo esforço entregue, não só pelas horas."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Utilize a Ferramenta de Precificação Automática (Apêndice A). Insira seus dados reais: custo de transporte para o próximo serviço, alimentação do dia, insumos médios por serviço, e o valor da sua hora (meta mensal ÷ horas disponíveis). Calcule o preço mínimo. Compare com o que você cobra hoje. Se o seu preço atual está abaixo do mínimo, defina o novo valor e prepare a comunicação para o cliente."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Faturamento",
+          "verso": "O valor total que entra. NÃO é o que você ganha — é o que entra antes de descontar custos."
+        },
+        {
+          "frente": "Lucro real",
+          "verso": "O que sobra depois de descontar deslocamento, alimentação e insumos. É o dinheiro que realmente vai para o seu bolso."
+        },
+        {
+          "frente": "Preço mínimo",
+          "verso": "O valor abaixo do qual você não aceita. Cobrir custos + pagar a sua hora. Abaixo disso = pagar para trabalhar."
+        },
+        {
+          "frente": "Precificação por esforço",
+          "verso": "Cobrar pelo trabalho entregue, não só pelas horas. Manutenção é mais leve que pesada. Extras têm preço próprio."
+        },
+        {
+          "frente": "Valor da hora",
+          "verso": "Quanto você precisa ganhar por hora para atingir sua meta mensal. Renda desejada ÷ horas disponíveis."
+        },
+        {
+          "frente": "Insumos",
+          "verso": "Produtos e materiais consumidos no serviço. Uma das quatro linhas de custo."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Faturamento não é lucro: descontar deslocamento, alimentação e insumos antes de comemorar."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Por que oferecer um serviço extra como \"cortesia\" prejudica o negócio?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Porque cria uma expectativa permanente no cliente, desvalorizando o serviço futuro e ensinando você a trabalhar de graça."
+            },
+            {
+              "letra": "B",
+              "texto": "Porque gasta muito produto e aumenta o custo de insumos."
+            },
+            {
+              "letra": "C",
+              "texto": "Porque o cliente não gosta de receber favores e se sente em dívida."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "Cortesia recorrente ensina o cliente que o item não tem valor financeiro, tornando impossível cobrá-lo posteriormente. A opção (B) é secundária. A opção (C) inverte a psicologia: o cliente se acostuma, não se incomoda."
+        },
+        {
+          "pergunta": "Qual a diferença contábil fundamental entre \"faturamento\" e \"lucro real\" na precificação?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Não há diferença; todo dinheiro que entra é da profissional."
+            },
+            {
+              "letra": "B",
+              "texto": "O lucro real é o faturamento menos os custos invisíveis (deslocamento, alimentação, insumos)."
+            },
+            {
+              "letra": "C",
+              "texto": "O faturamento é o salário; o lucro é o imposto pago ao governo."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "Ignorar os custos operacionais cria a ilusão de ganho, levando à descapitalização e ao pagamento para trabalhar."
+        },
+        {
+          "pergunta": "Quais variáveis compõem a fórmula do \"Preço Mínimo\" inegociável de um serviço?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Deslocamento + Alimentação + Insumos + (Horas de execução × Valor da Hora)."
+            },
+            {
+              "letra": "B",
+              "texto": "Apenas o valor da hora de trabalho multiplicado pelo tempo."
+            },
+            {
+              "letra": "C",
+              "texto": "O preço cobrado pela concorrência menos 10% de desconto."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "O preço mínimo é o ponto de equilíbrio (break-even) que garante a sobrevivência do negócio e o sustento da profissional."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Após calcular seu preço mínimo, você percebe que precisa cobrar R$ 250 por um serviço que a cliente pagava R$ 150 para a profissional anterior. Monte o script de apresentação de preço justificando o valor pela metodologia (Ordem de Ouro, tempo de ação, check-out), ferramentas (microfibras, estação móvel, kit de detalhamento) e resultado entregue (brilho que dura, sem resíduo, acabamento de elite). Fale com segurança, sem hesitação.\n\n---",
+        "pergunta": "Como você comunica os R$ 250 — o dobro do valor anterior?",
+        "opcoes": [
+          {
+            "texto": "Script de valor com segurança: “Fica R$ 250 para essa casa, incluindo tudo. Trabalho com Ordem de Ouro, tempo de ação e check-out com teste de reflexo — o brilho dura mais e não volta a sujar em dois dias”. Sem pedir desculpa pelo preço.",
+            "consequencia": "Preço sustentado por método e resultado: a cliente compara esforço anterior com entrega nova (brilho que dura, acabamento de elite, sem resíduo). Abaixo do preço mínimo não se aceita — por pior que esteja o mês.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Cobrar R$ 200 “só nessa primeira vez” como forma de entrada, e depois subir.",
+            "consequencia": "O desconto inicial vira o preço de referência na cabeça da cliente: o reajuste soará como aumento injusto. Preço mínimo não se negocia por insegurança — se apresenta com valor.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Manter R$ 150 e compensar aceitando mais casas por semana.",
+            "consequencia": "Faturamento não é lucro: mais casas = mais deslocamento, insumos e desgaste, com margem ainda menor. Volume não conserta preço abaixo do custo real.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7.2",
+      "modulo": 7,
+      "titulo": "Estratégia de Upsell (Serviços Extras)",
+      "objetivos": [
+        "Identificar extras naturais durante a execução",
+        "aplicar a fórmula de oferta de 3 partes",
+        "respeitar o limite de 1-2 ofertas por visita",
+        "apresentar as três categorias de serviço na primeira conversa"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "O que é upsell — e por que o cliente agradece."
+        },
+        {
+          "t": "p",
+          "html": "Upsell é oferecer, além do serviço combinado, soluções complementares que o cliente percebe como valor — e paga com satisfação. Na limpeza, isso acontece de forma natural: enquanto você executa, você enxerga necessidades que o cliente também enxerga (a geladeira por fora engordurada, os armários com migalha, os vidros das janelas por dentro)."
+        },
+        {
+          "t": "p",
+          "html": "A diferença entre a profissional comum e a visionária: a comum limpa em volta dessas necessidades; a visionária transforma cada uma delas em serviço extra bem ofertado e bem cobrado."
+        },
+        {
+          "t": "h",
+          "html": "Os extras naturais por ambiente:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Ambiente",
+            "Extras mais comuns"
+          ],
+          "rows": [
+            [
+              "<strong>Cozinha</strong>",
+              "Higienização interna da geladeira, armários por dentro, forno, área da pia por dentro"
+            ],
+            [
+              "<strong>Banheiro</strong>",
+              "Desincrustação mais profunda do box e dos rejuntes"
+            ],
+            [
+              "<strong>Casa</strong>",
+              "Vidros internos das janelas, varanda e área externa"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>Os quatro extras campeões residenciais:</strong> geladeira, armários por dentro, vidros internos e forno. São os mais fáceis de ofertar porque o cliente já os \"vê\" — e já sabe que precisa."
+        },
+        {
+          "t": "p",
+          "html": "Cada extra tem tempo e preço próprios (regra da aula 1.7). Anote no caderninho os valores que você pratica para cada um."
+        },
+        {
+          "t": "h",
+          "html": "As três categorias que você vende (apresente na primeira conversa):"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Categoria",
+            "O que é",
+            "Preço"
+          ],
+          "rows": [
+            [
+              "<strong>Limpeza de Manutenção</strong>",
+              "Manter o padrão em visitas regulares",
+              "Preço base — rápida e leve"
+            ],
+            [
+              "<strong>Limpeza Pesada</strong>",
+              "Primeira visita ou sujidade acumulada",
+              "Mais longa, mais cara — cria o padrão"
+            ],
+            [
+              "<strong>Limpeza Pós-Obra Básica</strong>",
+              "Após reforma pequena — poeira fina assentada",
+              "Categoria e preço próprios"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "Quando o cliente entende as três categorias desde o início, as conversas de preço ficam objetivas — e a maioria escolhe começar pela pesada e migrar para a manutenção."
+        },
+        {
+          "t": "h",
+          "html": "A fórmula da oferta (3 partes):"
+        },
+        {
+          "t": "quote",
+          "html": "<strong>Perceber + Comentar com valor + Orçar</strong>"
+        },
+        {
+          "t": "p",
+          "html": "Exemplo: <em>\"Notei que a geladeira por fora está precisando de uma higienizada — fica impecável com o acabamento que uso. Consigo incluir hoje por R$ X, ou agendar na próxima visita. Quer?\"</em>"
+        },
+        {
+          "t": "h",
+          "html": "As três regras que não se quebram:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Máximo de 1-2 ofertas por visita.</strong> A profissional que \"vende o tempo todo\" vira vendedora; a que oferece com critério vira consultora de confiança."
+          ]
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Nunca brinde.</strong> Extras jamais como cortesia. O extra gratuito vira expectativa permanente, desvaloriza o serviço e ensina você a trabalhar de graça. A cortesia não constrói negócio — constrói prejuízo."
+          ]
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Registre os extras vendidos.</strong> Cada extra bem entregue tende a virar parte da rotina do cliente — é faturamento que se multiplica sozinho."
+          ]
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Upsell",
+          "definicao": "Oferecer serviço complementar de maior valor durante a execução. O cliente percebe como solução, não como \"empurrar\"."
+        },
+        {
+          "termo": "Fórmula da oferta",
+          "definicao": "Perceber + Comentar com valor + Orçar. Três partes, sempre nessa ordem."
+        },
+        {
+          "termo": "Extras campeões",
+          "definicao": "Geladeira, armários, vidros internos e forno. Os mais fáceis de ofertar porque o cliente já os vê."
+        },
+        {
+          "termo": "Brinde (proibido)",
+          "definicao": "Oferecer extra de graça. Destrói o valor, cria expectativa permanente e ensina a trabalhar de graça."
+        }
+      ],
+      "frasesChave": [
+        "Notei que a geladeira está precisando de uma higienizada... Consigo incluir hoje por R$ X, ou agendar na próxima. Quer?",
+        "Máximo de 1-2 ofertas por visita. Ofertar com critério é ser consultora — não vendedora.",
+        "Extras nunca como brinde. Cortesia destrói valor e cria expectativa permanente."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "No próximo serviço, identifique 2 extras naturais enquanto executa. Aplique a fórmula da oferta em voz alta (mesmo que não ofereça desta vez): Perceber + Comentar com valor + Orçar. Anote no caderninho os valores que você praticaria. Na próxima visita, ofereça de verdade."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Upsell",
+          "verso": "Oferecer serviço complementar de maior valor durante a execução. O cliente percebe como solução, não como \"empurrar\"."
+        },
+        {
+          "frente": "Fórmula da oferta",
+          "verso": "Perceber + Comentar com valor + Orçar. Três partes, sempre nessa ordem."
+        },
+        {
+          "frente": "Extras campeões",
+          "verso": "Geladeira, armários, vidros internos e forno. Os mais fáceis de ofertar porque o cliente já os vê."
+        },
+        {
+          "frente": "Brinde (proibido)",
+          "verso": "Oferecer extra de graça. Destrói o valor, cria expectativa permanente e ensina a trabalhar de graça."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Notei que a geladeira está precisando de uma higienizada... Consigo incluir hoje por R$ X, ou agendar na próxima. Quer?"
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual o limite de ofertas de extras por visita?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Ofertar todos os extras que enxergar, sem limite."
+            },
+            {
+              "letra": "B",
+              "texto": "Nenhuma oferta — o cliente deve pedir espontaneamente."
+            },
+            {
+              "letra": "C",
+              "texto": "Máximo de 1-2 ofertas por visita, com critério."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "A profissional que \"vende o tempo todo\" vira vendedora; a que oferece com critério vira consultora de confiança. A opção (A) satura o cliente. A opção (B) desperdiça oportunidades legítimas."
+        },
+        {
+          "pergunta": "Quais são os 3 passos da \"Fórmula da Oferta\" para serviços extras (upsell)?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Perceber a necessidade + Comentar com valor técnico + Orçar com opções."
+            },
+            {
+              "letra": "B",
+              "texto": "Insistir → Ameaçar não limpar → Dar desconto."
+            },
+            {
+              "letra": "C",
+              "texto": "Fazer de graça → Mostrar o resultado → Cobrar na próxima."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "A fórmula ancora o extra como uma solução técnica percebida, não como uma tentativa de extrair dinheiro do cliente."
+        },
+        {
+          "pergunta": "Por que a higienização interna de geladeira e forno são considerados \"extras campeões\"?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Porque são rápidos de fazer e não exigem produtos específicos."
+            },
+            {
+              "letra": "B",
+              "texto": "Porque fazem parte da limpeza de manutenção padrão."
+            },
+            {
+              "letra": "C",
+              "texto": "Porque são dores latentes que o cliente já vê, reconhece o valor e tem alta taxa de conversão."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "A oferta de itens óbvios e sujos encontra baixa resistência, pois o cliente já tem consciência da necessidade não atendida."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Durante uma limpeza de manutenção, você percebe que a geladeira por fora está engordurada, os armários da cozinha têm migalhas por dentro e os vidros das janelas estão com marcas. Aplique a regra de 1-2 ofertas: escolha os 2 extras mais relevantes, construa a oferta com a fórmula de 3 partes e registre os valores no caderninho. Justifique por que não ofertou o terceiro.\n\n---",
+        "pergunta": "Como você conduz a oferta de extras nesta visita?",
+        "opcoes": [
+          {
+            "texto": "Escolher os 2 extras mais relevantes (ex.: higienização interna dos armários + vidros) e aplicar a fórmula de 3 partes em um deles: “Notei que os armários estão precisando de uma higienizada... Consigo incluir hoje por R$ X, ou agendar na próxima. Quer?”",
+            "consequencia": "Fórmula aplicada: perceber + comentar com valor + orçar. Máximo de 1-2 ofertas por visita com critério — você é consultora de confiança, não vendedora. O registro no caderninho organiza o próximo passo.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Ofertar os três extras de uma vez, com uma lista de preços completa.",
+            "consequencia": "Saturação: três ofertas diluem cada uma e transformam a conversa em catálogo. O limite de 1-2 ofertas por visita existe para proteger a percepção de consultora.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Fazer a higienização da geladeira “de brinde”, para surpreender e fidelizar.",
+            "consequencia": "Brinde é proibido: cortesia recorrente cria expectativa permanente e destrói o valor do extra — na próxima visita, fazer cobrado soará como injustiça.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7.3",
+      "modulo": 7,
+      "titulo": "Fidelização de Clientes",
+      "objetivos": [
+        "Implementar o protocolo de pós-venda (mensagem de satisfação no dia seguinte)",
+        "executar o lembrete de confirmação 24h antes",
+        "aplicar mimos de custo zero (Toque de Mestre, memória de preferências, datas especiais)",
+        "garantir constância de padrão"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "Por que cliente fiel vale mais que cliente novo."
+        },
+        {
+          "t": "p",
+          "html": "Faça a conta do seu objetivo (R$ 3.000+ por mês): ele se alcança muito mais rápido com 8 clientes que recontratam toda semana do que caçando 32 clientes novos por mês. Cada cliente novo exige apresentação, negociação e confiança do zero. Cada cliente fiel exige continuar entregando o padrão que ele já ama."
+        },
+        {
+          "t": "p",
+          "html": "A fidelização é o mecanismo que transforma o seu trabalho em renda previsível: agenda cheia no início do mês, não no fim da caçada."
+        },
+        {
+          "t": "h",
+          "html": "O protocolo de pós-venda: a pesquisa de satisfação em uma mensagem."
+        },
+        {
+          "t": "p",
+          "html": "No dia seguinte ao primeiro serviço de um cliente novo, envie uma mensagem curta e genuína:"
+        },
+        {
+          "t": "p",
+          "html": "<em>\"Bom dia! Passando para saber: ficou tudo como você esperava? Tem alguma coisa que eu possa melhorar para a próxima?\"</em>"
+        },
+        {
+          "t": "p",
+          "html": "Por que funciona: o cliente se sente cuidado (pouquíssimos profissionais fazem isso), e você recebe o feedback enquanto o serviço está fresco — elogio reforça o padrão; crítica vira ajuste antes de virar perda de cliente."
+        },
+        {
+          "t": "p",
+          "html": "Se a resposta for elogio, feche o ciclo: <em>\"Fico muito feliz! Quer que eu já reserve esse mesmo horário para a próxima semana?\"</em>"
+        },
+        {
+          "t": "p",
+          "html": "Essa mensagem de follow-up é frequentemente o ponto exato em que o cliente avulso vira cliente recorrente."
+        },
+        {
+          "t": "h",
+          "html": "Lembretes de agendamento: o furo que se evita com uma mensagem."
+        },
+        {
+          "t": "p",
+          "html": "Cliente esquece agendamento — e o furo na agenda é renda que some. O protocolo: confirmar todo agendamento na véspera (24h de antecedência)."
+        },
+        {
+          "t": "p",
+          "html": "<em>\"Oi, [nome]! Confirmando nosso serviço amanhã às [hora]. Está tudo certo?\"</em>"
+        },
+        {
+          "t": "p",
+          "html": "Respondeu \"sim\"? Serviço firme. Não confirmou em algumas horas? Uma ligação rápida resolve. Esse hábito de cinco minutos por cliente protege a sua agenda inteira."
+        },
+        {
+          "t": "h",
+          "html": "Os pequenos mimos de finalização (custo zero, efeito alto):"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Mimos",
+            "O que é",
+            "Custo"
+          ],
+          "rows": [
+            [
+              "<strong>Toque de Mestre</strong>",
+              "Papel dobrado, toalhas alinhadas, perfume neutro (aula 5.4)",
+              "Zero"
+            ],
+            [
+              "<strong>Memória de preferências</strong>",
+              "No caderninho por cliente: \"produto sem cheiro no quarto do bebê\", \"aspirar antes das 10h porque o neném dorme\"",
+              "Zero"
+            ],
+            [
+              "<strong>Data especial</strong>",
+              "Mensagem de parabéns no aniversário do cliente",
+              "Zero"
+            ],
+            [
+              "<strong>Padrão que nunca cai</strong>",
+              "A décima visita tão boa quanto a primeira",
+              "Constância"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "O padrão que nunca cai é a verdadeira fidelização. O cliente fica fiel quando o serviço da décima visita é tão bom quanto o da primeira. É por isso que o checklist e o check-out (aulas 4.6 e 5.4) são também ferramentas de negócio."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Pós-venda",
+          "definicao": "A mensagem de satisfação no dia seguinte. Mostra cuidado, coleta feedback e abre a porta da recontratação."
+        },
+        {
+          "termo": "Lembrete de confirmação",
+          "definicao": "A mensagem 24h antes do serviço. Elimina furos de agenda causados por esquecimento do cliente."
+        },
+        {
+          "termo": "Memória de preferências",
+          "definicao": "O caderninho por cliente com detalhes: \"sem cheiro no quarto do bebê\", \"aspirar antes das 10h\". Atender a preferência faz o cliente dizer \"ela me conhece\"."
+        },
+        {
+          "termo": "Constância",
+          "definicao": "A décima visita tão boa quanto a primeira. É o que fideliza de verdade — não o mimo."
+        }
+      ],
+      "frasesChave": [
+        "Bom dia! Passando para saber: ficou tudo como você esperava?",
+        "Fico muito feliz! Quer que eu já reserve esse mesmo horário para a próxima semana?",
+        "Oi, [nome]! Confirmando nosso serviço amanhã às [hora]. Está tudo certo?",
+        "Cliente fiel vale mais que cliente novo: ele só exige padrão mantido."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Configure no seu celular um lembrete para enviar a mensagem de pós-venda no dia seguinte a cada serviço novo. Depois, crie o caderninho por cliente com espaço para preferências. Na próxima visita, registre pelo menos 2 preferências do cliente. Na visita seguinte, aplique-as sem que ele peça."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Pós-venda",
+          "verso": "A mensagem de satisfação no dia seguinte. Mostra cuidado, coleta feedback e abre a porta da recontratação."
+        },
+        {
+          "frente": "Lembrete de confirmação",
+          "verso": "A mensagem 24h antes do serviço. Elimina furos de agenda causados por esquecimento do cliente."
+        },
+        {
+          "frente": "Memória de preferências",
+          "verso": "O caderninho por cliente com detalhes: \"sem cheiro no quarto do bebê\", \"aspirar antes das 10h\". Atender a preferência faz o cliente dizer \"ela me conhece\"."
+        },
+        {
+          "frente": "Constância",
+          "verso": "A décima visita tão boa quanto a primeira. É o que fideliza de verdade — não o mimo."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Bom dia! Passando para saber: ficou tudo como você esperava?"
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual a função principal de enviar uma mensagem de confirmação 24 horas antes do serviço?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Mostrar educação excessiva e cordialidade."
+            },
+            {
+              "letra": "B",
+              "texto": "Eliminar cancelamentos por esquecimento, protegendo a renda do dia."
+            },
+            {
+              "letra": "C",
+              "texto": "Pedir adiantamento de pagamento antes do serviço."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "O texto define o lembrete como \"o assassino do cancelamento\". A maioria dos furos de agenda é esquecimento, não má-fé. A opção (A) é secundária. A opção (C) não é a função do lembrete."
+        },
+        {
+          "pergunta": "Qual o objetivo estratégico da mensagem de \"pós-venda\" enviada no dia seguinte ao primeiro serviço?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Coletar feedback fresco, demonstrar cuidado e abrir a porta para o agendamento recorrente."
+            },
+            {
+              "letra": "B",
+              "texto": "Solicar avaliação de 5 estrelas no Google Maps."
+            },
+            {
+              "letra": "C",
+              "texto": "Enviar o boleto de cobrança caso o cliente não tenha pago."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "O follow-up imediato captura a percepção de valor no pico da satisfação e converte clientes avulsos em agenda fixa."
+        },
+        {
+          "pergunta": "No contexto da fidelização, o que significa \"constância\" e por que supera os \"mimos\"?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Dar brindes caros em toda visita; gera obrigação moral no cliente."
+            },
+            {
+              "letra": "B",
+              "texto": "Chegar sempre 15 minutos mais cedo para tomar café com o cliente."
+            },
+            {
+              "letra": "C",
+              "texto": "Entregar a décima visita com o mesmo padrão técnico da primeira; gera confiança inquebrável."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "Mimos sem técnica são esquecidos. A previsibilidade da excelência técnica é o único motor real de retenção a longo prazo."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Você atingiu R$ 3.500 de faturamento no mês, mas percebe que não tem dinheiro para repor os produtos e pagar a passagem da próxima semana porque usou o caixa para despesas domésticas. Reestruture seu fluxo financeiro utilizando a regra dos 3 passos (receita na conta do negócio → custos pagos pelo negócio → pró-labore fixo) e defina seu pró-labore para o mês seguinte.\n\n---",
+        "pergunta": "Como você reorganiza o fluxo financeiro a partir de agora?",
+        "opcoes": [
+          {
+            "texto": "Regra dos 3 passos: toda receita entra na conta do negócio; os custos (insumos, transporte, alimentação) saem da conta do negócio; o pró-labore é um valor fixo definido e pago por último — separado da casa.",
+            "consequencia": "Fluxo blindado: os custos da próxima semana existem porque o dinheiro deles nunca foi misturado. Pró-labore fixo cria previsibilidade pessoal — e a reserva cobre imprevistos.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Guardar “o que sobrar” no fim do mês para os custos do negócio.",
+            "consequencia": "Nunca sobra: com o dinheiro misturado, o consumo da casa absorve tudo — e os custos do negócio voltam a sair do seu bolso (descapitalização).",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Parcelar os insumos no cartão e seguir com tudo na mesma conta, por praticidade.",
+            "consequencia": "Bola de neve: juros somados à mistura pessoal/negócio = pagar para trabalhar. A separação de contas é o primeiro passo, não o último.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7.4",
+      "modulo": 7,
+      "titulo": "Marketing para Profissionais",
+      "objetivos": [
+        "Capturar imagens de portfólio eticamente (antes/depois com permissão)",
+        "aplicar as 4 regras de fotografia",
+        "estruturar posts para Instagram e Status do WhatsApp",
+        "utilizar a indicação natural de clientes satisfeitos"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "O seu \"antes e depois\" é a melhor propaganda que existe."
+        },
+        {
+          "t": "p",
+          "html": "Você já sabe (aula 1.3) que a diferença do seu trabalho é visual — e o visual se mostra. O par de fotos \"antes e depois\" é a propaganda mais poderosa e mais barata que existe para a limpeza: ele prova o resultado em um segundo, sem texto, sem promessa."
+        },
+        {
+          "t": "p",
+          "html": "Com o celular que você já tem e as redes gratuitas que você já usa, você monta uma vitrine que trabalha por você todos os dias — sem pagar anúncio, sem site, sem agência."
+        },
+        {
+          "t": "h",
+          "html": "A técnica de fotografia para \"antes e depois\" (4 regras):"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Regra",
+            "O que fazer",
+            "Por quê"
+          ],
+          "rows": [
+            [
+              "<strong>1. Mesmo ângulo, mesmo enquadramento, mesma luz</strong>",
+              "A foto \"antes\" e a \"depois\" do mesmo ponto, na mesma distância, mesma luz",
+              "O contraste só convence quando a comparação é justa"
+            ],
+            [
+              "<strong>2. O \"antes\" mostra o problema de verdade</strong>",
+              "A gordura do fogão, o calcário do box, a poeira da bancada — sem exagerar e sem envergonhar o cliente",
+              "Honestidade vende mais que drama"
+            ],
+            [
+              "<strong>3. O \"depois\" mostra o brilho</strong>",
+              "Posicione-se no ângulo onde a luz reflete na superfície: o reflexo vende",
+              "O inox espelhado, o box transparente — o brilho é o argumento"
+            ],
+            [
+              "<strong>4. Enquadramento limpo</strong>",
+              "Sem itens pessoais da família, sem rostos, sem documentos no quadro",
+              "O \"personagem\" da foto é a superfície, nunca a vida privada do cliente"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>A regra de ouro da ética:</strong> permissão sempre. Pergunte ao cliente antes de fotografar qualquer coisa na casa dele. A maioria aceita com orgulho — e vira fonte de depoimentos."
+        },
+        {
+          "t": "h",
+          "html": "O que postar (Instagram e Status do WhatsApp):"
+        },
+        {
+          "t": "h",
+          "html": "Instagram (2 a 3 posts por semana é suficiente):"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Antes e depois com história curta: a foto + uma frase que conta a transformação.",
+            "Dica rápida da profissão: \"3 motivos do seu espelho embaçar no dia seguinte\" — dica útil mostra autoridade.",
+            "Depoimento de cliente (print da mensagem, com permissão): a prova social mais crível que existe."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Status do WhatsApp (o seu \"mural diário\"):"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "O resultado do dia (com permissão): um antes/depois de cada dia de trabalho.",
+            "Agenda aberta com honestidade: \"Abriu uma vaga na quinta-feira pela manhã — quem quiser, me chama!\"",
+            "Os toques de mestre: o papel dobrado em triângulo, as toalhas alinhadas."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "A constância vale mais que a perfeição:"
+        },
+        {
+          "t": "p",
+          "html": "Não espere a foto perfeita nem o post ideal. Três posts por semana durante três meses constroem mais clientes que um único post perfeito. E cada cliente satisfeito é também um canal de marketing vivo: quando o elogio vier, um convite natural: <em>\"Se alguma amiga precisar de limpeza, me indica — faço com todo carinho.\"</em>"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Marketing orgânico",
+          "definicao": "Atração gratuita via prova visual de resultados. Sem pagar anúncio. O antes/depois é a ferramenta principal."
+        },
+        {
+          "termo": "Antes/depois",
+          "definicao": "O par de fotos que prova o resultado em um segundo. A propaganda mais poderosa e gratuita da profissão."
+        },
+        {
+          "termo": "Prova social",
+          "definicao": "Depoimento de cliente satisfeito (print com permissão). É o que convence quem está em dúvida."
+        },
+        {
+          "termo": "Constância > perfeição",
+          "definicao": "Três posts por semana durante três meses valem mais que um post perfeito. O hábito constrói a vitrine."
+        }
+      ],
+      "frasesChave": [
+        "O reflexo vende: posicione-se no ângulo onde a luz bate na superfície.",
+        "Permissão sempre antes de fotografar — a ética é parte da técnica.",
+        "Constância batendo perfeição: três posts por semana durante três meses.",
+        "Se alguma amiga precisar de limpeza, me indica — faço com todo carinho."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "No próximo serviço, tire um par de fotos antes/depois seguindo as 4 regras: mesmo ângulo, antes mostrando o problema, depois mostrando o reflexo, enquadramento sem itens pessoais. Peça permissão ao cliente. Poste no Status do WhatsApp com uma frase curta. Repita por 2 semanas e observe se algum contato responde."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Marketing orgânico",
+          "verso": "Atração gratuita via prova visual de resultados. Sem pagar anúncio. O antes/depois é a ferramenta principal."
+        },
+        {
+          "frente": "Antes/depois",
+          "verso": "O par de fotos que prova o resultado em um segundo. A propaganda mais poderosa e gratuita da profissão."
+        },
+        {
+          "frente": "Prova social",
+          "verso": "Depoimento de cliente satisfeito (print com permissão). É o que convence quem está em dúvida."
+        },
+        {
+          "frente": "Constância > perfeição",
+          "verso": "Três posts por semana durante três meses valem mais que um post perfeito. O hábito constrói a vitrine."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "O reflexo vende: posicione-se no ângulo onde a luz bate na superfície."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual a regra mais importante antes de fotografar qualquer coisa na casa do cliente?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Usar o flash para garantir boa iluminação."
+            },
+            {
+              "letra": "B",
+              "texto": "Pedir permissão ao cliente antes de fotografar."
+            },
+            {
+              "letra": "C",
+              "texto": "Fotografar rapidamente para não atrapalhar o serviço."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "A ética é parte da técnica. A câmera dentro da casa de alguém é confiança. A opção (A) é técnica fotográfica, não ética. A opção (C) ignora o consentimento."
+        },
+        {
+          "pergunta": "Qual a regra de enquadramento nas fotos de portfólio \"antes e depois\"?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Incluir a cliente sorrindo ao lado da superfície limpa para provar autenticidade."
+            },
+            {
+              "letra": "B",
+              "texto": "Mostrar a bagunça geral da casa para valorizar o esforço da profissional."
+            },
+            {
+              "letra": "C",
+              "texto": "Focar exclusivamente na superfície, excluindo itens pessoais, rostos e documentos do quadro."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "O \"personagem\" da foto é a transformação técnica. Expor a privacidade do cliente é antiético e passível de processo."
+        },
+        {
+          "pergunta": "Por que a \"constância\" vale mais que a \"perfeição\" na estratégia de marketing orgânico?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Três posts regulares por semana constroem vitrine e confiança ao longo do tempo, superando um único post isolado."
+            },
+            {
+              "letra": "B",
+              "texto": "Algoritmos premiam volume de spam em detrimento de qualidade visual."
+            },
+            {
+              "letra": "C",
+              "texto": "Fotos imperfeitas geram mais engajamento por pena."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "A vitrine digital exige presença contínua para ser lembrada quando a necessidade do cliente surgir."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Uma cliente adorou o resultado e quer postar a foto do antes/depois no grupo de condomínio dela. Você não pediu permissão para usar a imagem em outros contextos. Defina: (a) se você pode usar a foto no seu Instagram (só com permissão explícita); (b) se a cliente pode compartilhar (ela pode, a casa é dela); (c) como pedir permissão para uso futuro de forma natural e cordial.\n\n---",
+        "pergunta": "Como você conduz o uso dessas imagens do antes/depois?",
+        "opcoes": [
+          {
+            "texto": "A cliente pode compartilhar à vontade (a casa é dela). Para você usar, pedir permissão explícita de forma natural: “Ficou lindo! Posso compartilhar esse resultado no meu Status, mostrando só o ambiente?” — e seguir as 4 regras de fotografia.",
+            "consequencia": "Ética é parte da técnica: permissão antes da câmera, enquadramento sem itens pessoais, antes mostrando o problema e depois mostrando o reflexo. Portfólio crescendo com confiança intacta.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Usar a foto no seu Instagram, já que a cliente vai postar no grupo do condomínio de qualquer forma.",
+            "consequencia": "“Ela vai postar” não é permissão para você. Sem consentimento explícito para o SEU canal, a publicação é invasão — e a confiança construída no serviço pode virar queixa.",
+            "avaliacao": "errada"
+          },
+          {
+            "texto": "Nem pedir permissão nem usar a foto, e deixar o marketing para “quando tiver tempo”.",
+            "consequencia": "Respeitosa, mas improdutiva: o antes/depois é o marketing orgânico mais barato e eficaz que existe. Pedir permissão leva 10 segundos — a constância (3 posts/semana) precisa de material.",
+            "avaliacao": "atencao"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7.5",
+      "modulo": 7,
+      "titulo": "Organização Financeira Básica",
+      "objetivos": [
+        "Separar contas pessoais e comerciais (fluxo de 3 passos)",
+        "definir e pagar o pró-labore",
+        "criar a reserva de materiais (10%)",
+        "manter o caderninho financeiro semanal (entrou/saiu/ficou)"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "O erro clássico que descapitaliza a profissional."
+        },
+        {
+          "t": "p",
+          "html": "O cenário mais comum na profissão informal: chega o pagamento, mistura com o dinheiro de casa, gasta tudo — e na semana seguinte falta dinheiro para a passagem, para o detergente, para repor o pano que rasgou. Aí a profissional paga para trabalhar: o serviço entra, mas os custos saem do próprio bolso."
+        },
+        {
+          "t": "p",
+          "html": "A solução é uma regra simples que separa dois mundos que nunca deveriam se misturar: o dinheiro do negócio e o dinheiro da sua vida."
+        },
+        {
+          "t": "h",
+          "html": "A separação de contas (o fluxo em 3 passos):"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Passo",
+            "Ação",
+            "Por quê"
+          ],
+          "rows": [
+            [
+              "<strong>1</strong>",
+              "Toda receita entra na conta do negócio",
+              "Esse dinheiro ainda \"não é seu\" — é da empresa que você é. Crie uma conta (ou carteira/pote) só do negócio."
+            ],
+            [
+              "<strong>2</strong>",
+              "Os custos saem da conta do negócio",
+              "Passagem, insumos, reposição: pagos pela conta do negócio. Já estão embutidos no preço (aula 7.1)."
+            ],
+            [
+              "<strong>3</strong>",
+              "O seu salário sai do negócio em valor fixo: o pró-labore",
+              "Defina um valor mensal realista. Pague-o depois de garantir os custos, em dia fixo, e viva com ele. O que sobrar fica na conta do negócio."
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>O efeito prático:</strong> quando o dinheiro pessoal e o do negócio se separam, os dois deixam de \"sumir\" — você passa a ver, em números, o que o negócio realmente gera."
+        },
+        {
+          "t": "h",
+          "html": "A reserva para materiais: a conta que evita o imprevisto."
+        },
+        {
+          "t": "p",
+          "html": "Ferramenta tem prazo de vida — panos envelhecem, borrifador quebra, produtos acabam. A regra: guarde uma fatia de cada serviço (por exemplo, 10%) como reserva de materiais. Quando o pano precisar ser trocado, o dinheiro já está lá, esperando. A reposição deixa de atacar o seu pró-labore e passa a ser uma linha previsível do negócio."
+        },
+        {
+          "t": "h",
+          "html": "O caderninho financeiro (cinco minutos por semana):"
+        },
+        {
+          "t": "p",
+          "html": "Nada de sistema contábil. Um caderno (ou nota no celular) com três colunas simples:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Entrou",
+            "Saiu",
+            "Ficou"
+          ],
+          "rows": [
+            [
+              "Receitas da semana",
+              "Custos pagos (passagem, insumos)",
+              "Saldo"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "Uma vez por semana, anote. Cinco minutos por semana te dão três superpoderes: você sabe quanto o negócio realmente gera, percebe na hora um custo subindo e chega ao fim do mês sem sustos."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Pró-labore",
+          "definicao": "O salário fixo que a dona da empresa se paga a si mesma, depois de garantidos os custos do negócio. É o \"seu salário\" — não é \"pegar o que sobra\"."
+        },
+        {
+          "termo": "Conta do negócio",
+          "definicao": "A conta (ou pote/carteira) separada onde entra toda receita e saem todos os custos. Não mistura com dinheiro pessoal."
+        },
+        {
+          "termo": "Reserva de materiais",
+          "definicao": "~10% de cada serviço guardada para reposição de ferramentas e produtos. O imprevisto vira rotina."
+        },
+        {
+          "termo": "Caderninho financeiro",
+          "definicao": "Entrou / Saiu / Ficou. Cinco minutos por semana. A clareza de quanto o negócio realmente gera."
+        },
+        {
+          "termo": "Descapitalização",
+          "definicao": "Quando você gasta o dinheiro do negócio em despesas pessoais e fica sem caixa para operar. O erro que faz a profissional \"pagar para trabalhar\"."
+        }
+      ],
+      "frasesChave": [
+        "Toda receita entra na conta do negócio... O seu salário sai do negócio em valor fixo.",
+        "Reserva de 10% por serviço: quando o pano precisar ser trocado, o dinheiro já está lá.",
+        "Cinco minutos por semana: entrou, saiu, ficou. Sem sustos no fim do mês.",
+        "Misturar o dinheiro pessoal com o do negócio é o caminho para pagar para trabalhar."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Abra hoje a \"conta do negócio\" (pode ser uma carteira separada, um envelope, uma conta digital gratuita). Transfira todo o dinheiro que você tem de serviços para lá. Defina seu pró-labore mensal (valor fixo). Separe 10% para reserva de materiais. Anote no caderninho: entrou / saiu / ficou. Repita toda sexta-feira."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Pró-labore",
+          "verso": "O salário fixo que a dona da empresa se paga a si mesma, depois de garantidos os custos do negócio. É o \"seu salário\" — não é \"pegar o que sobra\"."
+        },
+        {
+          "frente": "Conta do negócio",
+          "verso": "A conta (ou pote/carteira) separada onde entra toda receita e saem todos os custos. Não mistura com dinheiro pessoal."
+        },
+        {
+          "frente": "Reserva de materiais",
+          "verso": "~10% de cada serviço guardada para reposição de ferramentas e produtos. O imprevisto vira rotina."
+        },
+        {
+          "frente": "Caderninho financeiro",
+          "verso": "Entrou / Saiu / Ficou. Cinco minutos por semana. A clareza de quanto o negócio realmente gera."
+        },
+        {
+          "frente": "Descapitalização",
+          "verso": "Quando você gasta o dinheiro do negócio em despesas pessoais e fica sem caixa para operar. O erro que faz a profissional \"pagar para trabalhar\"."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Toda receita entra na conta do negócio... O seu salário sai do negócio em valor fixo."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual o primeiro passo do fluxo financeiro da profissional visionária?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Pagar as contas pessoais com o dinheiro do serviço."
+            },
+            {
+              "letra": "B",
+              "texto": "Separar o pró-labore antes de pagar qualquer custo."
+            },
+            {
+              "letra": "C",
+              "texto": "Toda receita entra na conta do negócio — sem exceção."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "O fluxo é: receita entra → custos saem → pró-labore sai por último. A opção (A) é o erro clássico (misturar). A opção (B) inverte a ordem: custos primeiro, pró-labore depois."
+        },
+        {
+          "pergunta": "O que é o \"pró-labore\" na gestão financeira da MEI autônoma?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "O salário fixo que a dona se paga, retirado apenas após a garantia dos custos do negócio."
+            },
+            {
+              "letra": "B",
+              "texto": "O faturamento bruto total do mês antes dos impostos."
+            },
+            {
+              "letra": "C",
+              "texto": "O lucro isento de impostos que pode ser gasto livremente."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "O pró-labore é a remuneração do trabalho; o que sobra na conta do negócio é o lucro/capital de giro da empresa."
+        },
+        {
+          "pergunta": "Qual a função da \"reserva de materiais\" (cerca de 10% por serviço)?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Pagar as férias e o 13º salário da profissional."
+            },
+            {
+              "letra": "B",
+              "texto": "Cobrir multas e impostos atrasados do MEI."
+            },
+            {
+              "letra": "C",
+              "texto": "Financiar a reposição de ferramentas e insumos sem atacar o pró-labore ou gerar dívidas."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "Ferramentas depreciam e acabam. A reserva transforma o imprevisto (pano rasgado, produto vazio) em rotina orçamentária."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Você atingiu R$ 3.500 de faturamento no mês, mas percebe que não tem dinheiro para repor os produtos e pagar a passagem da próxima semana porque usou o caixa para despesas domésticas. Reestruture seu fluxo financeiro utilizando a regra dos 3 passos e defina seu pró-labore para o mês seguinte. Calcule: se seus custos mensais são R$ 800 e você quer guardar 10% para reserva, quanto sobra para o pró-labore?\n\n---",
+        "pergunta": "Com R$ 3.500 de faturamento, R$ 800 de custos e reserva de 10%, qual é o seu fluxo?",
+        "opcoes": [
+          {
+            "texto": "Receita integral na conta do negócio → pagar custos (R$ 800) → separar reserva de materiais (R$ 350) → pró-labore fixo com o restante (R$ 2.350), pago em data fixa. Caderninho semanal: entrou, saiu, ficou.",
+            "consequencia": "Fluxo dos 3 passos com números fechados: 3.500 − 800 − 350 = R$ 2.350 de pró-labore. Cinco minutos por semana evitam o susto do fim do mês — e a reserva de materiais já está formada.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Tirar o pró-labore primeiro (R$ 2.700) e pagar os custos “do que sobrar” durante o mês.",
+            "consequencia": "Ordem invertida: insumos e transporte sem dinheiro comprometem os serviços da semana seguinte. Pró-labore é por último — custos primeiro, reserva antes do salário pessoal.",
+            "avaliacao": "errada"
+          },
+          {
+            "texto": "Manter tudo na mesma conta pessoal e anotar “de cabeça”, por praticidade.",
+            "consequencia": "Misturar dinheiro pessoal com o do negócio é o caminho para pagar para trabalhar. Sem o caderninho, o fim do mês é sempre surpresa — e a reserva nunca se forma.",
+            "avaliacao": "atencao"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7.6",
+      "modulo": 7,
+      "titulo": "Scripts de Atendimento",
+      "objetivos": [
+        "Utilizar os 4 scripts essenciais de WhatsApp (saudação, coleta, orçamento, agradecimento)",
+        "personalizar cada envio sem perder a estrutura",
+        "responder com velocidade e tom cordial"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "Por que usar scripts — e por que eles não te deixam \"robótica\"."
+        },
+        {
+          "t": "p",
+          "html": "O atendimento no WhatsApp concentra três problemas: demora (cada resposta demorada é um cliente que busca outra profissional), inconsistência (cada mensagem improvisada carrega um risco: preço errado, informação esquecida, tom mau) e desgaste (reescrever \"quase a mesma coisa\" dez vezes por semana cansa)."
+        },
+        {
+          "t": "p",
+          "html": "O script resolve os três: a resposta sai rápido, sempre igual no essencial e sempre com o tom profissional. E o script não te deixa robótica: é um modelo com espaços para personalizar (nome, datas, valores) — o esqueleto é fixo, a alma é sua."
+        },
+        {
+          "t": "h",
+          "html": "Os quatro scripts essenciais:"
+        },
+        {
+          "t": "p",
+          "html": "<strong>1. Script de saudação (quando o cliente chama):</strong> <em>\"Oi, [nome]! Tudo bem? Aqui é a [seu nome], de limpeza residencial profissional. Me conta o que você precisa que eu te ajudo!\"</em>"
+        },
+        {
+          "t": "p",
+          "html": "<strong>2. Script de coleta de informações (as 3 perguntas que bastam):</strong> <em>\"Para te passar um orçamento certinho, me responde três coisas?</em> <em>1 — Quantos cômodos tem a casa (e quantos banheiros)?</em> <em>2 — É limpeza de manutenção ou a primeira limpeza (mais completa)?</em> <em>3 — Qual dia e horário você prefere?\"</em>"
+        },
+        {
+          "t": "p",
+          "html": "<strong>3. Script de orçamento (com segurança):</strong> <em>\"Perfeito, obrigada! Para [2 quartos, sala, cozinha e banheiro], com limpeza de manutenção, o valor fica R$ X, incluindo tudo. O serviço dura cerca de [Y] horas. Quer que eu reserve o dia [data] para você?\"</em>"
+        },
+        {
+          "t": "p",
+          "html": "<strong>4. Script de agradecimento/pós-serviço:</strong> <em>\"Obrigada pela confiança, [nome]! Qualquer ajuste ou dúvida, me chama. E se puder me contar o que achou, me ajuda muito a melhorar cada vez mais. Até a próxima!\"</em>"
+        },
+        {
+          "t": "h",
+          "html": "As regras do atendimento profissional:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Velocidade é parte do serviço: responda o quanto antes.",
+            "Salve o contato com nome: \"Ana — Vila Mariana, 2 quartos\".",
+            "Adapte o nome e os dados em cada envio — script com \"[nome]\" enviado literalmente destrói o efeito profissional.",
+            "Tom cordial e claro: emoji com moderação se for seu estilo, frases curtas."
+          ]
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Script",
+          "definicao": "O modelo de mensagem com estrutura fixa e espaços para personalizar. O esqueleto é fixo, a alma é sua."
+        },
+        {
+          "termo": "Coleta de informações",
+          "definicao": "As 3 perguntas que bastam para orçar: tamanho, tipo de serviço, janela de tempo."
+        },
+        {
+          "termo": "Orçamento com segurança",
+          "definicao": "Valor + o que inclui + duração + pergunta de fechamento. Sem \"só\", sem \"desculpa o preço\"."
+        }
+      ],
+      "frasesChave": [
+        "Oi, [nome]! Tudo bem? Aqui é a [seu nome], de limpeza residencial profissional.",
+        "Para te passar um orçamento certinho, me responde três coisas?",
+        "O valor fica R$ X, incluindo tudo. O serviço dura cerca de [Y] horas. Quer que eu reserve o dia [data]?"
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Copie os 4 scripts para o seu celular (bloco de notas ou respostas rápidas do WhatsApp Business). Personalize com seu nome e dados. Na próxima mensagem de cliente, use o script de saudação + coleta. Cronometre: quanto tempo levou para responder? Compare com o tempo que levava improvisando."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Script",
+          "verso": "O modelo de mensagem com estrutura fixa e espaços para personalizar. O esqueleto é fixo, a alma é sua."
+        },
+        {
+          "frente": "Coleta de informações",
+          "verso": "As 3 perguntas que bastam para orçar: tamanho, tipo de serviço, janela de tempo."
+        },
+        {
+          "frente": "Orçamento com segurança",
+          "verso": "Valor + o que inclui + duração + pergunta de fechamento. Sem \"só\", sem \"desculpa o preço\"."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Oi, [nome]! Tudo bem? Aqui é a [seu nome], de limpeza residencial profissional."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Por que enviar o script com \"[nome]\" literalmente (sem personalizar) destrói o efeito profissional?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Porque o cliente se sente tratado como número, não como pessoa — e a personalização é o que diferencia o atendimento."
+            },
+            {
+              "letra": "B",
+              "texto": "Porque o cliente percebe que é mensagem automática e perde a confiança."
+            },
+            {
+              "letra": "C",
+              "texto": "Porque o WhatsApp bloqueia mensagens com colchetes."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "O script é modelo com espaços para personalizar. Enviar literalmente mostra desleixo. A opção (B) é parcialmente verdadeira, mas o problema principal é a impessoalidade. A opção (C) é falsa."
+        },
+        {
+          "pergunta": "Quais são as 3 variáveis essenciais que o \"Script de Coleta\" deve obter para gerar um orçamento preciso?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Idade do cliente, profissão e estado civil."
+            },
+            {
+              "letra": "B",
+              "texto": "Tamanho (cômodos), Tipo de serviço (manutenção/pesada) e Janela de tempo preferida."
+            },
+            {
+              "letra": "C",
+              "texto": "Cor das paredes, marca dos produtos e presença de crianças."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "Essas três variáveis ditam a complexidade, o esforço e a logística, permitindo o cálculo do preço mínimo e do tempo."
+        },
+        {
+          "pergunta": "Qual a estrutura do \"Script de Orçamento com Segurança\" que evita a desvalorização do serviço?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "\"Fica R$ X. Está caro? Posso fazer por menos.\""
+            },
+            {
+              "letra": "B",
+              "texto": "Enviar apenas o preço solto e esperar o cliente responder se aceita."
+            },
+            {
+              "letra": "C",
+              "texto": "Valor firme + o que inclui + duração estimada + pergunta de fechamento (Call to Action)."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "A estrutura ancora o valor, elimina objeções por escopo e guia o cliente para a decisão de agendamento, evitando o \"vou pensar\"."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Uma cliente manda mensagem às 22h pedindo orçamento urgente para o dia seguinte. Você está cansada e não quer responder agora. Aplique: a mensagem automática de ausência do WhatsApp Business (que você configurou na aula 7.7) responde sozinha. Na manhã seguinte, você usa o script de saudação + coleta. Responda em menos de 30 minutos. Construa a sequência completa.\n\n---",
+        "pergunta": "Como você trata essa mensagem urgente das 22h?",
+        "opcoes": [
+          {
+            "texto": "Mensagem automática de ausência responde na hora (“respondo amanhã às 8h”). Na manhã seguinte, script de saudação + coleta: “Para te passar um orçamento certinho, me responde três coisas?” — e orçamento com segurança em seguida.",
+            "consequencia": "Atendimento nunca fica mudo (a automação protege o primeiro contato), e o orçamento sai com dados reais: cômodos, estado, serviços. Velocidade + estrutura = cliente atendida e agenda protegida.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Responder às 22h mesmo cansada, com um preço “de cabeça” para não perder o cliente.",
+            "consequencia": "Orçamento sem coleta vira retrabalho: sem perguntar cômodos, estado e serviços, o preço sai errado — barato demais ou impossível de cumprir. Velocidade não substitui o script de coleta.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Não responder agora nem configurar mensagem automática — responder “quando der”.",
+            "consequencia": "Silêncio mata atendimento: às 23h a cliente já está com outra profissional. As respostas automáticas existem exatamente para você descansar sem perder cliente.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7.7",
+      "modulo": 7,
+      "titulo": "Tecnologia no Atendimento (Pix e Agendamento Digital)",
+      "objetivos": [
+        "Configurar o WhatsApp Business (perfil + mensagens automáticas)",
+        "operar o PIX com confirmação de recebimento",
+        "executar o lembrete de confirmação 24h",
+        "garantir que serviço só entra na agenda quando confirmado"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "A tecnologia certa para começar: gratuita e no seu celular."
+        },
+        {
+          "t": "p",
+          "html": "Não existe necessidade de sistema pago, plataforma complexa ou software de empresa. Tudo o que esta aula ensina usa duas ferramentas gratuitas que já estão (ou entram) no seu celular: o WhatsApp Business e o PIX."
+        },
+        {
+          "t": "h",
+          "html": "WhatsApp Business: o perfil e as mensagens automáticas."
+        },
+        {
+          "t": "p",
+          "html": "Configure o perfil primeiro (ele é a sua vitrine): nome do negócio, foto simples (você com uniforme ou logo simples), descrição do serviço (\"Limpeza residencial profissional — manutenção, pesada e pós-obra básica\") e horário de atendimento."
+        },
+        {
+          "t": "h",
+          "html": "Mensagens automáticas (configuração de 2 minutos):"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Mensagem",
+            "Quando dispara",
+            "Texto"
+          ],
+          "rows": [
+            [
+              "<strong>Saudação</strong>",
+              "Quando alguém chama enquanto você trabalha",
+              "\"Oi! Obrigada pelo contato! Estou trabalhando agora, mas já te respondo assim que possível. Deixa sua mensagem!\""
+            ],
+            [
+              "<strong>Ausência</strong>",
+              "Fora do seu horário",
+              "\"Oi! Meu atendimento é de [hora] a [hora]. Recebi sua mensagem e te respondo logo no início do meu horário!\""
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "Dois minutos de configuração, e o atendimento nunca mais fica \"mudo\" enquanto você limpa."
+        },
+        {
+          "t": "h",
+          "html": "PIX: o recebimento moderno."
+        },
+        {
+          "t": "p",
+          "html": "Configure sua chave PIX (telefone ou CPF) no app do seu banco. No fim do serviço, a mensagem padrão:"
+        },
+        {
+          "t": "p",
+          "html": "<em>\"Finalizei! O valor fica R$ X. Pode pagar por PIX na chave [sua chave] ou em dinheiro — como preferir. Confirma aqui quando mandar, por favor!\"</em>"
+        },
+        {
+          "t": "p",
+          "html": "Vantagens: confirmação instantânea na tela do seu celular (confira o recebimento antes de sair), sem troco para carregar, sem \"vou pagar depois\"."
+        },
+        {
+          "t": "h",
+          "html": "O lembrete de confirmação 24h: o assassino do cancelamento."
+        },
+        {
+          "t": "p",
+          "html": "A maior fonte de prejuízo da agenda é o cancelamento de última hora — geralmente por esquecimento, não má-fé. A defesa:"
+        },
+        {
+          "t": "p",
+          "html": "<em>\"Oi, [nome]! Confirmando nosso serviço amanhã às [hora]. Está tudo certo?\"</em>"
+        },
+        {
+          "t": "p",
+          "html": "Respondeu \"sim\"? Serviço firme. Não respondeu em algumas horas? Ligação rápida. Serviço só entra na sua contagem de agenda quando está confirmado."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "WhatsApp Business",
+          "definicao": "A versão gratuita do WhatsApp para pequenos negócios. Permite perfil profissional, mensagens automáticas e catálogo."
+        },
+        {
+          "termo": "PIX",
+          "definicao": "O recebimento instantâneo que todo banco oferece. Confirmação na tela do celular, sem troco, sem \"vou pagar depois\"."
+        },
+        {
+          "termo": "Lembrete de confirmação",
+          "definicao": "A mensagem 24h antes. Elimina furos de agenda. Serviço só é firme quando confirmado."
+        },
+        {
+          "termo": "Mensagem automática",
+          "definicao": "A resposta que dispara sozinha quando você está trabalhando ou fora do horário. O atendimento nunca fica \"mudo\"."
+        }
+      ],
+      "frasesChave": [
+        "Finalizei! O valor fica R$ X. Pode pagar por PIX na chave [sua chave]. Confirma aqui quando mandar, por favor!",
+        "Oi, [nome]! Confirmando nosso serviço amanhã às [hora]. Está tudo certo?",
+        "Serviço só entra na contagem de agenda quando está confirmado."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Configure hoje o WhatsApp Business: perfil completo (nome, foto, descrição, horário) + as duas mensagens automáticas (saudação e ausência). Configure sua chave PIX no app do banco. Envie uma mensagem de teste para si mesma e verifique se a saudação automática dispara. Na próxima véspera de serviço, envie o lembrete de confirmação."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "WhatsApp Business",
+          "verso": "A versão gratuita do WhatsApp para pequenos negócios. Permite perfil profissional, mensagens automáticas e catálogo."
+        },
+        {
+          "frente": "PIX",
+          "verso": "O recebimento instantâneo que todo banco oferece. Confirmação na tela do celular, sem troco, sem \"vou pagar depois\"."
+        },
+        {
+          "frente": "Lembrete de confirmação",
+          "verso": "A mensagem 24h antes. Elimina furos de agenda. Serviço só é firme quando confirmado."
+        },
+        {
+          "frente": "Mensagem automática",
+          "verso": "A resposta que dispara sozinha quando você está trabalhando ou fora do horário. O atendimento nunca fica \"mudo\"."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Finalizei! O valor fica R$ X. Pode pagar por PIX na chave [sua chave]. Confirma aqui quando mandar, por favor!"
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual a função principal das mensagens automáticas no WhatsApp Business?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Substituir completamente o atendimento humano."
+            },
+            {
+              "letra": "B",
+              "texto": "Garantir que o atendimento nunca fique \"mudo\" enquanto você trabalha — o cliente recebe resposta imediata."
+            },
+            {
+              "letra": "C",
+              "texto": "Enviar propaganda e promoções para todos os contatos."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "As mensagens automáticas garantem que o cliente não fique sem resposta enquanto você está em serviço. Não substituem o atendimento — apenas evitam o silêncio. A opção (C) não é a função."
+        },
+        {
+          "pergunta": "Qual a vantagem operacional do uso do PIX no fechamento do serviço?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Permite que o cliente parcele o valor em até 12 vezes."
+            },
+            {
+              "letra": "B",
+              "texto": "Gera nota fiscal automática sem a necessidade de MEI."
+            },
+            {
+              "letra": "C",
+              "texto": "Confirmação instantânea na tela do celular, eliminando troco, calotes e \"vou pagar depois\"."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "O PIX reduz o atrito de pagamento, garante a liquidez imediata e encerra o ciclo comercial antes da saída da profissional."
+        },
+        {
+          "pergunta": "Sob qual condição um serviço entra na contagem firme da agenda da profissional?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Quando o cliente manda a primeira mensagem pedindo orçamento."
+            },
+            {
+              "letra": "B",
+              "texto": "Apenas após a confirmação explícita via lembrete de 24h de antecedência."
+            },
+            {
+              "letra": "C",
+              "texto": "Quando a profissional se desloca até a casa do cliente."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "Agendamento sem confirmação é especulação. O lembrete filtra os esquecimentos e protege a receita do dia."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Uma cliente confirma o serviço para amanhã às 8h. Às 22h, ela manda mensagem dizendo que \"talvez precise desmarcar\". Aplique: responda com cordialidade, ofereça a opção de remarcar para outro dia (mantendo a vaga na agenda), e registre no caderninho. Se ela desmarcar, ofereça o horário para a lista de espera. Construa a resposta.\n\n---",
+        "pergunta": "Como você responde ao “talvez precise desmarcar” das 22h?",
+        "opcoes": [
+          {
+            "texto": "Responder com cordialidade e estrutura: “Sem problema! Se precisar remarcar, me avisa até as 6h que organizamos outro dia — seu horário fica prioridade. Confirma amanhã às 8h?” Registrar no caderninho; se desmarcar, oferecer o horário à lista de espera.",
+            "consequencia": "Lembrete e confirmação em ação: serviço só entra na contagem da agenda quando confirmado. A cliente se sente acolhida, a vaga tem plano B (lista de espera) e a renda do dia está protegida.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Não responder na noite e esperar a manhã “para ver se ela confirma sozinha”.",
+            "consequencia": "Vaga travada sem certeza até o último minuto: se ela desmarcar às 7h, não há tempo de acionar a lista de espera. O lembrete de confirmação existe para resolver isso antes.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Responder apenas “tá bom!” e manter a vaga reservada sem confirmação.",
+            "consequencia": "“Tá bom” não é confirmação: sem data-limite e sem registro, o furo de agenda fica provável e a manhã seguinte pode ficar sem renda.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7.8",
+      "modulo": 7,
+      "titulo": "Do \"Bico\" à Empresa (O Nascimento do Mei)",
+      "objetivos": [
+        "Diferenciar trabalho informal de MEI",
+        "listar as vantagens (aposentadoria, auxílio-doença, auxílio-maternidade, CNPJ)",
+        "executar o passo a passo de abertura no portal gov.br",
+        "compreender o DAS como investimento em proteção"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "A diferença entre trabalhar informal e ser MEI."
+        },
+        {
+          "t": "p",
+          "html": "Trabalhar informal (sem registro) significa: sem aposentadoria contando, sem proteção se adoecer, e o limite de clientes que \"confiam sem nota\". O MEI — Microempreendedor Individual — é o registro que transforma a profissional autônoma em empresa legal de uma única dona: você passa a ter CNPJ, contribui com um valor mensal pequeno e ganha em troca proteção previdenciária e a credibilidade de empresa."
+        },
+        {
+          "t": "p",
+          "html": "É a concretização financeira da mentalidade da aula 1.1: você não é \"pessoa que faz limpeza\" — é uma empresa de higienização, agora formalizada."
+        },
+        {
+          "t": "h",
+          "html": "As vantagens do MEI em linguagem simples:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Vantagem",
+            "O que significa na prática"
+          ],
+          "rows": [
+            [
+              "<strong>Aposentadoria</strong>",
+              "A contribuição mensal conta tempo de contribuição. O trabalho de hoje constrói a sua aposentadoria de verdade."
+            ],
+            [
+              "<strong>Auxílio-doença</strong>",
+              "Se adoecer e não puder trabalhar, o MEI contribuinte tem direito ao auxílio. A segurança que o trabalho informal não dá."
+            ],
+            [
+              "<strong>Auxílio-maternidade</strong>",
+              "Proteção no momento da maternidade."
+            ],
+            [
+              "<strong>CNPJ</strong>",
+              "Algumas empresas e clientes só contratam com CNPJ. Com ele, você emite nota fiscal quando pedirem e compra de fornecedores com condições de pessoa jurídica."
+            ],
+            [
+              "<strong>Credibilidade</strong>",
+              "\"Empresa formalizada\" muda a conversa com o cliente. Você é um negócio, e negócio cobra como negócio."
+            ]
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Como abrir o MEI (o passo a passo):"
+        },
+        {
+          "t": "p",
+          "html": "O registro é gratuito e feito pela internet, no portal oficial do governo (gov.br):"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "Crie/entre com sua conta <strong>gov.br</strong> (gratuita, no app ou site).",
+            "Acesse a área <strong>\"Quero ser MEI\"</strong> no portal do Empreendedor.",
+            "Preencha seus dados (RG, CPF, endereço, contato) e escolha a sua ocupação — a atividade de limpeza residencial está entre as ocupações permitidas do MEI.",
+            "Gere o <strong>Certificado do MEI (CCMEI)</strong> — ele é a sua inscrição, sai na hora, sem custo de registro. Pronto: você tem CNPJ."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "O DAS: o custo mensal que é um investimento em segurança."
+        },
+        {
+          "t": "p",
+          "html": "Todo MEI paga uma guia mensal única — o DAS — com valor pequeno e atualizado anualmente pelo governo. A mudança de mentalidade: encare o DAS não como custo, mas como a mensalidade da sua proteção. É ele que compra a sua aposentadoria, o auxílio-doença e a maternidade. Pague sempre em dia."
+        },
+        {
+          "t": "h",
+          "html": "Suas obrigações como MEI são simples:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Pagar o DAS todo mês.",
+            "Entregar a declaração anual de faturamento (uma declaração por ano, também no portal)."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "Nada além disso neste estágio. A conversa sobre crescer para estruturas maiores (contratar funcionários, mudar de categoria) fica fora do escopo deste curso."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "MEI",
+          "definicao": "Microempreendedor Individual. O registro legal que formaliza você como empresa de uma dona. CNPJ + proteção previdenciária."
+        },
+        {
+          "termo": "CNPJ",
+          "definicao": "O número de registro da sua empresa. Abre portas: clientes que só contratam com CNPJ, nota fiscal, compras como pessoa jurídica."
+        },
+        {
+          "termo": "DAS",
+          "definicao": "Documento de Arrecadação do Simples Nacional. A guia mensal única do MEI. É a \"mensalidade da sua proteção\"."
+        },
+        {
+          "termo": "CCMEI",
+          "definicao": "Certificado da Condição de Microempreendedor Individual. O documento que prova que você é MEI. Sai na hora, gratuito."
+        },
+        {
+          "termo": "Portal do Empreendedor",
+          "definicao": "O site oficial do governo (gov.br) onde você abre o MEI, paga o DAS e faz a declaração anual."
+        },
+        {
+          "termo": "Pró-labore",
+          "definicao": "O salário fixo que a dona da empresa se paga a si mesma, depois de garantidos os custos do negócio."
+        }
+      ],
+      "frasesChave": [
+        "O DAS não é custo — é a mensalidade da sua proteção: aposentadoria, auxílio-doença, maternidade.",
+        "Você não é 'pessoa que faz limpeza'. É uma empresa de higienização, agora formalizada.",
+        "Registro gratuito e online no portal oficial (gov.br). Sem contador, sem burocracia.",
+        "Pague o DAS sempre em dia. Atrasar a guia é abandonar a própria segurança."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Acesse hoje o portal gov.br e crie sua conta (se ainda não tiver). Navegue até a área \"Quero ser MEI\" e verifique se a ocupação de limpeza residencial está disponível. Não precisa abrir hoje — apenas familiarize-se com o processo. Anote: qual o valor atual do DAS? Qual a data de vencimento? Coloque um lembrete no celular para o pagamento mensal."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "MEI",
+          "verso": "Microempreendedor Individual. O registro legal que formaliza você como empresa de uma dona. CNPJ + proteção previdenciária."
+        },
+        {
+          "frente": "CNPJ",
+          "verso": "O número de registro da sua empresa. Abre portas: clientes que só contratam com CNPJ, nota fiscal, compras como pessoa jurídica."
+        },
+        {
+          "frente": "DAS",
+          "verso": "Documento de Arrecadação do Simples Nacional. A guia mensal única do MEI. É a \"mensalidade da sua proteção\"."
+        },
+        {
+          "frente": "CCMEI",
+          "verso": "Certificado da Condição de Microempreendedor Individual. O documento que prova que você é MEI. Sai na hora, gratuito."
+        },
+        {
+          "frente": "Portal do Empreendedor",
+          "verso": "O site oficial do governo (gov.br) onde você abre o MEI, paga o DAS e faz a declaração anual."
+        },
+        {
+          "frente": "Pró-labore",
+          "verso": "O salário fixo que a dona da empresa se paga a si mesma, depois de garantidos os custos do negócio."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "O DAS não é custo — é a mensalidade da sua proteção: aposentadoria, auxílio-doença, maternidade."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual a principal vantagem do MEI em relação ao trabalho informal?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Pagar menos impostos que uma empresa grande."
+            },
+            {
+              "letra": "B",
+              "texto": "Não precisar declarar faturamento anual."
+            },
+            {
+              "letra": "C",
+              "texto": "Ter proteção previdenciária (aposentadoria, auxílio-doença, auxílio-maternidade) e CNPJ que abre portas."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "O MEI garante proteção previdenciária e credibilidade de empresa. A opção (A) é secundária. A opção (B) é falsa: a declaração anual é obrigatória."
+        },
+        {
+          "pergunta": "O que é o DAS no contexto do Microempreendedor Individual?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Um imposto sobre grandes fortunas aplicado a diaristas."
+            },
+            {
+              "letra": "B",
+              "texto": "A guia mensal única que funciona como a \"mensalidade da proteção\" previdenciária e fiscal."
+            },
+            {
+              "letra": "C",
+              "texto": "O documento que atesta a qualidade técnica do serviço de limpeza."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "O DAS não é um custo a mais, é o investimento que compra a segurança do auxílio-doença, maternidade e aposentadoria."
+        },
+        {
+          "pergunta": "Onde e como é feito o registro oficial e gratuito do MEI?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Em cartórios de registro civil, mediante pagamento de taxas de firma reconhecida."
+            },
+            {
+              "letra": "B",
+              "texto": "No Portal do Empreendedor (gov.br), de forma 100% online, gerando o CCMEI na hora."
+            },
+            {
+              "letra": "C",
+              "texto": "Na prefeitura da cidade, exigindo alvará sanitário prévio para limpeza."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "A burocracia foi desenhada para ser zero. O portal gov.br é o único canal oficial e isento de taxas de abertura. ---"
+        }
+      ],
+      "simulacao": {
+        "cenario": "Você atingiu R$ 3.500 de faturamento no mês. Uma cliente empresarial (escritório) quer te contratar, mas exige nota fiscal e CNPJ. Você ainda é informal. Aplique: (a) explique à cliente que está em processo de formalização; (b) abra o MEI no portal gov.br; (c) emita a primeira nota fiscal. Depois, calcule: com o DAS mensal, quanto sobra do seu faturamento para o pró-labore?\n\n---\n\n## LIMITAÇÕES DAS FONTES (DETECÇÃO DE FALTAS)\n\nPara o nível de complexidade Iniciante/Nível 1 direcionado a profissionais autônomas, o material de origem apresenta cobertura robusta em execução técnica, microgestão e business básico. Contudo, ausências técnicas críticas para operação completa no mundo real incluem:\n\n### 1. Fundamentação Toxicológica Quantitativa e Primeiros Socorros\nO documento proíbe misturas perigosas (Cloro + Amônia/Ácido) e orienta \"sair do ambiente e respirar ar fresco\". Contudo, não fornece protocolos de primeiros socorros médicos específicos caso a exposição gasosa ocorra antes da evacuação: lavagem ocular contínua por 15 minutos, posição de recuperação para desmaio, números de centros de toxicologia (CEATOX, SAMU 192) e tempo máximo para busca de ajuda médica. A profissional que inala gás e desmaia sozinha em banheiro fechado não tem orientação de sobrevivência no material.\n\n### 2. Legislação Trabalhista e Contratual Detalhada\nHá menção a um \"Modelo de Contrato Simplificado\" no Apêndice A, mas o livro didático não detalha cláusulas de limitação de responsabilidade civil (danos indiretos causados por falhas elétricas pré-existentes na casa do cliente, por exemplo), nem diferencia juridicamente prestação de serviço (PJ/MEI) de vínculo empregatício. O risco de processo trabalhista existe se houver subordinação e habitualidade sem cuidado contratual — e o material não aborda essa fronteira.\n\n### 3. Gestão Tributária Avançada do MEI\nO conteúdo instrui a abertura e pagamento do DAS, mas omite o limite anual de faturamento do MEI (atualmente R$ 81.000,00, sujeito a alterações governamentais) e as consequências fiscais de ultrapassar esse teto. Para uma profissional escalando operações com 8+ clientes recorrentes a R$ 250/serviço, o limite pode ser atingido em menos de um ano. O material não orienta o que fazer ao ultrapassar: migrar para ME, contratar contador, ou ajustar faturamento.\n\n### 4. Protocolos de Descarte Ambiental\nA gestão de resíduos foca no lixo doméstico do cliente. Não aborda o descarte legal correto de embalagens vazias de produtos químicos concentrados adquiridos pela profissional, que não devem ir para o lixo reciclável comum. Também não orienta sobre descarte de panos contaminados com produtos químicos ou esponjas mágicas desgastadas (que contêm melamina).\n\n### 5. Validação Empírica Independente das Métricas\nMétricas como \"economia de até 70% em insumos\", tempos de execução por cômodo (30-70 min) e a afirmação de que \"8 clientes recorrentes geram R$ 3.000+/mês\" são heurísticas de mercado derivadas da experiência da autora. Não possuem intervalos de confiança, amostragem estatística ou revisão por pares anexada ao documento. São referências úteis, mas não dados validados cientificamente.\n\n### 6. Protocolos de Segurança em Trabalho Solo\nO material não aborda protocolos de segurança pessoal para a profissional que trabalha sozinha em casas desconhecidas: verificação prévia de endereço, compartilhamento de localização com pessoa de confiança, horário de chegada/saída comunicado a terceiro, e procedimento em caso de situação de risco ou assédio. A aula 6.6 trata de limites emocionais, mas não de segurança física em ambientes desconhecidos.\n\n### 7. Orientação para Escala e Contratação\nO material declara explicitamente que \"a conversa sobre crescer para estruturas maiores (contratar funcionários, mudar de categoria de empresa) fica fora do escopo deste curso\". Para a profissional que atinge o teto de capacidade solo (6-8 clientes/dia), não há orientação sobre quando e como contratar ajuda, formar equipe ou expandir para Nível 2.\n\n### 8. Adaptação para Pessoas com Deficiência ou Limitações Físicas\nO material assume capacidade física plena (agachar, levantar peso, subir em banqueta). Não oferece adaptações ergonômicas para profissionais com limitações de mobilidade, visão reduzida ou condições crônicas que afetem a execução. A ergonomia (aula 6.5) previne lesões, mas não adapta o método para corpos diferentes.\n\n---\n---\n\nEste documento cobre integralmente o pipeline instrucional do curso Limpeza Visionária (Nível 1), com conteúdo conceitual, glossário contextualizado para o público-alvo, quizzes de 3 opções com distratores pedagogicamente fundamentados, atividades práticas e cenários de simulação imersiva.\n\n---",
+        "pergunta": "Como você transforma essa demanda em empresa formalizada?",
+        "opcoes": [
+          {
+            "texto": "Explicar que está em processo de formalização, abrir o MEI no portal gov.br (registro gratuito e online, sem contador), emitir a primeira nota fiscal e pagar o DAS em dia — a mensalidade da sua proteção: aposentadoria, auxílio-doença e maternidade.",
+            "consequencia": "A oportunidade virou formalização: CNPJ aceito pela cliente empresarial, proteção previdenciária ativa e credibilidade permanente. O DAS não é custo — é a mensalidade da sua segurança.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Prometer a nota fiscal “em breve” e fechar o contrato informalmente por enquanto.",
+            "consequencia": "Promessa sem data não formaliza: o contrato maior espera, a informalidade continua e a proteção previdenciária também. “Em breve” sem passo a passo virar nunca.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Recusar o contrato por ser informal e continuar no “bico”, que “é mais simples”.",
+            "consequencia": "Recusar crescimento para manter a informalidade é renunciar à proteção: sem CNPJ você não emite nota, não aposenta e não recebe auxílios. Quem tem CNPJ leva o cliente.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    }
+  ]
+}

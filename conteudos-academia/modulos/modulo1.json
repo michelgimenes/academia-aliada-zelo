@@ -1,0 +1,791 @@
+{
+  "id": 1,
+  "titulo": "Mentalidade e Fundamentos da Profissão",
+  "resumo": "Mentalidade de empresa, Ciclo de Sinner, entrevista e escopo",
+  "icone": "alvo",
+  "fonte": "Limpeza Visionária v1.0, Módulo 1 (Aulas 1.1 a 1.7).",
+  "topicos": [
+    {
+      "id": "1.1",
+      "modulo": 1,
+      "titulo": "A Jornada da Especialista e o Conceito de Limpeza Visionária",
+      "objetivos": [
+        "Diferenciar operacionalmente o esforço físico do método técnico",
+        "classificar o próprio trabalho sob a ótica de gestão empresarial (custos, marca, escopo)"
+      ],
+      "conteudo": [
+        {
+          "t": "p",
+          "html": "Você já sentiu que trabalha o dia inteiro, termina com o corpo destruído, e no fim do mês o dinheiro mal cobre as contas? Isso não é falta de dedicação. É falta de método."
+        },
+        {
+          "t": "p",
+          "html": "A história da Debora Lemes — criadora do método — mostra exatamente essa virada. Ela começou como a maioria: aceitava qualquer serviço, por qualquer preço, limpava na ordem que a casa \"pedia\", usava o pano que tivesse pela frente. O resultado? Corpo doendo, cliente que achava o serviço \"ok\" (mas nunca impressionante), e dinheiro que evaporava."
+        },
+        {
+          "t": "p",
+          "html": "A mudança aconteceu em quatro viradas, e cada uma delas é uma lição que você vai aplicar a partir de amanhã:"
+        },
+        {
+          "t": "p",
+          "html": "<strong>Virada 1 — Esforço sozinho não paga.</strong> Trabalhar muito não é a mesma coisa que trabalhar bem. Se o resultado final não impressiona e o processo só consome o seu corpo, você está se dedicando demais e recebendo de menos. Cansaço não é moeda de troca. Resultado é."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Virada 2 — Existe um jeito certo.</strong> Limpeza tem técnica. Existe uma ordem certa de trabalhar, ferramentas certas para cada superfície, produtos certos para cada tipo de sujeira, e um tempo de ação que faz o produto \"trabalhar\" no lugar da sua mão. Quando a Debora aplicou isso, algo que parecia impossível aconteceu: ela limpou mais rápido, cansou menos e entregou um resultado melhor — na mesma casa, com os mesmos produtos. A casa não mudou. O método mudou."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Virada 3 — Você é uma empresa.</strong> Um dia, ela parou de se apresentar como \"pessoa que faz faxina\" e passou a se enxergar como uma empresa de higienização com uma só funcionária: ela mesma. E isso muda tudo na prática:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Uma empresa cuida da própria imagem (uniforme limpo, apresentação de respeito).",
+            "Uma empresa sabe o custo do próprio trabalho (deslocamento, tempo, insumos).",
+            "Uma empresa escolhe os clientes e define o que faz — e o que não faz.",
+            "Uma empresa cobra pelo valor que entrega, não pelo cansaço que sente."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "Quando ela começou a agir como empresa, os clientes começaram a tratá-la como empresa: com respeito, com agenda marcada e com pagamento de profissional."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Virada 4 — Limpeza é carreira, não bico.</strong> O mercado de limpeza nunca para. Casa nova, bebê nascido, mudança, festa, rotina corrida de família — sempre vai existir gente precisando de um ambiente higienizado com qualidade. É um mercado enorme, constante, e que paga bem para quem entrega qualidade com profissionalismo."
+        },
+        {
+          "t": "h",
+          "html": "O método Limpeza Visionária se apoia em três pilares que funcionam juntos:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Pilar",
+            "O que significa na prática"
+          ],
+          "rows": [
+            [
+              "<strong>Técnica</strong>",
+              "Fazer certo na primeira vez. Saber a ordem, a ferramenta, o produto e o tempo de ação. Quem tem técnica não \"tenta\": sabe o caminho e executa."
+            ],
+            [
+              "<strong>Agilidade</strong>",
+              "Velocidade com qualidade. Não é correr pela casa. É eliminar desperdício: os passos desnecessários, o vai-e-vem buscando o que faltou, o retrabalho de limpar duas vezes a mesma coisa."
+            ],
+            [
+              "<strong>Visão de Negócio</strong>",
+              "Cada serviço é uma entrega de valor. Você sabe quanto tempo a casa exige, quanto custa chegar lá, qual resultado o cliente espera e como provar que entregou."
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "Se faltar um pilar, a mesa manque: só técnica sem visão de negócio é profissional talentosa que ganha pouco. Só agilidade sem técnica é rapidez mal acabada. Só visão de negócio sem técnica é promessa que não se cumpre."
+        },
+        {
+          "t": "p",
+          "html": "<strong>E o que o método NÃO é?</strong> Para alinhar expectativas desde já: não é curso de organização pessoal (não vamos organizar armários e roupas). Não é desinfecção hospitalar. O foco é higienização de superfícies com técnica profissional — bancadas, pias, vidros, pisos, móveis — limpos de verdade, com brilho e acabamento de elite, no menor tempo possível."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Limpeza Visionária",
+          "definicao": "Não é \"limpar rápido\". É uma operação organizada e lucrativa: técnica + agilidade + visão de negócio funcionando juntas."
+        },
+        {
+          "termo": "Visão de Negócio",
+          "definicao": "Enxergar-se como empresa unipessoal. Você tem custos (passagem, produto, tempo), tem marca (seu nome, sua reputação) e tem preço (o que você cobra pelo valor que entrega). Substitui a ideia de \"sou só a faxineira\"."
+        },
+        {
+          "termo": "Especialista em higienização",
+          "definicao": "O termo correto para o que você é. Não é \"faxineira\", não é \"diarista comum\". É uma profissional que domina um método e entrega resultado de elite."
+        },
+        {
+          "termo": "Retrabalho",
+          "definicao": "Limpar a mesma coisa duas vezes porque a ordem estava errada ou o produto não teve tempo de agir. É o maior ladrão de tempo e energia que existe."
+        },
+        {
+          "termo": "Resíduo",
+          "definicao": "Aquela película invisível que fica na superfície quando você usa produto demais ou pano saturado. Funciona como \"adesivo de poeira\": a sujeira cola de volta e em dois dias parece que ninguém limpou."
+        },
+        {
+          "termo": "Entrega de valor",
+          "definicao": "O que o cliente realmente recebe: uma casa com brilho, cheiro de limpo, acabamento nos detalhes. Não é \"passei o pano\". É o resultado que faz ele te recontratar."
+        },
+        {
+          "termo": "Escopo",
+          "definicao": "O limite exato do que você vai fazer naquele serviço. O que entra e o que não entra. Sem escopo definido, você trabalha de graça."
+        }
+      ],
+      "frasesChave": [
+        "Técnica + Agilidade + Visão de Negócio = Limpeza Visionária.",
+        "Cansaço não é moeda de troca; resultado é.",
+        "Você não precisa de mais força. Você precisa de mais método.",
+        "A virada não começou com uma ferramenta nova. Começou quando ela parou de se vender como faxineira e passou a se entregar como especialista."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Pegue um papel e liste os 3 maiores custos invisíveis da sua última semana de trabalho: tempo de deslocamento que ninguém paga, desgaste de material que você repõe do próprio bolso, esforço extra que você fez \"de graça\" porque não cobrou. Some os valores. Esse número é o que você está perdendo por ausência de precificação. Guarde esse papel — ele volta no Módulo 7."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Limpeza Visionária",
+          "verso": "Não é \"limpar rápido\". É uma operação organizada e lucrativa: técnica + agilidade + visão de negócio funcionando juntas."
+        },
+        {
+          "frente": "Visão de Negócio",
+          "verso": "Enxergar-se como empresa unipessoal. Você tem custos (passagem, produto, tempo), tem marca (seu nome, sua reputação) e tem preço (o que você cobra pelo valor que entrega). Substitui a ideia de \"sou só a faxineira\"."
+        },
+        {
+          "frente": "Especialista em higienização",
+          "verso": "O termo correto para o que você é. Não é \"faxineira\", não é \"diarista comum\". É uma profissional que domina um método e entrega resultado de elite."
+        },
+        {
+          "frente": "Retrabalho",
+          "verso": "Limpar a mesma coisa duas vezes porque a ordem estava errada ou o produto não teve tempo de agir. É o maior ladrão de tempo e energia que existe."
+        },
+        {
+          "frente": "Resíduo",
+          "verso": "Aquela película invisível que fica na superfície quando você usa produto demais ou pano saturado. Funciona como \"adesivo de poeira\": a sujeira cola de volta e em dois dias parece que ninguém limpou."
+        },
+        {
+          "frente": "Entrega de valor",
+          "verso": "O que o cliente realmente recebe: uma casa com brilho, cheiro de limpo, acabamento nos detalhes. Não é \"passei o pano\". É o resultado que faz ele te recontratar."
+        },
+        {
+          "frente": "Escopo",
+          "verso": "O limite exato do que você vai fazer naquele serviço. O que entra e o que não entra. Sem escopo definido, você trabalha de graça."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Técnica + Agilidade + Visão de Negócio = Limpeza Visionária."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual fator substitui diretamente a força física no método Limpeza Visionária?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Aumentar o tempo de ação do produto na sujeira."
+            },
+            {
+              "letra": "B",
+              "texto": "Comprar produtos mais caros e mais fortes."
+            },
+            {
+              "letra": "C",
+              "texto": "Trabalhar mais horas para compensar o esforço."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "O Ciclo de Sinner (aula 1.4) estabelece que os quatro fatores de limpeza funcionam em equilíbrio. Quando você aumenta o Tempo de ação, o produto dissolve a sujeira sozinho — e o seu braço (fator Mecânico) só completa o trabalho. Produtos caros (B) não resolvem se não tiverem tempo para agir. Mais horas (C) é justamente o oposto do método: mais tempo de serviço não é mais técnica."
+        },
+        {
+          "pergunta": "O que caracteriza a \"Virada 3\" na mentalidade da profissional de higienização?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "A aquisição de equipamentos elétricos de alta potência."
+            },
+            {
+              "letra": "B",
+              "texto": "A transição de \"pessoa que faz faxina\" para empresa unipessoal que conhece seus custos e escopo."
+            },
+            {
+              "letra": "C",
+              "texto": "A especialização exclusiva em organização de armários e guarda-roupas."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "A Virada 3 define a postura empresarial: cuidar da imagem, saber os custos, escolher clientes e cobrar pelo valor entregue, não pelo cansaço."
+        },
+        {
+          "pergunta": "Qual a consequência direta do \"resíduo\" deixado pelo uso incorreto de produtos?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Funciona como um \"adesivo de poeira\", fazendo a superfície parecer suja novamente em poucos dias."
+            },
+            {
+              "letra": "B",
+              "texto": "Cria uma barreira impermeável que protege a superfície contra novos líquidos."
+            },
+            {
+              "letra": "C",
+              "texto": "Acelera a evaporação da água, reduzindo o tempo de secagem do piso."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "O resíduo é uma película invisível gerada por excesso de produto que atrai e retém partículas do ar, anulando a durabilidade da limpeza."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Você atende uma casa há 6 meses cobrando R$ 100 por jornada de 8 horas. A cliente solicita que você limpe também o quintal e lave uma pilha de roupas, sem alterar o valor, argumentando que \"é rapidinho, já que você está aqui\". Aplique a mentalidade de empresa: identifique o que está dentro do seu escopo, o que é serviço extra com preço próprio, e construa a resposta que protege o seu tempo sem perder a cliente.\n\n---",
+        "pergunta": "Como você responde à cliente, aplicando a mentalidade de empresa?",
+        "opcoes": [
+          {
+            "texto": "“Consigo sim! Como o quintal e a lavanderia são serviços além do combinado, posso incluir hoje por um valor de extra, ou agendamos para a próxima visita. O que você prefere?”",
+            "consequencia": "A fórmula do extra funcionou: reconhecer o pedido + definir como extra + oferecer opções. A cliente escolhe entre pagar o extra ou agendar, se sente respeitada e você protege as 8 horas planejadas. Empresa escolhe clientes e define escopo — e é tratada como empresa.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Aceitar tudo sem cobrar “para manter a cliente” e pedir um favor a ela no futuro.",
+            "consequencia": "Você trabalhou 10 horas por R$ 100 — hora de graça. Cortesia recorrente ensina a cliente que o extra não tem valor: na próxima vez ela nem vai perguntar, vai esperar. O favor esperado nunca volta.",
+            "avaliacao": "errada"
+          },
+          {
+            "texto": "Recusar de forma seca: “Isso não faz parte do meu serviço”, e voltar ao trabalho.",
+            "consequencia": "A negativa sem alternativa soa como grosseria e quebra a relação comercial. Proteger o escopo é necessário, mas sempre com reconhecimento do pedido e duas opções na mesa.",
+            "avaliacao": "atencao"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1.2",
+      "modulo": 1,
+      "titulo": "Faxina Comum Vs. Limpeza Profissional e Ciclo de Sinner",
+      "objetivos": [
+        "Contrastar as variáveis de tempo, esforço e acabamento entre os dois métodos",
+        "aplicar a regra de equilíbrio dos quatro fatores de limpeza na rotina"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "A diferença começa antes da primeira gota de produto."
+        },
+        {
+          "t": "p",
+          "html": "A faxina comum começa assim: você chega, pega o balde e começa de onde \"a sujeira chama mais atenção\". Sem plano, vai \"apagando incêndios\" pela casa. Limpa o chão da cozinha, depois lembra que precisa voltar porque mexeu no armário. Limpa o banheiro, depois precisa voltar porque a poeira da sala entrou. Cada volta é tempo perdido e energia gasta à toa."
+        },
+        {
+          "t": "p",
+          "html": "A limpeza profissional começa antes do produto: você olha a casa como um todo, identifica onde está a maior sujidade, define a ordem de trabalho e só então executa. O plano elimina o retrabalho."
+        },
+        {
+          "t": "p",
+          "html": "Veja a diferença lado a lado:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Aspecto",
+            "Jeito comum",
+            "Jeito profissional"
+          ],
+          "rows": [
+            [
+              "Planejamento",
+              "Começa \"apagando incêndio\", sem ordem",
+              "Olha a casa, define prioridades, segue a ordem"
+            ],
+            [
+              "Tempo total",
+              "Mais longo (vai-e-vem e retrabalho)",
+              "Previsível e otimizado"
+            ],
+            [
+              "Esforço físico",
+              "Força do braço para quase tudo",
+              "O produto e o tempo de ação fazem a parte pesada"
+            ],
+            [
+              "Acabamento",
+              "\"Quase limpo\": falta o detalhe",
+              "Brilho, cantos, detalhes conferidos"
+            ],
+            [
+              "Duração",
+              "Sujeira volta rápido (fica resíduo)",
+              "Limpeza que dura muito mais"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>Por que a limpeza profissional \"dura\" mais?</strong> O segredo está no que fica para trás. Quando se limpa com água suja, produto em excesso ou pano já saturado, a superfície fica coberta por um filme quase invisível. Esse resíduo funciona como um \"adesivo de poeira\": as partículas do ar colam nele, e em pouco tempo a superfície parece suja de novo. Já a superfície higienizada com estratégia — produto certo, na diluição certa, removida com pano adequado e acabamento caprichado — fica realmente limpa e seca, sem resíduo. Sem esse \"adesivo\", a poeira se deposita bem menos. O cliente não sabe explicar tecnicamente, mas sente: \"essa casa continua com cara de limpa\"."
+        },
+        {
+          "t": "h",
+          "html": "O Ciclo de Sinner: a regra que economiza o seu corpo."
+        },
+        {
+          "t": "p",
+          "html": "Por trás de toda limpeza do mundo existem sempre quatro fatores trabalhando juntos:"
+        },
+        {
+          "t": "cards",
+          "items": [
+            {
+              "n": 1,
+              "titulo": "Ação Química (o produto)",
+              "desc": "a força do produto dissolvendo e quebrando a sujeira."
+            },
+            {
+              "n": 2,
+              "titulo": "Ação Mecânica (o atrito)",
+              "desc": "o movimento da sua mão — esfregar, passar o pano, escovar. É o único fator que cansa você."
+            },
+            {
+              "n": 3,
+              "titulo": "Tempo (o tempo de ação)",
+              "desc": "o tempo em que o produto fica em contato com a sujeira antes de você remover. É o fator mais esquecido — e o mais valioso."
+            },
+            {
+              "n": 4,
+              "titulo": "Temperatura (o calor)",
+              "desc": "água morna ajuda o produto a soltar a sujeira. A gordura \"amolece\" com o calor."
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "html": "A regra de ouro: <strong>se você aumenta um fator, pode diminuir o outro. E o fator que você deve sempre tentar aumentar é o TEMPO — porque ele substitui a SUA força.</strong>"
+        },
+        {
+          "t": "p",
+          "html": "Pense assim: produto não custa o seu corpo. Tempo de ação não custa o seu corpo. Água morna não custa o seu corpo. O único que cobra do seu corpo é o atrito — o seu braço esfregando."
+        },
+        {
+          "t": "h",
+          "html": "Exemplos do dia a dia:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>Panela engordurada:</strong> o jeito comum é esfregar com força na hora (100% braço). O jeito visionário: aplicar o desengordurante, deixar agir alguns minutos enquanto você cuida de outra coisa, depois remover com esforço mínimo.",
+            "<strong>Box com sabão acumulado:</strong> aplicar o produto no box primeiro, limpar o espelho enquanto isso. Quando você volta, o produto já soltou a sujeira — o atrito vira só um acabamento rápido.",
+            "<strong>Piso da cozinha:</strong> água morna na solução ajuda o produto a soltar a gordura, e o mop desliza com metade do esforço."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "O erro que mais cansa: usar só a mecânica para tudo. Esfregar na hora, com força, sem deixar o produto agir, com água fria. É usar um único amigo para empurrar o carro inteiro. O resultado: você sai do serviço exausta, o cliente não vê brilho e o serviço demora mais."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Ciclo de Sinner",
+          "definicao": "A regra dos quatro fatores (produto, atrito, tempo, calor) que trabalham juntos. Na prática: se você der mais tempo ao produto, seu braço trabalha menos."
+        },
+        {
+          "termo": "Tempo de ação",
+          "definicao": "Os minutos em que o produto fica \"trabalhando\" na sujeira antes de você passar o pano. É o seu maior aliado: enquanto ele age, você faz outra coisa."
+        },
+        {
+          "termo": "Ação mecânica",
+          "definicao": "O esforço do seu braço: esfregar, raspar, escovar. É o único fator que cansa o corpo. O método existe para reduzir isso ao mínimo."
+        },
+        {
+          "termo": "Resíduo",
+          "definicao": "A película invisível que fica quando você usa produto demais. Funciona como cola para poeira — a superfície \"suja\" de novo em dois dias."
+        },
+        {
+          "termo": "Retrabalho",
+          "definicao": "Ter que limpar a mesma coisa duas vezes porque a ordem estava errada ou o produto não teve tempo de agir. É dinheiro e energia jogados fora."
+        },
+        {
+          "termo": "\"Tirar o grosso\"",
+          "definicao": "Limpar só a sujeira visível, de qualquer jeito. Parece aceitável no dia, mas não tem brilho, a sujeira volta rápido e você termina destruída."
+        },
+        {
+          "termo": "Higienizar com estratégia",
+          "definicao": "Seguir uma sequência planejada, aplicar o produto certo com tempo de ação, remover a sujeira de verdade e caprichar no acabamento."
+        }
+      ],
+      "frasesChave": [
+        "Se você aumenta um fator, pode diminuir o outro. O fator que você deve sempre tentar aumentar é o TEMPO.",
+        "Produto e tempo no lugar de força — é essa troca que permite fechar o dia com disposição.",
+        "Sempre que sentir que está forçando demais, pergunte: o produto já teve tempo de agir aqui?"
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Na próxima limpeza, ao encontrar um box com sabão acumulado ou uma panela com gordura, cronometre: aplique o produto e marque 5 minutos no celular. Enquanto isso, execute outra tarefa (limpar espelho, organizar a estação). Quando voltar, passe o pano e compare o esforço necessário. Anote a diferença."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Ciclo de Sinner",
+          "verso": "A regra dos quatro fatores (produto, atrito, tempo, calor) que trabalham juntos. Na prática: se você der mais tempo ao produto, seu braço trabalha menos."
+        },
+        {
+          "frente": "Tempo de ação",
+          "verso": "Os minutos em que o produto fica \"trabalhando\" na sujeira antes de você passar o pano. É o seu maior aliado: enquanto ele age, você faz outra coisa."
+        },
+        {
+          "frente": "Ação mecânica",
+          "verso": "O esforço do seu braço: esfregar, raspar, escovar. É o único fator que cansa o corpo. O método existe para reduzir isso ao mínimo."
+        },
+        {
+          "frente": "Resíduo",
+          "verso": "A película invisível que fica quando você usa produto demais. Funciona como cola para poeira — a superfície \"suja\" de novo em dois dias."
+        },
+        {
+          "frente": "Retrabalho",
+          "verso": "Ter que limpar a mesma coisa duas vezes porque a ordem estava errada ou o produto não teve tempo de agir. É dinheiro e energia jogados fora."
+        },
+        {
+          "frente": "\"Tirar o grosso\"",
+          "verso": "Limpar só a sujeira visível, de qualquer jeito. Parece aceitável no dia, mas não tem brilho, a sujeira volta rápido e você termina destruída."
+        },
+        {
+          "frente": "Higienizar com estratégia",
+          "verso": "Seguir uma sequência planejada, aplicar o produto certo com tempo de ação, remover a sujeira de verdade e caprichar no acabamento."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Se você aumenta um fator, pode diminuir o outro. O fator que você deve sempre tentar aumentar é o TEMPO."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Por que superfícies limpas com excesso de produto voltam a sujar rapidamente?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Porque o produto evapora e a superfície fica desprotegida."
+            },
+            {
+              "letra": "B",
+              "texto": "Porque o resíduo químico que sobra funciona como um adesivo para a poeira."
+            },
+            {
+              "letra": "C",
+              "texto": "Porque a água fria cristaliza o sabão na superfície."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "O texto define explicitamente: o resíduo é o \"adesivo de poeira\". Produto em excesso deixa uma película invisível que atrai partículas do ar. A opção (A) inventa um mecanismo de \"proteção\" que não existe na limpeza doméstica. A opção (C) confunde temperatura com química de superfície — água fria não \"cristaliza\" sabão de forma relevante."
+        },
+        {
+          "pergunta": "No Ciclo de Sinner, qual é o único fator que exige desgaste físico e calórico direto da profissional?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Ação Mecânica."
+            },
+            {
+              "letra": "B",
+              "texto": "Ação Química."
+            },
+            {
+              "letra": "C",
+              "texto": "Temperatura."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "A ação mecânica (esfregar, atrito) é o único fator que cobra do corpo. O método visa substituí-la por tempo de ação e química."
+        },
+        {
+          "pergunta": "Qual a diferença fundamental de planejamento entre a faxina comum e a limpeza profissional?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "A faxina comum segue a Ordem de Ouro; a profissional limpa por demanda visual."
+            },
+            {
+              "letra": "B",
+              "texto": "A limpeza profissional define a ordem e prioridades antes de iniciar, eliminando o retrabalho."
+            },
+            {
+              "letra": "C",
+              "texto": "A faxina comum utiliza microfibras por código de cores; a profissional usa panos de algodão."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "O planejamento prévio e a visão holística do ambiente evitam o \"apagar de incêndios\" e o vai-e-vem ineficiente."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Uma panela tem gordura carbonizada de dias. Sua cliente observa você aplicando o produto e aguardando 5 minutos em vez de esfregar imediatamente. Ela questiona: \"Mas você não vai esfregar? Está esperando o quê?\". Construa a resposta técnica baseada no Ciclo de Sinner que justifica o processo, educa a cliente e gera autoridade — sem ser arrogante.\n\n---",
+        "pergunta": "Qual resposta técnica você dá — e qual ação executa?",
+        "opcoes": [
+          {
+            "texto": "Explicar e demonstrar: “Estou deixando o desengordurante agir. O tempo dissolve a gordura sozinho; meu braço só completa. Espere cinco minutos e veja a diferença”.",
+            "consequencia": "Você aplicou o Ciclo de Sinner na frente da cliente: aumentou o Tempo (que não custa o corpo) para reduzir a Mecânica (que cansa). A crosta sai com esforço mínimo, a cliente aprende o método e você ganha autoridade sem arrogância.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Esfregar imediatamente com força e água fria, para mostrar rapidez.",
+            "consequencia": "Você usou 100% do fator mecânico — o único que cobra do seu corpo. Sem tempo de ação e sem calor, a gordura carbonizada sai parcialmente, o esforço duplica e a cliente vê cansaço, não método.",
+            "avaliacao": "errada"
+          },
+          {
+            "texto": "Dobrar a dose de produto e esfregar na hora, para “acelerar o processo”.",
+            "consequencia": "Mais produto não substitui tempo de ação: vira resíduo — a película que atrai poeira de volta em dois dias. E a crosta continua porque quem dissolve é o tempo, não a quantidade.",
+            "avaliacao": "atencao"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1.3",
+      "modulo": 1,
+      "titulo": "Imagem, Entrevista Inicial e Definição de Escopo",
+      "objetivos": [
+        "Executar o roteiro de chegada de 5 minutos",
+        "formular as perguntas-chave de alinhamento",
+        "negociar serviços extras utilizando a estrutura de reconhecimento e precificação"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "A primeira impressão acontece em segundos."
+        },
+        {
+          "t": "p",
+          "html": "Antes de você ligar qualquer produto, o cliente já tirou uma conclusão sobre o seu serviço. Ele olha o que você trouxe, como está vestida, como fala, se chegou na hora. Em segundos, ele decide o nível de confiança que deposita em você. E essa confiança determina tudo: se te deixa sozinha na casa, se aceita o seu preço, se te indica para as amigas."
+        },
+        {
+          "t": "p",
+          "html": "A boa notícia: imagem de elite não custa dinheiro. Custa atenção e hábito."
+        },
+        {
+          "t": "p",
+          "html": "<strong>O uniforme:</strong> reserve roupas específicas para o trabalho — peças simples, confortáveis, de preferência em cores claras, usadas só para trabalhar. Lave todos os dias. Peça com mancha permanente ou rasgada sai de rotação. Calçado fechado e antiderrapante. Um avental simples com bolsos protege a roupa e organiza o trabalho."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Higiene pessoal:</strong> banho diário antes do serviço, cabelo limpo e preso, unhas curtas e limpas (unhas longas quebram dentro de luvas e arranham superfícies), perfume leve ou nenhum."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Celular:</strong> no silencioso e no bolso. Uso restrito a necessidades do serviço. Cada minuto de distração é a imagem de \"quem não está focada\" — e é velocidade a menos no serviço."
+        },
+        {
+          "t": "h",
+          "html": "A Entrevista Inicial: os 5 minutos que economizam horas."
+        },
+        {
+          "t": "p",
+          "html": "É uma conversa curta antes de começar qualquer limpeza. Parece \"perda de tempo\", mas é o contrário: evita os erros mais caros — limpar algo que o cliente não queria, usar um produto que incomoda, esquecer a prioridade, descobrir tarde que existe um gato na sala."
+        },
+        {
+          "t": "p",
+          "html": "O roteiro:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "Cumprimente pelo nome, com sorriso.",
+            "Peça para conhecer a casa rapidamente (giro curto pelos cômodos).",
+            "Faça as perguntas-chave.",
+            "Confirme o plano em voz alta antes de começar."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "As perguntas-chave:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "\"Quais cômodos você gostaria que ficassem perfeitos hoje?\" → Revela prioridades.",
+            "\"Alguém tem alergia a cheiro forte ou a algum produto?\" → Protege a saúde da família.",
+            "\"Tem animal de estimação? Como ele fica durante a limpeza?\" → Evita fugas e acidentes.",
+            "\"Tem alguma área que eu não devo limpar? Objeto frágil?\" → Evita invasão e quebras.",
+            "\"Onde ficam os produtos e a água? Posso usar os seus?\" → Define o ponto de partida.",
+            "\"Até que horas você precisa que eu termine?\" → Organiza o ritmo."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>Alinhamento de expectativa:</strong> prometa apenas o que está dentro do serviço. Para manchas antigas, a resposta segura é: <em>\"Vou melhorar bastante o aspecto, mas preciso ser honesta: se for antiga, não posso prometer que sai 100%.\"</em>"
+        },
+        {
+          "t": "h",
+          "html": "O Escopo: o que entra e o que não entra."
+        },
+        {
+          "t": "p",
+          "html": "São três categorias de serviço, cada uma com tempo e preço próprios:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Limpeza pesada</strong> (faxina de fundo): primeira visita ou sujidade acumulada. Mais longa, mais intensa.",
+            "<strong>Limpeza de manutenção</strong>: visitas periódicas em casas já higienizadas. Mais rápida.",
+            "<strong>Serviços de lavanderia</strong>: lavar, secar, dobrar, passar. Categoria separada, com preço próprio."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "Quando as categorias se misturam sem ajuste — a lavanderia \"entrando de graça\" dentro da faxina — alguém está trabalhando de graça. E esse alguém é você."
+        },
+        {
+          "t": "p",
+          "html": "<strong>A fórmula para negociar extras:</strong> reconhecer o pedido + definir como extra + oferecer as opções. <em>\"Consigo sim! Como é um serviço além do combinado, eu posso incluir hoje por um valor de extra, ou agendamos para a próxima visita. O que você prefere?\"</em>"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Escopo",
+          "definicao": "O limite exato do que será feito e cobrado naquele serviço. É a \"cerca\" que protege o seu tempo e o seu bolso."
+        },
+        {
+          "termo": "Desvio de função",
+          "definicao": "Quando tarefas que não foram combinadas vão entrando de mansinho: \"já que está aqui, lava umas roupas?\", \"essas louças da pia...\". Cada \"sim\" automático rouba minutos do tempo planejado."
+        },
+        {
+          "termo": "Entrevista inicial",
+          "definicao": "A conversa de 5 minutos antes de começar. Não é burocracia: é a proteção contra retrabalho, mal-entendido e cliente insatisfeito."
+        },
+        {
+          "termo": "Giro de reconhecimento",
+          "definicao": "A volta rápida pela casa com o cliente, olhando superfícies, avaliando estado, mapeando a ordem de trabalho. Você já está trabalhando enquanto \"conhece a casa\"."
+        },
+        {
+          "termo": "Limpeza pesada",
+          "definicao": "Faxina de fundo. Primeira visita ou casa com sujidade acumulada. Mais longa, mais cara, cria o padrão."
+        },
+        {
+          "termo": "Limpeza de manutenção",
+          "definicao": "Manter o padrão em visitas periódicas. Mais rápida, sustenta a agenda cheia mês após mês."
+        },
+        {
+          "termo": "Lavanderia (como categoria)",
+          "definicao": "Lavar, secar, dobrar e passar roupas. NÃO é \"parte da faxina\". É serviço separado com tempo e preço próprios."
+        },
+        {
+          "termo": "Fórmula do extra",
+          "definicao": "Reconhecer + definir como extra + oferecer opções. Nunca aceitar de graça, nunca recusar com grosseria."
+        }
+      ],
+      "frasesChave": [
+        "Consigo sim! Como é um serviço além do combinado, eu posso incluir hoje por um valor de extra, ou agendamos para a próxima visita. O que você prefere?",
+        "Vou melhorar bastante o aspecto, mas preciso ser honesta: se a mancha for antiga, não posso prometer que sai 100%.",
+        "Então hoje o meu foco é a cozinha e o banheiro de cima a baixo, e nos outros cômodos faço a manutenção padrão. Está certo assim?"
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Memorize o roteiro de 6 perguntas da entrevista inicial. Simule em voz alta diante de um espelho, cronometrando para garantir execução inferior a 5 minutos. Depois, simule a resposta para o seguinte pedido: a cliente pede para lavar, secar e passar uma pilha de roupas no meio de uma limpeza de manutenção de 4 horas."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Escopo",
+          "verso": "O limite exato do que será feito e cobrado naquele serviço. É a \"cerca\" que protege o seu tempo e o seu bolso."
+        },
+        {
+          "frente": "Desvio de função",
+          "verso": "Quando tarefas que não foram combinadas vão entrando de mansinho: \"já que está aqui, lava umas roupas?\", \"essas louças da pia...\". Cada \"sim\" automático rouba minutos do tempo planejado."
+        },
+        {
+          "frente": "Entrevista inicial",
+          "verso": "A conversa de 5 minutos antes de começar. Não é burocracia: é a proteção contra retrabalho, mal-entendido e cliente insatisfeito."
+        },
+        {
+          "frente": "Giro de reconhecimento",
+          "verso": "A volta rápida pela casa com o cliente, olhando superfícies, avaliando estado, mapeando a ordem de trabalho. Você já está trabalhando enquanto \"conhece a casa\"."
+        },
+        {
+          "frente": "Limpeza pesada",
+          "verso": "Faxina de fundo. Primeira visita ou casa com sujidade acumulada. Mais longa, mais cara, cria o padrão."
+        },
+        {
+          "frente": "Limpeza de manutenção",
+          "verso": "Manter o padrão em visitas periódicas. Mais rápida, sustenta a agenda cheia mês após mês."
+        },
+        {
+          "frente": "Lavanderia (como categoria)",
+          "verso": "Lavar, secar, dobrar e passar roupas. NÃO é \"parte da faxina\". É serviço separado com tempo e preço próprios."
+        },
+        {
+          "frente": "Fórmula do extra",
+          "verso": "Reconhecer + definir como extra + oferecer opções. Nunca aceitar de graça, nunca recusar com grosseria."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Consigo sim! Como é um serviço além do combinado, eu posso incluir hoje por um valor de extra, ou agendamos para a próxima visita. O que você prefere?"
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual é a resposta correta quando o cliente aponta uma mancha antiga no piso durante a entrevista?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Informar que vai melhorar o aspecto, mas ser honesta sobre a possibilidade de não sair 100%."
+            },
+            {
+              "letra": "B",
+              "texto": "Prometer que vai remover usando um produto mais forte."
+            },
+            {
+              "letra": "C",
+              "texto": "Ignorar a mancha para evitar conflito e não tocar no assunto."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "Prometer o impossível (B) destrói a percepção de valor quando a mancha não sai. Ignorar (C) gera frustração quando o cliente nota que a mancha continua. A diretriz do método exige honestidade técnica: melhorar o que der, sem criar falsa expectativa."
+        },
+        {
+          "pergunta": "Qual a função primária da \"Entrevista Inicial\" de 5 minutos antes de iniciar o serviço?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Negociar descontos e oferecer brindes de fidelização."
+            },
+            {
+              "letra": "B",
+              "texto": "Evitar retrabalho, mapear riscos (pets, alergias) e alinhar o escopo exato do serviço."
+            },
+            {
+              "letra": "C",
+              "texto": "Inspecionar a qualidade dos produtos de limpeza fornecidos pelo cliente."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "A entrevista é uma ferramenta de proteção contra mal-entendidos, danos e desvios de função não remunerados."
+        },
+        {
+          "pergunta": "Como a \"Fórmula do extra\" protege o tempo e a renda da profissional?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Reconhecendo o pedido, definindo-o como extra cobrado e oferecendo opções de execução."
+            },
+            {
+              "letra": "B",
+              "texto": "Recusando automaticamente qualquer pedido fora do escopo inicial."
+            },
+            {
+              "letra": "C",
+              "texto": "Aceitando o pedido como cortesia para garantir a gorjeta no final do serviço."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "A fórmula (Reconhecer + Definir como extra + Oferecer opções) mantém a cordialidade sem permitir o trabalho gratuito. ---"
+        }
+      ],
+      "simulacao": {
+        "cenario": "No meio de uma limpeza de manutenção de 4 horas, a cliente pede para lavar, secar e passar uma pilha de roupas, dizendo que \"não vai tomar seu tempo\" e que \"é rapidinho\". Aplique o protocolo de escopo e a fórmula do extra para responder de forma educada, firme e profissional, mantendo a relação comercial intacta e protegendo as suas 4 horas planejadas.\n\n---",
+        "pergunta": "Como você responde ao pedido de lavar e passar roupas no meio das 4 horas?",
+        "opcoes": [
+          {
+            "texto": "Reconhecer, definir e oferecer: “Consigo sim! Como lavanderia é um serviço à parte, posso incluir hoje por um valor de extra, ou agendamos para a próxima visita. O que você prefere?”",
+            "consequencia": "A lavanderia é uma categoria com tempo e preço próprios — nunca “parte da faxina”. Ao oferecer duas opções você preserva as 4 horas planejadas, mantém a relação comercial e ainda pode faturar mais no mesmo dia.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Aceitar “só as camisas” de graça, porque “é rapidinho”.",
+            "consequencia": "Desvio de função clássico: 30 minutos roubados são meia hora trabalhada de graça. E o “rapidinho” se repete na próxima visita — o cliente se acostuma com o extra sem preço.",
+            "avaliacao": "errada"
+          },
+          {
+            "texto": "Explicar apenas que lavanderia não está no combinado e seguir limpando.",
+            "consequencia": "O escopo está correto, mas a resposta incompleta: sem a fórmula do extra (reconhecer + definir + opções), a cliente ouve só um “não” e a relação comercial fica tensa.",
+            "avaliacao": "atencao"
+          }
+        ]
+      }
+    }
+  ]
+}

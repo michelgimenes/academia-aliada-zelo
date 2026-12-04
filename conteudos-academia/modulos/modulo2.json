@@ -1,0 +1,1054 @@
+{
+  "id": 2,
+  "titulo": "O Arsenal da Limpeza (Equipamentos e Materiais)",
+  "resumo": "Ferramentas de alta performance, fibras, cores e estação móvel",
+  "icone": "ferramentas",
+  "fonte": "Limpeza Visionária v1.0, Módulo 2 (Aulas 2.1 a 2.7).",
+  "topicos": [
+    {
+      "id": "2.1",
+      "modulo": 2,
+      "titulo": "Equipamentos de Alta Performance e Ergonomia",
+      "objetivos": [
+        "Operar o Rodo Twister, Suporte LT e Rodinho de Vidro com biomecânica correta",
+        "identificar os ajustes ergonômicos de cabos e pegadas"
+      ],
+      "conteudo": [
+        {
+          "t": "p",
+          "html": "As três ferramentas principais do método têm três coisas em comum: são manuais (não exigem eletricidade nem manutenção complicada), são baratas (cabem no bolso de quem está começando) e foram pensadas para economizar o seu corpo. Não é o equipamento que faz mágica — é a combinação da ferramenta certa com o movimento certo."
+        },
+        {
+          "t": "h",
+          "html": "O Rodo Twister: a \"pá de limpeza\" dos pisos."
+        },
+        {
+          "t": "p",
+          "html": "É um rodo de lâmina larga e flexível de borracha, com cabo ajustável. Serve para recolher água e resíduos úmidos de pisos após a limpeza — banheiro, cozinha, área de serviço, varanda."
+        },
+        {
+          "t": "p",
+          "html": "Como usar:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "Ajuste o cabo na altura do seu peito, com a lâmina levemente inclinada em relação ao piso.",
+            "Comece sempre do ponto mais distante da porta.",
+            "Puxe a água em movimentos longos e contínuos, em direção a um único ponto perto da saída. Cada movimento longo vale mais que dez movimentos curtos.",
+            "Feche a \"linha\" de água perto da porta e recolha o restante com pano cinza/branco."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>Ergonomia do Rodo:</strong> a força vem do peso do corpo, não do punho. Segure o cabo com uma mão na ponta, ombro relaxado. O movimento de puxar vem do tronco. Punho travado e movimento curto repetido é a receita para inflamar o braço antes do meio-dia."
+        },
+        {
+          "t": "h",
+          "html": "O Suporte LT (Limpa Tudo): a \"mão comprida\" da profissional."
+        },
+        {
+          "t": "p",
+          "html": "É um suporte plano e largo que prende a microfibra na base, acoplado a um cabo comprido. Na prática, é a sua mão esticada a um metro de distância. Serve para limpar pisos em pé (sem abaixar a coluna), paredes, portas, batentes e áreas altas alcançáveis."
+        },
+        {
+          "t": "p",
+          "html": "Como usar: dobre a microfibra ao meio, encaixe no centro do suporte, dobre as bordas para trás para firmar. Úmido e bem torcido para pisos; seco ou levemente úmido para poeira em superfícies e alturas. O movimento é sempre em faixas de \"S\" ou \"Z\", sem voltar sobre a faixa já limpa."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Por que poupa a coluna:</strong> cada abaixada desnecessária é cobrança na lombar. Com o cabo comprido, o piso inteiro se limpa em pé — e as alturas se limpam sem banqueta e sem esforço de braços esticados."
+        },
+        {
+          "t": "h",
+          "html": "O Rodinho de Vidro: o acabamento que impressiona."
+        },
+        {
+          "t": "p",
+          "html": "Rodo pequeno de mão, com lâmina de borracha macia, feito para vidros e espelhos."
+        },
+        {
+          "t": "p",
+          "html": "Como usar:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "Borrife o produto no pano azul (nunca direto no espelho — respingo molha molduras e parede).",
+            "Passe a microfibra úmida para soltar a sujeira.",
+            "Rode em faixas contínuas de cima para baixo, cada faixa encostando levemente na anterior. Seque a lâmina com um pano seco entre uma faixa e outra — é esse detalhe que evita marcas.",
+            "Termine as bordas e cantos com o pano azul seco."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>Regra de ouro:</strong> o rodo nunca volta para trás dentro da mesma faixa. Se precisar repetir um trecho, recomece a faixa inteira."
+        },
+        {
+          "t": "h",
+          "html": "Ergonomia geral (para todas as ferramentas):"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Cabo na altura do peito/cintura — nunca trabalhando dobrado sobre a ferramenta.",
+            "Movimentos longos e contínuos — o movimento curto repetido inflama o punho.",
+            "Troque de mão nos serviços longos e varie a posição a cada cômodo.",
+            "Pausa de 30 segundos por cômodo para soltar a pegada e sacudir os braços.",
+            "Deixe as ferramentas trabalharem por você: lâminas e cabos existem para substituir força."
+          ]
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Rodo Twister",
+          "definicao": "O rodo de lâmina larga e flexível para puxar água de pisos. Substitui o rodo comum com metade do esforço."
+        },
+        {
+          "termo": "Suporte LT (Limpa Tudo)",
+          "definicao": "O suporte com cabo comprido que prende a microfibra. É a sua \"mão esticada\" que limpa piso e altura sem você abaixar a coluna."
+        },
+        {
+          "termo": "Rodinho de Vidro",
+          "definicao": "O rodo pequeno de mão para vidros e espelhos. O segredo está em secar a lâmina entre as faixas."
+        },
+        {
+          "termo": "Movimento longo contínuo",
+          "definicao": "Puxar de uma vez, do início ao fim da faixa, sem parar no meio. É o oposto do \"vai-e-vem curtinho\" que cansa o punho."
+        },
+        {
+          "termo": "Ergonomia",
+          "definicao": "Ajustar o trabalho ao seu corpo (e não o contrário). Na prática: cabo na altura certa, força do tronco, pausas curtas."
+        },
+        {
+          "termo": "Lâmina com vinco",
+          "definicao": "Quando a borracha do rodo fica com uma marca permanente. Deixa linha de água na superfície. Hora de trocar."
+        }
+      ],
+      "frasesChave": [
+        "O rodo nunca volta para trás dentro da mesma faixa.",
+        "A força vem do peso do corpo, não do punho.",
+        "Cada movimento longo vale mais que dez movimentos curtos.",
+        "Cabo na altura do peito, ombro relaxado, movimento do tronco."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Monte o Suporte LT dobrando a microfibra corretamente para travar nas bordas. Execute a varredura em \"S\" num piso de 10m² sem curvar a coluna. Depois, pratique o Rodinho de Vidro num espelho: 4 faixas contínuas de cima para baixo, secando a lâmina entre cada uma. Observe o resultado contra a luz."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Rodo Twister",
+          "verso": "O rodo de lâmina larga e flexível para puxar água de pisos. Substitui o rodo comum com metade do esforço."
+        },
+        {
+          "frente": "Suporte LT (Limpa Tudo)",
+          "verso": "O suporte com cabo comprido que prende a microfibra. É a sua \"mão esticada\" que limpa piso e altura sem você abaixar a coluna."
+        },
+        {
+          "frente": "Rodinho de Vidro",
+          "verso": "O rodo pequeno de mão para vidros e espelhos. O segredo está em secar a lâmina entre as faixas."
+        },
+        {
+          "frente": "Movimento longo contínuo",
+          "verso": "Puxar de uma vez, do início ao fim da faixa, sem parar no meio. É o oposto do \"vai-e-vem curtinho\" que cansa o punho."
+        },
+        {
+          "frente": "Ergonomia",
+          "verso": "Ajustar o trabalho ao seu corpo (e não o contrário). Na prática: cabo na altura certa, força do tronco, pausas curtas."
+        },
+        {
+          "frente": "Lâmina com vinco",
+          "verso": "Quando a borracha do rodo fica com uma marca permanente. Deixa linha de água na superfície. Hora de trocar."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "O rodo nunca volta para trás dentro da mesma faixa."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Por que o movimento curto e repetido com o Rodo Twister deve ser evitado?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Porque a lâmina de borracha desgasta mais rápido."
+            },
+            {
+              "letra": "B",
+              "texto": "Porque inflama o punho e desperdiça energia que poderia vir do tronco."
+            },
+            {
+              "letra": "C",
+              "texto": "Porque o piso risca com o atrito repetido da borracha."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "A ergonomia do método dita que movimentos longos utilizam o tronco e o peso do corpo. Movimentos curtos e repetidos transferem toda a carga articular para o punho, causando inflamação. A opção (A) confunde desgaste de material com problema ergonômico. A opção (C) é incorreta: borracha flexível não risca piso."
+        },
+        {
+          "pergunta": "Qual a função ergonômica do Suporte LT (Limpa Tudo) na rotina da profissional?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Substituir a escada para limpeza de fachadas externas."
+            },
+            {
+              "letra": "B",
+              "texto": "Aumentar a pressão mecânica sobre rejunte de porcelanato."
+            },
+            {
+              "letra": "C",
+              "texto": "Permitir a limpeza de pisos em pé e áreas altas sem curvar a lombar ou esticar os braços excessivamente."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "O cabo comprido atua como uma \"mão esticada\", preservando a coluna e os ombros de flexões e extensões repetitivas."
+        },
+        {
+          "pergunta": "Qual o detalhe crítico no uso do Rodinho de Vidro para evitar marcas no espelho?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Secar a lâmina de borracha com um pano seco entre cada faixa contínua."
+            },
+            {
+              "letra": "B",
+              "texto": "Aplicar o produto diretamente no vidro para diluir a gordura."
+            },
+            {
+              "letra": "C",
+              "texto": "Fazer movimentos circulares rápidos para espalhar a umidade."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "A lâmina molhada arrasta resíduos e deixa linhas visíveis; a lâmina seca garante o acabamento cristalino."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Você precisa limpar um banheiro com piso encharcado e um espelho grande cheio de marcas de pasta de dente. Detalhe a sequência exata: qual ferramenta usa primeiro, em qual direção puxa a água, como seca a lâmina do rodinho entre as faixas, e onde posiciona a Estação Móvel para não pisar no que já está limpo.\n\n---",
+        "pergunta": "Qual sequência e quais ferramentas você usa neste banheiro encharcado?",
+        "opcoes": [
+          {
+            "texto": "Produtos de tempo de ação no vaso e box no minuto zero; puxar a água com o Rodo Twister do ponto mais distante até a porta em movimentos longos; espelho com produto no pano azul e Rodinho de Vidro em faixas de cima para baixo, secando a lâmina entre as faixas; Estação Móvel junto à entrada.",
+            "consequencia": "Sequência perfeita: o tempo de ação trabalha enquanto você puxa a água; cada movimento longo vale dez curtos; a lâmina seca evita marcas no espelho; e a estação fora do caminho impede pisar no que já está limpo. Ergonomia e acabamento de elite no mesmo roteiro.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Borrifar o limpa-vidros direto no espelho e secar com o mesmo pano que puxou a água do piso.",
+            "consequencia": "Dois erros graves: o respingo direto molha molduras e parede; e o pano do piso contamina o espelho — sujeira do chão em superfície brilhante, além de deixar marcas. Pano azul para vidro, sempre aplicado no pano.",
+            "avaliacao": "errada"
+          },
+          {
+            "texto": "Puxar a água com movimentos curtos e rápidos, repetindo as mesmas passadas.",
+            "consequencia": "Movimento curto e repetido inflama o punho e desperdiça a energia que viria do tronco. A força vem do peso do corpo, com o cabo na altura do peito — cada movimento longo economiza tempo e articulação.",
+            "avaliacao": "atencao"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2.2",
+      "modulo": 2,
+      "titulo": "Guia das Fibras, Sistema de Cores e Esponja Mágica",
+      "objetivos": [
+        "Classificar microfibras por gramatura",
+        "aplicar o sistema de cores para bloquear contaminação cruzada",
+        "restringir o uso da esponja mágica a superfícies seguras"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "O problema do pano de chão velho."
+        },
+        {
+          "t": "p",
+          "html": "Todo mundo reconhece: aquela peça de algodão gasta, reutilizada por meses, que serve para tudo — piso, pia, janela, vaso. Ele tem três defeitos que sabotam o seu trabalho:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Empurra a sujeira</strong> em vez de recolher (o algodão gasto se lisa com o tempo).",
+            "<strong>Solta fiapos</strong> que grudam nas superfícies brilhantes.",
+            "<strong>Guarda cheiro e bactéria</strong> mesmo depois de lavado."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "E o pior: quando um único pano serve para tudo, a sujeira do banheiro viaja até a bancada da cozinha. Isso tem nome: contaminação cruzada. Acabar com o pano velho não é luxo — é a base do padrão profissional."
+        },
+        {
+          "t": "h",
+          "html": "Microfibra: o pano que \"agarra\" a sujeira."
+        },
+        {
+          "t": "p",
+          "html": "A microfibra é feita de milhares de fibras fininhas que funcionam como milhares de mãos pequenas: elas agarram a poeira, recolhem o líquido e retêm a sujeira no pano — em vez de empurrar tudo de lugar em lugar. Por isso limpa com menos produto e menos esforço."
+        },
+        {
+          "t": "p",
+          "html": "Quando a microfibra está limpa e em bom estado, você sente: ela \"morde\" a superfície. Quando está saturada ou envelhecida, ela desliza e empurra — aí é hora de lavar ou aposentar."
+        },
+        {
+          "t": "h",
+          "html": "Gramatura na prática (sem números complicados):"
+        },
+        {
+          "t": "p",
+          "html": "Gramatura é só a espessura do tecido. Quanto mais espesso, mais líquido absorve. Você não precisa memorizar números — a espessura se sente no toque:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>Fina e macia:</strong> para vidros, espelhos e acabamentos brilhantes. Deixa pouquíssimo fiapo e dá brilho.",
+            "<strong>Média:</strong> para uso geral do dia a dia — bancadas, móveis, eletrodomésticos.",
+            "<strong>Espessa:</strong> para absorção grande — banheiros, pisos, recolher água."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "O sistema de cores: sua barreira contra a contaminação cruzada."
+        },
+        {
+          "t": "p",
+          "html": "\"Contaminação cruzada\" é levar a sujeira de um lugar para outro com o mesmo pano. A solução é simples e barata: <strong>uma cor por área, sem exceção.</strong>"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Cor",
+            "Área de uso"
+          ],
+          "rows": [
+            [
+              "<strong>Azul</strong>",
+              "Vidros, espelhos e acabamentos brilhantes"
+            ],
+            [
+              "<strong>Verde</strong>",
+              "Cozinha e superfícies que tocam alimentos"
+            ],
+            [
+              "<strong>Amarelo</strong>",
+              "Banheiro em geral — bancada, box, torneiras"
+            ],
+            [
+              "<strong>Vermelho</strong>",
+              "Vaso sanitário (interior e exterior) — NUNCA em outro lugar"
+            ],
+            [
+              "<strong>Cinza ou branco</strong>",
+              "Pisos e uso geral"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "Compre o kit com as cinco cores e sempre mais de um pano por cor (um em uso, um limpo de reserva). Quando o pano vira \"uma cor por área\", você nunca mais leva sujeira do vaso para onde as crianças comem."
+        },
+        {
+          "t": "h",
+          "html": "A Esponja Mágica: a borracha que apaga sujeira."
+        },
+        {
+          "t": "p",
+          "html": "É uma esponja de espuma densa que funciona como uma borracha de lápis para a casa. Molhada, remove marcas com pouco esforço e quase sem produto."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Onde usar:</strong> marcas de mão e sapato em paredes com tinta lavável, rodapés, portas, batentes, sujeira seca em cantos, marcas em eletrodomésticos brancos, interruptores (com a esponja apenas úmida — nunca escorrendo, por causa da eletricidade)."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Onde NUNCA usar:</strong> inox polido, madeira envernizada, pedra polida (mármore e granito), telas de TV, superfícies com tinta fosca. A esponja esfrega por baixo com leveza e pode opacar o brilho."
+        },
+        {
+          "t": "p",
+          "html": "<strong>Três regras de uso:</strong> sempre úmida (nunca seca), sempre com movimento leve (não precisa força), sempre com teste em um cantinho discreto antes de usar em superfície nova."
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Contaminação cruzada",
+          "definicao": "Levar a sujeira (e bactérias) de um lugar para outro com o mesmo pano. Exemplo: limpar o vaso e depois a bancada da cozinha com o mesmo pano. O sistema de cores existe para impedir isso."
+        },
+        {
+          "termo": "Gramatura",
+          "definicao": "A espessura do tecido. Na prática: fina = brilho, média = dia a dia, espessa = absorção. Você sente no toque."
+        },
+        {
+          "termo": "Sistema de cores",
+          "definicao": "A regra inegociável: azul para vidros, verde para cozinha, amarelo para banheiro, vermelho para vaso, cinza para pisos. Uma cor por área, sem exceção."
+        },
+        {
+          "termo": "Esponja Mágica",
+          "definicao": "A \"borracha de sujeira\". Remove marcas com leveza. Mas é abrasiva: nunca em superfícies de brilho delicado."
+        },
+        {
+          "termo": "Microfibra saturada",
+          "definicao": "Quando o pano já \"agarrou\" tanta sujeira que começa a deslizar e empurrar em vez de recolher. Hora de trocar a face ou trocar o pano."
+        },
+        {
+          "termo": "\"Morder\" a superfície",
+          "definicao": "A sensação tátil da microfibra limpa e em bom estado: ela \"agarra\" levemente. Se desliza lisa, está saturada ou envelhecida."
+        }
+      ],
+      "frasesChave": [
+        "Uma cor por área, sem exceção.",
+        "Esponja mágica: sempre úmida, movimento leve, teste em canto discreto.",
+        "Quando a microfibra desliza em vez de morder, é hora de trocar.",
+        "O pano velho empurra, solta fiapos e contamina. Microfibra é o padrão."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Separe fisicamente 5 panos e etiquete-os conforme o código de cores. Realize o teste de absorção: molhe uma bancada e seque com microfibra espessa. Depois tente com um pano de algodão velho. Compare: qual absorveu mais? Qual deixou fiapos? Qual \"mordeu\" a superfície?"
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Contaminação cruzada",
+          "verso": "Levar a sujeira (e bactérias) de um lugar para outro com o mesmo pano. Exemplo: limpar o vaso e depois a bancada da cozinha com o mesmo pano. O sistema de cores existe para impedir isso."
+        },
+        {
+          "frente": "Gramatura",
+          "verso": "A espessura do tecido. Na prática: fina = brilho, média = dia a dia, espessa = absorção. Você sente no toque."
+        },
+        {
+          "frente": "Sistema de cores",
+          "verso": "A regra inegociável: azul para vidros, verde para cozinha, amarelo para banheiro, vermelho para vaso, cinza para pisos. Uma cor por área, sem exceção."
+        },
+        {
+          "frente": "Esponja Mágica",
+          "verso": "A \"borracha de sujeira\". Remove marcas com leveza. Mas é abrasiva: nunca em superfícies de brilho delicado."
+        },
+        {
+          "frente": "Microfibra saturada",
+          "verso": "Quando o pano já \"agarrou\" tanta sujeira que começa a deslizar e empurrar em vez de recolher. Hora de trocar a face ou trocar o pano."
+        },
+        {
+          "frente": "\"Morder\" a superfície",
+          "verso": "A sensação tátil da microfibra limpa e em bom estado: ela \"agarra\" levemente. Se desliza lisa, está saturada ou envelhecida."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Uma cor por área, sem exceção."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Em qual situação o uso da Esponja Mágica causará dano à superfície?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Remover marcas de sapato em parede com tinta lavável."
+            },
+            {
+              "letra": "B",
+              "texto": "Limpar interruptores com a esponja apenas úmida."
+            },
+            {
+              "letra": "C",
+              "texto": "Remover manchas em bancada de mármore polido."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "A esponja mágica age como lixa microscópica. Em superfícies de brilho delicado (pedras polidas, verniz, inox polido), ela remove o acabamento e opaca. As opções (A) e (B) são usos aprovados no manual."
+        },
+        {
+          "pergunta": "Qual a regra inegociável do sistema de cores de microfibras?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Uma cor estrita por área (ex: vermelho só para vaso), sem exceção, para evitar contaminação cruzada."
+            },
+            {
+              "letra": "B",
+              "texto": "Usar a cor mais escura para as áreas mais sujas."
+            },
+            {
+              "letra": "C",
+              "texto": "Lavar todas as cores juntas na máquina para economizar água."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "O sistema de cores é a barreira física e visual contra a transferência de bactérias de áreas contaminadas para áreas de alimentação."
+        },
+        {
+          "pergunta": "O que indica sensorialmente que uma microfibra está saturada e deve ter sua face trocada?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "O pano começa a soltar cheiro de produto químico."
+            },
+            {
+              "letra": "B",
+              "texto": "O pano desliza liso e empurra a sujeira em vez de \"morder\" a superfície."
+            },
+            {
+              "letra": "C",
+              "texto": "O pano muda de cor devido à reação com o pH do produto."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "A microfibra limpa tem textura de \"garra\". Quando saturada, perde a capacidade de retenção e passa a espalhar o resíduo."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Ao chegar numa casa nova, a cliente oferece um único balde com um pano cinza escuro e desgastado para limpar a cozinha e o banheiro. Ela diz: \"É o que tem, pode usar.\" Execute o protocolo de adaptação utilizando o seu kit básico de sobrevivência (3 microfibras, esponja mágica, espátula, luvas, borrifador vazio) sem ofender a cliente e sem usar o pano velho.\n\n---",
+        "pergunta": "Como você adapta o serviço sem ofender a cliente e sem usar o pano velho?",
+        "opcoes": [
+          {
+            "texto": "Agradecer, explicar com leveza que leva panos próprios por área (cozinha, banheiro, piso) para proteger as superfícies, e executar com o kit de sobrevivência: microfibras por cor, esponja mágica, espátula, luvas e borrifador rotulado.",
+            "consequencia": "Você manteve a barreira contra contaminação cruzada sem criticar a casa: uma cor por área, sem exceção. O pano velho empurra sujeira, solta fiapos e guarda cheiro — a microfibra “morde” e recolhe. Resultado de padrão, relação intacta.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Usar o pano da cliente mesmo, separando “lados” do pano para cada ambiente.",
+            "consequencia": "O algodão velho não recolhe: empurra, solta fiapos e guarda bactéria mesmo lavado. A sujeira do banheiro viaja para a bancada da cozinha — contaminação cruzada dentro do mesmo pano.",
+            "avaliacao": "errada"
+          },
+          {
+            "texto": "Recusar o pano apontando o problema: “Esse pano aí não serve, está velho”.",
+            "consequencia": "Nunca critique o que a casa oferece. A postura profissional adapta com o próprio kit e comunica com educação — crítica desnecessária machuca a relação e a sua imagem.",
+            "avaliacao": "atencao"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2.3",
+      "modulo": 2,
+      "titulo": "Pulverização Estratégica e Estação Móvel",
+      "objetivos": [
+        "Calcular a economia de diluição em borrifadores",
+        "montar a estação móvel por zonas de acesso",
+        "selecionar o kit específico por cômodo"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "Por que tudo vai em borrifador."
+        },
+        {
+          "t": "p",
+          "html": "Trabalhar com o produto direto da embalagem (derramando no balde ou molhando o pano na garrafa) tem três custos:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "Você <strong>desperdiça produto</strong> (doses maiores do que a superfície precisa).",
+            "Você <strong>perde tempo</strong> (cada ida até a embalagem é um deslocamento).",
+            "Você <strong>molha demais</strong> (excesso vira resíduo — e resíduo é o \"adesivo\" que puxa poeira)."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "O borrifador resolve os três de uma vez: dose controlada, produto sempre na mão e superfície molhada só no necessário. Diluindo corretamente, a economia de insumos chega a ficar na casa dos <strong>70% por mês</strong>."
+        },
+        {
+          "t": "h",
+          "html": "Identificação: nunca um borrifador \"enigmático\"."
+        },
+        {
+          "t": "p",
+          "html": "As regras são inegociáveis:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Um borrifador para cada tipo de solução (multiuso neutro, limpa-vidros, desengordurante, desincrustante).",
+            "Etiqueta clara em todos: <strong>nome da solução, proporção usada e data de preparo.</strong>",
+            "Cores de tampa diferentes ajudam a identificar de relance.",
+            "<strong>Nunca</strong> reutilize embalagem de bebida ou alimento como borrifador — o risco de alguém beber o conteúdo é real e gravíssimo.",
+            "<strong>Nunca</strong> misture sobras de produtos no mesmo borrifador."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "Um borrifador sem etiqueta é uma bomba de erro esperando para explodir: você mesma pode esquecer o que tem ali dentro."
+        },
+        {
+          "t": "h",
+          "html": "Borrifar no pano × borrifar na superfície:"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Quando",
+            "Onde borrifar",
+            "Por quê"
+          ],
+          "rows": [
+            [
+              "Superfícies delicadas, perto de eletrônicos, madeira, vidros",
+              "<strong>No pano</strong> (2-3 borrifadas)",
+              "Você controla a quantidade e evita névoa onde não deve"
+            ],
+            [
+              "Áreas grandes ou muito sujas (box, vaso, bancada engordurada)",
+              "<strong>Na superfície</strong> (movimento de leque)",
+              "O produto precisa cobrir toda a área e agir (tempo de ação)"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "html": "Regra prática: 2 a 3 borrifadas bastam em qualquer superfície padrão. Se você borrifou dez vezes e a sujeira continua, o problema não é quantidade — é o produto errado ou falta de tempo de ação."
+        },
+        {
+          "t": "h",
+          "html": "A Estação Móvel: o seu \"quartel-general\" anda com você."
+        },
+        {
+          "t": "p",
+          "html": "Quantas vezes você parou o serviço para buscar um pano limpo, um produto, uma escova? Cada volta é um minuto ou dois — e ao longo do serviço somam dezenas de minutos de caminhada que não limpam nada."
+        },
+        {
+          "t": "p",
+          "html": "A Estação Móvel é um balde ou caddy com alça e compartimentos que carrega tudo o que você usa com frequência. Layout em zonas:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>Um lado:</strong> panos por cor, dobrados e empilhados em ordem.",
+            "<strong>Centro:</strong> borrifadores rotulados, sempre com tampa.",
+            "<strong>Outro lado:</strong> itens pequenos (esponja mágica, espátula, escova).",
+            "<strong>Alça e bolsos:</strong> luvas, sacos de lixo dobrados, pano seco de acabamento.",
+            "<strong>Rodo Twister e Suporte LT:</strong> viajam apoiados no balde ou presos na mão."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "O kit por cômodo (carregar o certo, não tudo):"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "<strong>Banheiro:</strong> multiuso + desincrustante + panos azul, amarelo e vermelho + rodinho de vidro + esponja + escova.",
+            "<strong>Cozinha:</strong> desengordurante + multiuso + panos verde e cinza + Suporte LT + espátula.",
+            "<strong>Quartos e sala:</strong> multiuso + panos azul e cinza + cesta para objetos.",
+            "<strong>Sempre:</strong> luvas, saco de lixo e pano seco de acabamento."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "As quatro regras de ouro da estação:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "Tudo que você usa com frequência vai NA estação.",
+            "Se precisou voltar para buscar algo mais de duas vezes, ajuste a montagem no fim do dia.",
+            "A estação fica no ponto de apoio do cômodo — nunca no caminho de saída.",
+            "Tampas fechadas quando o produto não está em uso."
+          ]
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Estação Móvel",
+          "definicao": "O seu \"quartel-general\" ambulante. Balde ou caddy organizado que carrega tudo e vai com você de cômodo em cômodo. Elimina o vai-e-vem."
+        },
+        {
+          "termo": "Pulverização",
+          "definicao": "Aplicar o produto via gatilho do borrifador. Dose controlada: 2-3 disparos bastam."
+        },
+        {
+          "termo": "Diluição",
+          "definicao": "A proporção exata de produto em água, ditada pelo rótulo. É onde mora a economia de 70%."
+        },
+        {
+          "termo": "Borrifar no pano",
+          "definicao": "Técnica para superfícies delicadas: o produto vai na microfibra, não na superfície. Evita respingo e excesso."
+        },
+        {
+          "termo": "Borrifar na superfície",
+          "definicao": "Técnica para áreas grandes/tempo de ação: o produto cobre a área e age enquanto você faz outra coisa."
+        },
+        {
+          "termo": "Caddy",
+          "definicao": "O organizador com alça e compartimentos. Pode ser um balde com divisórias ou uma cesta plástica com bolso."
+        }
+      ],
+      "frasesChave": [
+        "Um borrifador sem etiqueta é uma bomba de erro esperando para explodir.",
+        "Tudo o que você usa com frequência vai NA estação.",
+        "2 a 3 borrifadas bastam. Se não resolve, o problema é o produto ou o tempo de ação — não a quantidade.",
+        "Se precisou voltar mais de duas vezes, ajuste a estação no fim do dia."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Monte a Estação Móvel simulada. Liste exatamente quais itens (cores de panos e tipos de borrifadores) devem ir para o kit do Banheiro versus o kit da Cozinha. Depois, simule um serviço de 3 cômodos e conte quantas vezes precisaria \"voltar\" para buscar algo. Se for mais de 2, reorganize."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Estação Móvel",
+          "verso": "O seu \"quartel-general\" ambulante. Balde ou caddy organizado que carrega tudo e vai com você de cômodo em cômodo. Elimina o vai-e-vem."
+        },
+        {
+          "frente": "Pulverização",
+          "verso": "Aplicar o produto via gatilho do borrifador. Dose controlada: 2-3 disparos bastam."
+        },
+        {
+          "frente": "Diluição",
+          "verso": "A proporção exata de produto em água, ditada pelo rótulo. É onde mora a economia de 70%."
+        },
+        {
+          "frente": "Borrifar no pano",
+          "verso": "Técnica para superfícies delicadas: o produto vai na microfibra, não na superfície. Evita respingo e excesso."
+        },
+        {
+          "frente": "Borrifar na superfície",
+          "verso": "Técnica para áreas grandes/tempo de ação: o produto cobre a área e age enquanto você faz outra coisa."
+        },
+        {
+          "frente": "Caddy",
+          "verso": "O organizador com alça e compartimentos. Pode ser um balde com divisórias ou uma cesta plástica com bolso."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Um borrifador sem etiqueta é uma bomba de erro esperando para explodir."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Por que a diluição no borrifador é superior ao uso de baldes tradicionais com produto puro?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Porque elimina a necessidade de usar luvas durante o serviço."
+            },
+            {
+              "letra": "B",
+              "texto": "Porque faz o produto agir instantaneamente, sem precisar de tempo de espera."
+            },
+            {
+              "letra": "C",
+              "texto": "Porque controla a dose, evita resíduo na superfície e economiza até 70% de insumo."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "O controle volumétrico do borrifador impede o excesso que gera película (resíduo). A opção (A) é falsa: luvas são obrigatórias sempre, independente do método de aplicação. A opção (B) contradiz o Ciclo de Sinner: tempo de ação continua necessário."
+        },
+        {
+          "pergunta": "Qual a regra de identificação para borrifadores na Estação Móvel?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Etiqueta clara e inegociável contendo: nome da solução, proporção usada e data de preparo."
+            },
+            {
+              "letra": "B",
+              "texto": "Identificar pela cor do líquido e pelo cheiro."
+            },
+            {
+              "letra": "C",
+              "texto": "Manter os frascos originais dos fabricantes dentro do caddy."
+            }
+          ],
+          "correta": "A",
+          "justificativa": "Um borrifador sem etiqueta é um risco de segurança química e operacional, sujeito a erros de aplicação e misturas perigosas."
+        },
+        {
+          "pergunta": "Em quais superfícies a pulverização deve ser feita no pano e não direto na superfície?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Áreas grandes e muito sujas, como box de banheiro."
+            },
+            {
+              "letra": "B",
+              "texto": "Pisos de cerâmica e porcelanato com rejunte encardido."
+            },
+            {
+              "letra": "C",
+              "texto": "Superfícies delicadas, perto de eletrônicos, madeira e vidros."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "Borrifar no pano controla a umidade, evita névoa em componentes elétricos e previne o escorrimento que danifica madeira ou molduras."
+        }
+      ],
+      "simulacao": {
+        "cenario": "Durante o serviço, você percebe que precisou voltar à cozinha 3 vezes para buscar panos diferentes enquanto limpava a sala. Na terceira volta, percebe que também esqueceu o borrifador de multiuso. Reestruture o layout da sua Estação Móvel para o próximo serviço, corrigindo esta falha logística com base nas quatro regras de ouro.\n\n---",
+        "pergunta": "Como você reestrutura a Estação Móvel para o próximo serviço?",
+        "opcoes": [
+          {
+            "texto": "Montar kit por cômodo dentro da estação: panos por cor empilhados à esquerda, borrifadores rotulados no centro, itens pequenos à direita, luvas e sacos na alça; rodas ajustadas no fim do dia quando alguma volta for maior que duas.",
+            "consequencia": "As quatro regras de ouro aplicadas: tudo de frequência NA estação, ajuste no fim do dia, estação no ponto de apoio sem bloquear saída, tampas fechadas. O vai-e-vem de dezenas de minutos vira zero — e o multiuso nunca mais fica para trás.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Carregar TODOS os produtos e panos da casa dentro da estação, para nunca faltar nada.",
+            "consequencia": "Estação virou caixa: peso desnecessário, tampa aberta, itens misturados. Você perde tempo procurando dentro do próprio arsenal — carregar o certo por cômodo é mais rápido que carregar tudo.",
+            "avaliacao": "atencao"
+          },
+          {
+            "texto": "Manter como está “para não perder tempo”; no próximo serviço você se lembra do que falta.",
+            "consequencia": "Sem ajuste, o vai-e-vem se repete: três voltas por serviço somam dezenas de minutos que não limpam nada. Lembrete não substitui layout — quem corrige é a montagem por zonas.",
+            "avaliacao": "errada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2.4",
+      "modulo": 2,
+      "titulo": "Manutenção do Arsenal, Kit de Detalhamento e Adaptação",
+      "objetivos": [
+        "Executar a lavagem correta de microfibras",
+        "operar o kit de detalhamento em cantos críticos",
+        "improvisar ferramentas com segurança técnica"
+      ],
+      "conteudo": [
+        {
+          "t": "h",
+          "html": "Manutenção: por que é parte do trabalho, não um \"extra\"."
+        },
+        {
+          "t": "p",
+          "html": "Duas razões:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Higiene:</strong> pano usado carrega sujeira, cheiro e resíduo. Usá-lo de novo espalha o que você deveria remover. Usar pano de um cliente em outro é contaminação cruzada em série.",
+            "<strong>Durabilidade:</strong> ferramenta conservada dura meses e poupa dinheiro. Ferramenta abandonada se degrada em semanas."
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Como lavar as microfibras — a regra do \"SEM amaciante\":"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "Separe por cor/área (banheiro separado da cozinha; vermelho do vaso sempre por último).",
+            "Lave com água morna e detergente ou sabão simples.",
+            "<strong>NUNCA use amaciante.</strong> Este é o detalhe que mais mata microfibra. O amaciante deixa uma película escorregadia sobre as fibras. A microfibra \"agarra\" pela textura — com a película, ela deixa de absorver e passa a empurrar.",
+            "Enxágue bem para remover todo resíduo de detergente.",
+            "Seque pendurado ao ar. Evite calor forte de secadora."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>Frequência:</strong> após cada serviço, sem exceção. Nunca leve pano de um cliente para o outro. <strong>Teste da aposentadoria:</strong> quando a água escorre por cima do pano em vez de ser absorvida, mesmo lavado, a microfibra perdeu a função."
+        },
+        {
+          "t": "h",
+          "html": "O Kit de Detalhamento: as quatro peças que vendem o serviço."
+        },
+        {
+          "t": "p",
+          "html": "O acabamento dos cantinhos é o que diferencia o seu serviço:"
+        },
+        {
+          "t": "ol",
+          "items": [
+            "<strong>Escova pequena de cerdas duras:</strong> para atrito pontual — rejunte, cantos do box, em volta de torneiras, bordas do fogão. (Alternativa econômica: escova de dente velha.)",
+            "<strong>Espátula de plástico:</strong> remove resíduos grudados (adesivos, sujeira endurecida) sem riscar. Substitui qualquer lâmina metálica.",
+            "<strong>Cotonetes:</strong> trilhos de janela, cantinho da torneira, bordas de puxadores, junções que nenhum pano alcança.",
+            "<strong>Lanterna pequena:</strong> ilumina pontos que a luz da casa esconde — atrás de móveis, cantos escuros, fundo de portas. É a ferramenta-chave do check-out."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>Regra de proteção:</strong> NUNCA use faca, garfo, tesoura ou unhas para remover sujeira. Riscos: riscar a superfície, quebrar o objeto, se cortar. A espátula de plástico faz o mesmo serviço sem nenhum desses riscos."
+        },
+        {
+          "t": "h",
+          "html": "Adaptação: quando o cliente não tem nada."
+        },
+        {
+          "t": "p",
+          "html": "Duas regras de postura: nunca critique o que a casa oferece, nunca exija que o cliente compre equipamento caro. O resultado é responsabilidade sua."
+        },
+        {
+          "t": "h",
+          "html": "Kit básico de sobrevivência (sempre na sacola):"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "3 microfibras (azul, amarela, cinza)",
+            "1 esponja mágica",
+            "1 espátula de plástico",
+            "1 par de luvas",
+            "1 borrifador vazio e rotulado",
+            "Alguns sacos de lixo e cotonetes"
+          ]
+        },
+        {
+          "t": "h",
+          "html": "Improvisos válidos:"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Pano de algodão com dobra em quatro faces e movimento unidirecional.",
+            "Escova de dente no lugar da escova pequena.",
+            "Toalha limpa e seca no lugar do pano de acabamento.",
+            "Detergente neutro da cozinha diluído no borrifador.",
+            "Água morna para acelerar o tempo de ação."
+          ]
+        },
+        {
+          "t": "p",
+          "html": "<strong>Quando falta o essencial:</strong> comunicação antecipada e educada. <em>\"Para fazer essa parte com o resultado que você merece, eu precisaria de um detergente neutro. Posso comprar no mercado e somar na conta — pode ser?\"</em>"
+        }
+      ],
+      "glossario": [
+        {
+          "termo": "Amaciante (inimigo da microfibra)",
+          "definicao": "O produto que sela os poros da fibra sintética. O pano perde a textura de \"garra\" e vira um pano comum que empurra sujeira. Jamais use."
+        },
+        {
+          "termo": "Kit de detalhamento",
+          "definicao": "As 4 ferramentas pequenas (escova, espátula, cotonete, lanterna) que resolvem os cantinhos que impressionam o cliente."
+        },
+        {
+          "termo": "Espátula de plástico",
+          "definicao": "A \"pá de raspagem\" segura. Remove sujeira grudada sem riscar. Substitui faca, garfo e unha."
+        },
+        {
+          "termo": "Teste da aposentadoria",
+          "definicao": "Jogue água no pano. Se escorre por cima em vez de absorver, a microfibra perdeu a função. Hora de trocar."
+        },
+        {
+          "termo": "Kit de sobrevivência",
+          "definicao": "O mínimo profissional que você sempre leva na sacola: 3 panos, esponja, espátula, luvas, borrifador vazio. Garante o padrão em qualquer casa."
+        },
+        {
+          "termo": "Improviso inteligente",
+          "definicao": "Usar o que a casa tem com técnica correta (pano de algodão com faces, detergente neutro diluído) sem comprometer o resultado."
+        }
+      ],
+      "frasesChave": [
+        "Jamais use amaciante na microfibra.",
+        "Nunca faca, garfo ou unha: risco de riscar, quebrar e se machucar.",
+        "Se precisou improvisar mais de duas vezes na mesma casa, ajuste o kit de sobrevivência.",
+        "O acabamento dos cantinhos é o que o cliente percebe e paga."
+      ],
+      "atividade": [
+        {
+          "t": "p",
+          "html": "Utilize a lanterna do kit de detalhamento em um quarto escuro para inspecionar rodapés e debaixo de móveis. Registre (mentalmente ou no caderninho) os pontos de acúmulo invisíveis a olho nu. Depois, pratique a raspagem com espátula de plástico em uma superfície com adesivo de etiqueta: ângulo baixo, pressão constante, sem forçar."
+        }
+      ],
+      "flashcards": [
+        {
+          "frente": "Amaciante (inimigo da microfibra)",
+          "verso": "O produto que sela os poros da fibra sintética. O pano perde a textura de \"garra\" e vira um pano comum que empurra sujeira. Jamais use."
+        },
+        {
+          "frente": "Kit de detalhamento",
+          "verso": "As 4 ferramentas pequenas (escova, espátula, cotonete, lanterna) que resolvem os cantinhos que impressionam o cliente."
+        },
+        {
+          "frente": "Espátula de plástico",
+          "verso": "A \"pá de raspagem\" segura. Remove sujeira grudada sem riscar. Substitui faca, garfo e unha."
+        },
+        {
+          "frente": "Teste da aposentadoria",
+          "verso": "Jogue água no pano. Se escorre por cima em vez de absorver, a microfibra perdeu a função. Hora de trocar."
+        },
+        {
+          "frente": "Kit de sobrevivência",
+          "verso": "O mínimo profissional que você sempre leva na sacola: 3 panos, esponja, espátula, luvas, borrifador vazio. Garante o padrão em qualquer casa."
+        },
+        {
+          "frente": "Improviso inteligente",
+          "verso": "Usar o que a casa tem com técnica correta (pano de algodão com faces, detergente neutro diluído) sem comprometer o resultado."
+        },
+        {
+          "frente": "Regra de ouro",
+          "verso": "Jamais use amaciante na microfibra."
+        }
+      ],
+      "quiz": [
+        {
+          "pergunta": "Qual o efeito direto de lavar microfibras com amaciante?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Aumenta a durabilidade e a maciez do tecido para o próximo uso."
+            },
+            {
+              "letra": "B",
+              "texto": "Deixa uma película que faz o pano deslizar e empurrar a sujeira em vez de absorvê-la."
+            },
+            {
+              "letra": "C",
+              "texto": "Melhora a absorção do pano porque as fibras ficam mais \"abertas\"."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "O amaciante sela os poros da fibra sintética com uma película escorregadia. A microfibra perde a textura de \"garra\" mecânica e passa a funcionar como um pano liso que empurra. A opção (A) inverte o efeito real (degradação funcional). A opção (C) é o oposto do que acontece: as fibras ficam \"fechadas\", não abertas."
+        },
+        {
+          "pergunta": "Qual ferramenta do kit de detalhamento é indispensável para o check-out em pontos escuros?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Espátula de plástico."
+            },
+            {
+              "letra": "B",
+              "texto": "Escova de cerdas duras."
+            },
+            {
+              "letra": "C",
+              "texto": "Lanterna pequena."
+            }
+          ],
+          "correta": "C",
+          "justificativa": "A lanterna revela acúmulos de poeira e sujidade embaixo de móveis e cantos que a iluminação ambiente da casa esconde."
+        },
+        {
+          "pergunta": "Qual a regra de segurança ao remover resíduos grudados (adesivos, massas) de superfícies?",
+          "alternativas": [
+            {
+              "letra": "A",
+              "texto": "Utilizar lâminas de metal (faca, gilete) para garantir a remoção total."
+            },
+            {
+              "letra": "B",
+              "texto": "Utilizar espátula de plástico em ângulo baixo, evitando riscar a superfície ou causar acidentes."
+            },
+            {
+              "letra": "C",
+              "texto": "Esfregar com o lado verde da esponja até o resíduo amolecer."
+            }
+          ],
+          "correta": "B",
+          "justificativa": "Metais riscam vidros, inox e pedras. A espátula de plástico remove a sujeira por cisalhamento sem comprometer o acabamento. ---"
+        }
+      ],
+      "simulacao": {
+        "cenario": "Você está em uma casa onde o cliente não possui rodo, mop, nem panos de microfibra. Há apenas um balde pesado, um pano de chão de algodão grosso e uma garrafa de produto genérico sem rótulo legível. Aplique as regras de improviso inteligente e o kit de sobrevivência para entregar umidade controlada e padrão de acabamento, detalhando cada substituição e técnica compensatória.\n\n---",
+        "pergunta": "Como você entrega acabamento com o que tem — sem usar produto sem rótulo?",
+        "opcoes": [
+          {
+            "texto": "Kit de sobrevivência: microfibras por cor, esponja mágica úmida, espátula de plástico; pano de algodão da casa dobrado em quatro faces com movimento unidirecional; detergente neutro diluído no borrifador próprio rotulado; água morna para acelerar o tempo de ação.",
+            "consequencia": "Improviso inteligente executado: técnica compensa ferramenta ausente (dobra em quatro faces = faces limpas por faixa), e você evita o produto sem rótulo — solução desconhecida pode conter cloro ou ácido e reagir de forma perigosa.",
+            "avaliacao": "ideal"
+          },
+          {
+            "texto": "Usar o produto genérico sem rótulo legível, “para não desperdiçar” o que a casa tem.",
+            "consequencia": "Risco químico real: sem identificação você não sabe se é ácido, alcalino ou contém cloro — pode opacar superfícies, reagir com o próximo produto ou inalar vapores perigosos. Nunca use produto sem identificação.",
+            "avaliacao": "errada"
+          },
+          {
+            "texto": "Explicar à cliente que o serviço exige equipamento caro e pedir que ela compre rodo, mop e microfibras antes de começar.",
+            "consequencia": "Nunca exija que o cliente compre equipamento: o resultado é responsabilidade sua. A comunicação antecipada é válida para itens simples (“posso comprar detergente neutro e somar na conta”) — não para transferir o investimento.",
+            "avaliacao": "atencao"
+          }
+        ]
+      }
+    }
+  ]
+}

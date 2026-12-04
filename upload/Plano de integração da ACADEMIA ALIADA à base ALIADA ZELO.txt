@@ -1,0 +1,717 @@
+# Plano de integração da ACADEMIA ALIADA à base ALIADA/ZELO
+
+## 1. Decisão recomendada
+
+A ACADEMIA ALIADA entra como uma **sala interna da ALIADA**, não como um site separado.
+
+Modelo recomendado:
+
+- A profissional entra normalmente na ALIADA.
+- No menu da ALIADA, aparece o item **“Academia”**.
+- Ao clicar, ela entra na ACADEMIA dentro da própria ALIADA.
+- A ACADEMIA não pede novo login.
+- A ALIADA decide quem pode entrar e quais módulos podem ser vistos.
+- O ZELO não vê e não acessa a Academia.
+- A Academia ganha um botão/menu **“ALIADA”** para voltar à gestão sem novo login.
+
+Essa é a opção mais segura para evitar conflitos, porque mantém a Academia quase intacta e limita a mudança na base ALIADA a três pontos:
+
+1. Incluir o item **“Academia”** no menu da ALIADA.  
+2. Criar uma página interna da ALIADA que abre a Academia.  
+3. Aplicar a regra de acesso por plano: gratuito vê só o Módulo 1; pago vê todos os módulos.
+
+---
+
+## 2. O que muda e o que não muda
+
+### Muda na ALIADA
+
+Somente o necessário:
+
+- Novo item **“Academia”** no menu da ALIADA.
+- Nova página interna, por exemplo: `/aliada/academia`.
+- Verificação de plano para liberar Módulo 1 ou os 7 módulos.
+- Navegação de volta já existente para a ALIADA.
+
+### Não muda na ALIADA
+
+Nada além disso nesta fase:
+
+- Nenhuma tela de gestão existente.
+- Nenhum fluxo do ZELO.
+- Nenhuma área administrativa.
+- Nenhuma regra de orçamento, agenda, carteira ou acordo.
+- Nenhuma estrutura de dados principal.
+
+### Muda na ACADEMIA
+
+Somente o necessário para ela obedecer à ALIADA:
+
+- Aceitar que está sendo aberta dentro da ALIADA.
+- Receber a informação do tema claro/escuro.
+- Receber a informação de quais módulos estão liberados.
+- Mostrar botão/menu **“ALIADA”** para voltar à gestão.
+- Bloquear módulos não liberados para plano gratuito.
+- Usar cores e estilo visual da ALIADA nos pontos combinados.
+- Guardar o progresso com nome próprio para não conflitar com a base.
+
+### Não muda na ACADEMIA
+
+O núcleo do curso permanece igual:
+
+- 7 módulos.
+- 37 tópicos.
+- 37 quizzes.
+- 218 flashcards.
+- 37 simulações de cenário.
+- Conteúdo vindo do pacote protegido.
+- Estrutura didática original.
+
+---
+
+## 3. Arquitetura simples da integração
+
+A integração será feita em duas partes:
+
+### Parte 1 — Página da ALIADA
+
+A ALIADA terá uma página interna chamada:
+
+```text
+/aliada/academia
+```
+
+Essa página faz o papel de “porteiro”:
+
+- Confere se a usuária está logada como ALIADA.
+- Confere se o plano permite acesso.
+- Define se a Academia abre com Módulo 1 ou com os 7 módulos.
+- Define o tema visual: claro ou escuro.
+- Abre a Academia dentro de uma moldura interna.
+
+### Parte 2 — Motor da Academia
+
+O motor da Academia fica em uma pasta pública da base, por exemplo:
+
+```text
+/public/academia
+```
+
+Dentro dela ficam somente os arquivos que fazem a Academia rodar:
+
+```text
+public/academia
+  index.html
+  css/estilos.css
+  js/app.min.js
+  js/conteudo.js
+  fontes/montserrat-var.woff2
+  fontes/open-sans-var.woff2
+  fontes/open-sans-400-italic.woff2
+```
+
+A página da ALIADA abre esse motor dentro de um quadro isolado. Em termos simples, é como se a Academia fosse exibida dentro de uma janela interna da ALIADA.
+
+Esse isolamento reduz risco de conflito visual, conflito de scripts e conflito de navegação.
+
+---
+
+## 4. Arquivos da ACADEMIA: manter, adaptar e descartar
+
+### 4.1 Arquivos que vão para o pacote público da Academia
+
+Estes são os arquivos necessários para a Academia rodar dentro da base:
+
+| Arquivo/pasta | Função | Ação |
+|---|---|---|
+| `index.html` | Página principal da Academia | Adaptar para aceitar origem ALIADA |
+| `css/estilos.css` | Visual da Academia | Adaptar cores/tokens para padrão ALIADA |
+| `js/app.min.js` | Lógica minificada da Academia | Gerar novo build após ajustes |
+| `js/conteudo.js` | Pacote protegido com o conteúdo | Gerar pelo build; nunca editar à mão |
+| `fontes/montserrat-var.woff2` | Fonte de títulos | Manter |
+| `fontes/open-sans-var.woff2` | Fonte de corpo | Manter |
+| `fontes/open-sans-400-italic.woff2` | Fonte itálica | Manter |
+
+### 4.2 Arquivos que ficam fora do pacote público, mas podem ser mantidos para edição
+
+Estes não devem ficar públicos, mas são úteis para manter e editar o conteúdo:
+
+| Arquivo/pasta | Função | Ação |
+|---|---|---|
+| `modulos/modulo1.json` até `modulo7.json` | Fonte de edição do conteúdo | Manter fora do público |
+| `js/app.js` | Código-fonte editável da Academia | Manter fora do público |
+| `scripts/construir_pacote.js` | Build do pacote protegido | Manter como ferramenta interna |
+| `docs/` | Livro didático e diretrizes | Manter apenas como referência |
+
+Recomendação: criar uma pasta separada na base chamada, por exemplo:
+
+```text
+conteudos-academia/
+```
+
+Essa pasta não deve ficar dentro de `public/`, para não ser exposta.
+
+Estrutura sugerida:
+
+```text
+conteudos-academia/
+  modulos/
+    modulo1.json
+    modulo2.json
+    modulo3.json
+    modulo4.json
+    modulo5.json
+    modulo6.json
+    modulo7.json
+  js/
+    app.js
+  scripts/
+    construir_pacote.js
+  docs/
+```
+
+### 4.3 Arquivos que devem ser descartados do pacote final
+
+Estes arquivos não são necessários para rodar a Academia dentro da base:
+
+| Arquivo/pasta | Motivo do descarte |
+|---|---|
+| `servidor.js` | A base ALIADA já possui servidor próprio |
+| `scripts/subir_servidor.sh` | Só serve para o servidor isolado da Academia |
+| `scripts/manter_no_ar.sh` | Só serve para o servidor isolado da Academia |
+| `package.json` da Academia | A base já tem seu próprio arquivo de scripts |
+| `README.md` da Academia | Pode ser incorporado à documentação da integração |
+| `dev.log` | Log temporário |
+| `tool-results/` | Cache de ferramentas de desenvolvimento |
+| `download/` | Capturas, PDFs e materiais de apoio |
+| `upload/` | Backup zipado da entrega original |
+| `scripts/teste_estresse.js` | Não é necessário para rodar a Academia |
+| `scripts/teste_integracao.js` | Pode ficar como qualidade opcional, fora do pacote final |
+| `scripts/teste_e2e_*.js` | Podem ficar como qualidade opcional, fora do pacote final |
+| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `og-imagem.png` | Não são essenciais se a Academia abre dentro da ALIADA |
+
+Regra prática:  
+**o pacote público da Academia deve conter somente o mínimo para a usuária estudar.**
+
+---
+
+## 5. Estrutura final dentro da base ALIADA/ZELO
+
+Depois da integração, a base terá algo assim:
+
+```text
+base-aliada-zelo/
+  public/
+    academia/
+      index.html
+      css/estilos.css
+      js/app.min.js
+      js/conteudo.js
+      fontes/
+        montserrat-var.woff2
+        open-sans-var.woff2
+        open-sans-400-italic.woff2
+
+  src/
+    app/
+      aliada/
+        academia/
+          page.tsx
+
+    components/
+      academia-frame.tsx
+
+    lib/
+      academia.ts
+
+  conteudos-academia/
+    modulos/
+    js/
+    scripts/
+    docs/
+```
+
+O que cada item faz:
+
+| Item | Função |
+|---|---|
+| `public/academia/` | Pacote público mínimo da Academia |
+| `src/app/aliada/academia/page.tsx` | Página interna da ALIADA que abre a Academia |
+| `src/components/academia-frame.tsx` | Componente que exibe a Academia dentro da ALIADA |
+| `src/lib/academia.ts` | Regras simples de permissão por plano |
+| `conteudos-academia/` | Área de edição e build da Academia, fora do público |
+
+---
+
+## 6. Passo a passo da integração
+
+### Fase 0 — Preparação
+
+Objetivo: começar com segurança e sem risco de perder trabalho.
+
+Passos:
+
+1. Fazer backup da base ALIADA/ZELO.
+2. Fazer backup da aplicação Academia.
+3. Criar um ramo de trabalho ou cópia separada para a integração.
+4. Confirmar as contas de teste existentes:
+   - Marta Oliveira: plano pago anual.
+   - Ana Lima: plano mensal.
+   - Renata Souza: plano gratuito.
+   - Juliana Ferraz: inscrição/conferência.
+   - Carlos Mendes: conta ZELO.
+5. Definir a regra comercial:
+   - Plano gratuito: somente Módulo 1.
+   - Plano mensal ativo: todos os módulos.
+   - Plano anual ativo: todos os módulos.
+   - Conta sem plano ativo: somente Módulo 1, salvo decisão diferente.
+
+---
+
+### Fase 1 — Limpar a Academia
+
+Objetivo: separar apenas o que será usado na base.
+
+Passos:
+
+1. Criar uma pasta temporária chamada, por exemplo, `academia-entrega`.
+2. Copiar somente:
+   - `index.html`
+   - `css/estilos.css`
+   - `js/app.min.js`
+   - `js/conteudo.js`
+   - `fontes/`
+3. Não copiar:
+   - `servidor.js`
+   - `modulos/`
+   - `scripts/`
+   - `docs/`
+   - `download/`
+   - `upload/`
+   - `tool-results/`
+   - logs
+4. Testar se a Academia abre corretamente a partir dessa pasta mínima.
+5. Confirmar que o conteúdo vem do `js/conteudo.js`, não de JSON cru.
+
+Resultado esperado:  
+uma versão enxuta da Academia, sem arquivos de apoio, servidores extras ou materiais de desenvolvimento.
+
+---
+
+### Fase 2 — Adaptar a Academia para ser subordinada à ALIADA
+
+Objetivo: fazer a Academia entender que agora ela está dentro da ALIADA.
+
+Esta fase é feita no arquivo-fonte `js/app.js`, que fica fora do público. Depois, um novo `js/app.min.js` é gerado.
+
+A Academia deve ser preparada para receber cinco informações:
+
+| Informação | Para que serve |
+|---|---|
+| Origem | Saber se foi aberta pela ALIADA |
+| Usuária | Identificar qual profissional está usando |
+| Módulos liberados | Saber se mostra só Módulo 1 ou todos |
+| Tema | Usar claro ou escuro conforme a ALIADA |
+| Link ALIADA | Botão para voltar à gestão |
+
+Comportamentos desejados:
+
+1. Se a Academia for aberta sem origem ALIADA, mostrar aviso simples:  
+   **“Acesse a Academia pelo ambiente ALIADA.”**
+
+2. Se a usuária tiver plano gratuito:
+   - Liberar Módulo 1 completo.
+   - Bloquear Módulos 2 a 7.
+   - Mostrar cadeado e mensagem de upgrade.
+
+3. Se a usuária tiver plano pago ativo:
+   - Liberar os 7 módulos.
+
+4. Mostrar no topo ou no menu da Academia um item:
+   - **“ALIADA”**  
+   ou  
+   - **“Gestão ALIADA”**
+
+5. Ao clicar nesse item, voltar para a área logada da ALIADA sem pedir senha.
+
+6. Não exibir controle de tema próprio quando estiver dentro da ALIADA.  
+   O tema deve seguir a ALIADA.
+
+7. Renomear as chaves de armazenamento da Academia para evitar conflito com a base.
+
+Exemplo conceitual de chaves novas:
+
+```text
+aliada_academia_progresso
+aliada_academia_ultimo_topico
+aliada_academia_tema
+```
+
+Se possível, separar o progresso por usuária:
+
+```text
+aliada_academia_progresso_marta
+aliada_academia_progresso_renata
+```
+
+Isso evita que duas profissionais usando o mesmo aparelho misturem progresso.
+
+---
+
+### Fase 3 — Gerar novo pacote da Academia
+
+Objetivo: transformar as adaptações em arquivos finais.
+
+Passos:
+
+1. Editar somente `conteudos-academia/js/app.js`.
+2. Se o conteúdo didático mudou, editar somente os arquivos em `conteudos-academia/modulos/`.
+3. Rodar o build da Academia.
+4. O build deve gerar:
+   - `js/app.min.js`
+   - `js/conteudo.js`
+5. Copiar os arquivos finais para:
+   - `public/academia/`
+6. Nunca editar manualmente:
+   - `js/app.min.js`
+   - `js/conteudo.js`
+
+Critério de validação:
+
+- 7 módulos presentes no pacote completo.
+- 37 tópicos válidos.
+- 37 quizzes válidos.
+- 218 flashcards válidos.
+- 37 simulações válidas.
+- Nenhum JSON cru exposto.
+- Nenhum arquivo-fonte legível exposto.
+
+---
+
+### Fase 4 — Criar a página “Academia” dentro da ALIADA
+
+Objetivo: criar a ponte entre a ALIADA e a Academia.
+
+A página interna da ALIADA deve fazer o seguinte:
+
+1. Verificar se existe sessão ALIADA ativa.
+2. Se não existir:
+   - redirecionar para a entrada da ALIADA.
+3. Se existir sessão ZELO, mas não ALIADA:
+   - mostrar mensagem:  
+     **“Área exclusiva para profissionais ALIADA.”**
+4. Se existir profissional ALIADA:
+   - verificar o plano.
+5. Definir a permissão:
+   - gratuito: Módulo 1.
+   - pago ativo: todos os módulos.
+6. Definir o tema atual da ALIADA:
+   - claro ou escuro.
+7. Abrir a Academia dentro da moldura interna.
+
+A página não deve tentar rodar a lógica da Academia. Ela apenas abre a Academia e passa as instruções.
+
+---
+
+### Fase 5 — Incluir o item “Academia” no menu da ALIADA
+
+Objetivo: tornar a Academia visível para o público certo.
+
+Regras de exibição:
+
+| Ambiente | Item “Academia” visível? |
+|---|---|
+| ALIADA, profissional logada | Sim |
+| ZELO | Não |
+| Administração | Não, nesta fase |
+| Área pública | Não |
+| Visitante sem login | Não |
+
+Recomendações de posição no menu:
+
+- Colocar “Academia” perto de itens de crescimento profissional, avaliação ou assinatura.
+- Usar ícone simples, compatível com o estilo ALIADA.
+- Manter o rótulo curto: **Academia**.
+
+Não criar menus novos além desse item.
+
+---
+
+### Fase 6 — Criar a navegação de volta para a ALIADA
+
+Objetivo: permitir que a profissional circule entre gestão e curso sem novo login.
+
+Dentro da Academia, adicionar um botão ou item de menu:
+
+```text
+ALIADA
+```
+
+ou
+
+```text
+Gestão ALIADA
+```
+
+Comportamento:
+
+- Ao clicar, sair da área da Academia.
+- Voltar para o painel da ALIADA.
+- Manter a sessão existente.
+- Não pedir login novamente.
+
+Recomendação: colocar esse acesso em um ponto fixo e visível, por exemplo:
+
+- cabeçalho da Academia;
+- menu lateral interno;
+- ou trilha de navegação.
+
+---
+
+### Fase 7 — Aplicar cores e estilo da ALIADA
+
+Objetivo: fazer a Academia parecer parte da ALIADA, sem reconstruir o visual inteiro.
+
+A Academia já nasceu com identidade Violeta & Âmbar, então o alinhamento é possível com baixo risco.
+
+Ajustes recomendados:
+
+1. Usar as mesmas cores principais da ALIADA:
+   - violeta como cor de marca;
+   - âmbar como apoio;
+   - verde sólido para sucesso;
+   - vermelho sólido para erro;
+   - âmbar para atenção, com texto escuro.
+
+2. Manter modo claro e escuro sincronizados com a ALIADA.
+
+3. Usar as mesmas famílias tipográficas:
+   - Montserrat para títulos;
+   - Open Sans para corpo.
+
+4. Remover qualquer referência a tema independente quando a Academia estiver dentro da ALIADA.
+
+5. Manter acessibilidade:
+   - contraste adequado;
+   - foco visível;
+   - botões com área de toque suficiente;
+   - textos legíveis em celular.
+
+6. Se a base tiver componentes visuais padrão, replicar apenas os elementos mais visuais:
+   - botões;
+   - chips;
+   - cartões;
+   - cores de status.
+
+Não é necessário transformar a Academia em componentes da base nesta fase. Isso reduz risco.
+
+---
+
+### Fase 8 — Regras de acesso por plano
+
+A decisão de acesso deve ficar na ALIADA, não na Academia.
+
+Tabela recomendada:
+
+| Conta | Situação | Acesso à Academia |
+|---|---|---|
+| Marta Oliveira | PRO anual | Acesso aos 7 módulos |
+| Ana Lima | Plano mensal ativo | Acesso aos 7 módulos |
+| Renata Souza | Plano gratuito | Acesso somente ao Módulo 1 |
+| Juliana Ferraz | Inscrição/conferência | Acesso somente ao Módulo 1, salvo decisão de negócio |
+| Carlos Mendes | Conta ZELO | Sem acesso |
+| Visitante | Sem login | Sem acesso; deve entrar na ALIADA |
+| Profissional com plano vencido | Assinatura expirada | Rebaixar para Módulo 1 e mostrar aviso |
+
+Regra recomendada para módulos bloqueados:
+
+- Módulos 2 a 7 aparecem visíveis, mas bloqueados.
+- Cada módulo bloqueado mostra cadeado.
+- Mensagem simples:  
+  **“Este módulo está disponível para planos pagos da ALIADA.”**
+- Botão:  
+  **“Ver planos”** ou **“Fazer upgrade”**.
+
+Motivo: mostrar o conteúdo bloqueado ajuda a profissional a entender o valor do plano. Se a estratégia preferir ocultar totalmente, basta mudar a regra para ocultar em vez de bloquear.
+
+---
+
+### Fase 9 — Proteger o conteúdo sem complicar a integração
+
+A Academia já usa pacote codificado, sem JSON cru exposto. Essa proteção deve ser mantida.
+
+Regras:
+
+1. Nunca colocar `modulos/*.json` em `public/academia/`.
+2. Nunca publicar `js/app.js` legível.
+3. Publicar somente:
+   - `js/app.min.js`
+   - `js/conteudo.js`
+4. Manter rodapé de proteção:
+   - “© 2026 ALIADA · Formação Limpeza Visionária — Conteúdo protegido. Distribuição proibida.”
+5. Manter bloqueio de seleção de texto se isso já faz parte da estratégia da Academia.
+6. Não interceptar atalhos de teclado nem prejudicar acessibilidade.
+
+Limitação honesta:  
+como a base de demonstração não possui backend de autenticação real, o controle de acesso por plano é um controle de interface. Isso impede acesso casual dentro do produto, mas não é proteção absoluta contra alguém que conheça os endereços dos arquivos.
+
+Se o objetivo for cobrança comercial real, uma fase futura deverá entregar o conteúdo somente mediante sessão verificada no servidor.
+
+---
+
+### Fase 10 — Testes obrigatórios
+
+A integração deve ser testada em três dimensões:
+
+- acesso;
+- visual;
+- funcionamento do curso.
+
+#### Teste de acesso
+
+| Teste | Resultado esperado |
+|---|---|
+| Marta logada na ALIADA | Vê “Academia” no menu e acessa os 7 módulos |
+| Ana Lima logada na ALIADA | Vê “Academia” e acessa os 7 módulos |
+| Renata logada na ALIADA | Vê “Academia”, acessa só o Módulo 1 |
+| Juliana logada na ALIADA | Vê “Academia” com acesso limitado ao Módulo 1, salvo regra diferente |
+| Carlos logado no ZELO | Não vê “Academia” |
+| Carlos tenta acessar rota da Academia | Recebe bloqueio ou redirecionamento adequado |
+| Visitante sem login tenta acessar Academia | Vai para entrada da ALIADA |
+| Profissional logada clica em “Gestão ALIADA” dentro da Academia | Volta para a ALIADA sem novo login |
+
+#### Teste visual
+
+| Teste | Resultado esperado |
+|---|---|
+| Tema claro na ALIADA | Academia abre clara |
+| Tema escuro na ALIADA | Academia abre escura |
+| Troca de tema na ALIADA | Academia acompanha ou recarrega corretamente |
+| Cores de status | Verde, vermelho e âmbar padronizados |
+| Fontes | Montserrat e Open Sans carregam localmente |
+| Celular 375 px | Academia utilizável |
+| Tablet 768 px | Academia utilizável |
+| Desktop 1440 px | Academia utilizável |
+
+#### Teste de funcionamento
+
+| Teste | Resultado esperado |
+|---|---|
+| Abrir Módulo 1 | Teoria carrega |
+| Flashcards | Viram corretamente e salvam progresso |
+| Quiz | Respostas, cores e justificativas funcionam |
+| Simulador | Três decisões e consequências funcionam |
+| Busca | Busca tópicos e glossário |
+| Backup/exportação | Não interfere na base ALIADA |
+| Console do navegador | Sem erros graves |
+| Pacote ausente ou corrompido | Mostra erro amigável, não tela quebrada |
+
+---
+
+## 7. Rotina futura para atualizar conteúdo da Academia
+
+Depois da integração, qualquer alteração de conteúdo deve seguir este caminho:
+
+1. Editar os arquivos em:
+
+```text
+conteudos-academia/modulos/
+```
+
+2. Rodar o build da Academia.
+
+3. Gerar novos:
+
+```text
+js/app.min.js
+js/conteudo.js
+```
+
+4. Copiar para:
+
+```text
+public/academia/
+```
+
+5. Testar:
+   - Módulo 1;
+   - um módulo pago;
+   - quiz;
+   - flashcards;
+   - tema claro/escuro;
+   - conta gratuita;
+   - conta paga.
+
+6. Publicar.
+
+Regra importante:  
+**a fonte de edição são os JSON. O arquivo `conteudo.js` é sempre gerado.**
+
+---
+
+## 8. Riscos principais e como evitar
+
+| Risco | Causa | Prevenção |
+|---|---|---|
+| Conflito visual com a base | CSS da Academia afetar a ALIADA | Usar quadro isolado e adaptar tokens visuais |
+| Conflito de scripts | Scripts da Academia e da base rodando juntos | Manter Academia em quadro isolado |
+| Conflito de armazenamento | Chaves repetidas no navegador | Renomear chaves da Academia com prefixo próprio |
+| Usuária gratuita acessar módulos pagos | Regra aplicada só visualmente | Decisão na página da ALIADA; futuramente proteção por servidor |
+| Conteúdo ficar desatualizado | Cópia manual esquecida | Build sempre gera pacote final |
+| ZELO acessar Academia | Menu ou rota visível indevidamente | Não adicionar item no ZELO e bloquear rota |
+| Academia abrir fora da ALIADA | Acesso direto ao endereço público | Mostrar aviso quando não houver origem ALIADA |
+| Tema dessincronizado | Academia manter tema próprio | Academia deve obedecer ao tema da ALIADA |
+
+---
+
+## 9. Limitações que precisam ficar claras
+
+Esta integração entrega uma experiência completa dentro do produto, mas possui limites técnicos:
+
+1. A base atual é uma demonstração com dados no navegador.  
+   Portanto, a verificação de plano é feita no próprio navegador.
+
+2. O conteúdo da Academia continua protegido contra extração casual, mas não é DRM absoluto.
+
+3. Se a intenção for vender acesso pago com proteção forte, será necessária uma fase futura com:
+   - sessão verificada no servidor;
+   - entrega do conteúdo apenas para conta autorizada;
+   - pacote diferente para plano gratuito e plano pago;
+   - ou autenticação integrada à aplicação-mãe.
+
+Para demonstração, validação de produto e uso interno, o plano acima resolve.
+
+---
+
+## 10. Checklist final de entrega
+
+A integração estará pronta quando:
+
+- [ ] O item **“Academia”** aparecer apenas no menu ALIADA.
+- [ ] Conta ZELO não enxergar a Academia.
+- [ ] Profissional gratuita acessar somente o Módulo 1.
+- [ ] Profissional com plano mensal ou anual ativo acessar os 7 módulos.
+- [ ] Academia abrir dentro da ALIADA sem novo login.
+- [ ] Academia tiver botão/menu **“ALIADA”** para voltar à gestão.
+- [ ] Tema claro/escuro estiver sincronizado com a ALIADA.
+- [ ] Cores principais estiverem alinhadas ao padrão ALIADA.
+- [ ] Nenhum JSON cru estiver público.
+- [ ] Nenhum arquivo desnecessário da Academia estiver no pacote final.
+- [ ] O progresso da Academia não conflitar com a base.
+- [ ] Os testes com Marta, Ana, Renata, Juliana e Carlos passarem.
+- [ ] A navegação em celular, tablet e desktop estiver aceitável.
+- [ ] Não houver erro grave no console.
+- [ ] A documentação da base registrar a nova rota.
+
+---
+
+## 11. Recomendação final de execução
+
+Ordem mais segura:
+
+1. Primeiro, integrar a Academia como sala interna isolada.
+2. Depois, ajustar o visual para o padrão ALIADA.
+3. Depois, validar plano gratuito e pago.
+4. Só então pensar em melhorias avançadas, como proteção mais forte ou integração visual total.
+
+Essa ordem preserva a base ALIADA/ZELO, reduz risco de conflito e mantém a Academia funcional desde o início.
