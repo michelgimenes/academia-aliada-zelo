@@ -12,7 +12,7 @@ import { api } from "./api/client";
 
 // Coleções que agora vivem no PostgreSQL (via API) — não mais no localStorage
 export const API_COLLECTIONS = [
-  "profissionais", "contratantes", "imoveis", "solicitacoes", "conversas",
+  "users", "profissionais", "contratantes", "imoveis", "solicitacoes", "conversas",
   "acordos", "pagamentos", "checklistAcordo", "checklistPrivado", "carteira",
   "compromissos", "orcamentos", "avaliacoes", "favoritos", "recomendacoes",
   "faleConosco", "mural", "notificacoes", "denuncias", "listaEspera",
@@ -29,6 +29,7 @@ export type ApiCollectionKey = (typeof API_COLLECTIONS)[number];
 // Toda leitura (loadCollection) e toda escrita (add/update/remove/apiAdd/...)
 // passa por estes endpoints — o banco real passa a ser a fonte de verdade.
 export const ENDPOINT_MAP: Record<ApiCollectionKey, string> = {
+  users: "/users",
   profissionais: "/profissionais",
   contratantes: "/contratantes",
   imoveis: "/imoveis",
@@ -156,6 +157,8 @@ const initialLocalState: LocalState = {
 
 export interface AppState extends LocalState {
   _hydrated: boolean;
+  // true após o bootstrap carregar as coleções canônicas do PostgreSQL
+  _bootstrapConcluido: boolean;
   // db computado é anexado como getter não-enumerável (anexarDb) — ver abaixo
   // Sessão / Auth
   login: (userId: string, role: Role, app: AppId, confiavel?: boolean) => void;
@@ -178,6 +181,8 @@ export interface AppState extends LocalState {
   // C83 — expiração canônica
   varrerExpiracoes: () => void;
   markHydrated: () => void;
+  // Bootstrap: carrega em paralelo as coleções canônicas do PostgreSQL
+  bootstrapDados: () => Promise<void>;
 }
 
 // ---------- db computado (getter não-enumerável, vivo a cada estado) ----------
@@ -190,7 +195,7 @@ export interface AppState extends LocalState {
 // HydrationGate trava no skeleton. Além disso, qualquer set() (Object.assign)
 // "congelava" o getter como valor estático, fosilizando o db.
 // Solução canônica: db é um getter NÃO-ENUMERÁVEL (não é copiado por spread /
-// Object.assign) reanexado a cada novo objeto de estado via api.subscribe.
+// Object.assign) reanexado a cada novo objeto de estado via apiStore.subscribe.
 type EstadoAlvo = Record<string, unknown>;
 
 const criarDb = (estado: LocalState) => ({
@@ -258,12 +263,25 @@ const anexarDb = (alvo: unknown) => {
 
 export const useApp = create<AppState>()(
   persist(
-    (set, get, api) => {
+    (set, get, apiStore) => {
       const estado = ({
       ...initialLocalState,
       _hydrated: false,
+      _bootstrapConcluido: false,
 
       markHydrated: () => set({ _hydrated: true }),
+
+      // ---------- Bootstrap de dados (PostgreSQL — fonte canônica) ----------
+      // As páginas leem as coleções de forma síncrona via db.* (invariante do
+      // app desde a era localStorage). Carrega TODAS as coleções em paralelo
+      // logo após a reidratação e sinaliza conclusão para os guards de shell.
+      bootstrapDados: async () => {
+        try {
+          await Promise.all(API_COLLECTIONS.map((k) => get().loadCollection(k)));
+        } finally {
+          set({ _bootstrapConcluido: true });
+        }
+      },
 
       // ---------- Sessão / Auth (síncrono, localStorage) ----------
       login: (userId, role, app, confiavel = true) => {
@@ -286,7 +304,7 @@ export const useApp = create<AppState>()(
         // Carrega a coleção direto do PostgreSQL via API canônica
         // (ENDPOINT_MAP é a fonte única de verdade dos endpoints).
         try {
-          const resp = await api.list<unknown>(ENDPOINT_MAP[key]);
+          const resp = await api.list<unknown>(ENDPOINT_MAP[key], { pageSize: "100" });
           set((s) => ({
             cache: { ...s.cache, [key]: resp.data },
             cacheLoaded: { ...s.cacheLoaded, [key]: true },
@@ -437,7 +455,7 @@ export const useApp = create<AppState>()(
 
       // db computado: anexa na store inicial e reanexa a cada novo estado
       anexarDb(estado);
-      api.subscribe((s) => anexarDb(s));
+      apiStore.subscribe((s) => anexarDb(s));
 
       return estado;
     },
@@ -463,10 +481,9 @@ export const useApp = create<AppState>()(
           console.error("[store] falha na reidratação persistida:", error);
         }
         state?.markHydrated();
-        // Bootstrap: usuários e administradores vêm do PostgreSQL para que
-        // autenticação/demo funcionem em produção (fonte canônica de dados).
-        void state?.loadCollection("users");
-        void state?.loadCollection("adminUsers");
+        // Bootstrap: TODAS as coleções canônicas vêm do PostgreSQL (fonte
+        // canônica de dados) — páginas assumem db.* completo após o gate.
+        void state?.bootstrapDados();
       },
     }
   )

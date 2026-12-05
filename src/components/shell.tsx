@@ -115,8 +115,9 @@ export function RequireAuth({ app, children }: { app: "aliada" | "zelo"; childre
   const pathname = usePathname();
   const db = useApp((s) => s.db);
   const hydrated = useHydrated();
+  const pronto = useApp((s) => s._bootstrapConcluido);
   React.useEffect(() => {
-    if (!hydrated) return;
+    if (!hydrated || !pronto) return;
     if (AUTH_PATHS.some((p) => pathname.startsWith(p))) return;
     const s = db.sessao;
     if (!s) { router.replace(`/${app}/entrar?next=${encodeURIComponent(pathname)}`); return; }
@@ -129,11 +130,11 @@ export function RequireAuth({ app, children }: { app: "aliada" | "zelo"; childre
     const user = db.users.find((u) => u.id === s.userId);
     const termos = app === "aliada" ? user?.termos.aliada : user?.termos.zelo;
     if (!termos && pathname !== `/${app}/aceite`) router.replace(`/${app}/aceite`);
-  }, [db.sessao, db.users, pathname, app, router, hydrated]);
+  }, [db.sessao, db.users, pathname, app, router, hydrated, pronto]);
 
   const authPath = AUTH_PATHS.some((p) => pathname.startsWith(p));
   if (authPath) return <>{children}</>;
-  if (!hydrated) return null; // skeleton do shell já cobre o estado de carga
+  if (!hydrated || !pronto) return null; // aguarda hidratação + bootstrap de dados
   const s = db.sessao;
   if (!s || s.role !== (app === "aliada" ? "profissional" : "contratante")) return null; // aguarda redirecionamento do guard
   return <>{children}</>;
@@ -723,6 +724,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const db = useApp((s) => s.db);
   const logout = useApp((s) => s.logout);
   const router = useRouter();
+  const pronto = useApp((s) => s._bootstrapConcluido);
   const auth = db.adminSessao && AUTH_PATHS.includes("/admin");
   const admin = db.adminUsers.find((a) => a.id === db.adminSessao);
   const papel = admin?.papel ?? "";
@@ -746,6 +748,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     window.addEventListener("keydown", aoTecla);
     return () => window.removeEventListener("keydown", aoTecla);
   }, [menuAberto, fecharMenu]);
+
+  // Aguarda o bootstrap de dados (PostgreSQL) — evita 404 estrutural do AdminGuard
+  // e o resetDemo do /admin disparar com adminUsers vazio durante a carga.
+  if (!pronto) {
+    return (
+      <div className="flex min-h-dvh items-center justify-center bg-background" aria-busy="true">
+        <p className="text-sm text-muted-foreground">Carregando dados…</p>
+      </div>
+    );
+  }
 
   return (
     <HydrationGate app="admin">
