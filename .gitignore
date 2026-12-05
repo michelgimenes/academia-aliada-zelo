@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -54,7 +55,9 @@ server.log
 /skills/
 
 # Workspace artifacts (sessões de auditoria/teste — não versionar)
-/scripts/
+# exceto o predeploy da Railway (usado no start em produção)
+/scripts/*
+!/scripts/railway-predeploy.mjs
 /tool-results/
 /upload/*.tar
 
