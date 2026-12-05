@@ -1,6 +1,6 @@
 // Certificado da Academia ALIADA — helpers ([2.25.0]/C158, revisado [2.26.0]/C161).
 //
-// O registro canônico do certificado vive NO BANCO (SQLite), acessado
+// O registro canônico do certificado vive NO BANCO (PostgreSQL), acessado
 // EXCLUSIVAMENTE pela API CRUD (/api/certificados) — nunca no localStorage junto
 // com os dados de progressão do curso (pedido explícito do produto). Este módulo
 // concentra os clientes de leitura/emissão da API, a geração de código único
@@ -107,7 +107,7 @@ export function formatarCpf(cpf: string): string {
 // Mascara o CPF para exibição pública (validação online): ***.###.###-**.
 export function cpfMascarado(cpf: string): string {
   const d = String(cpf || "").replace(/\D/g, "");
-  if (d.length !== 11) return "***.***.***-**";
+  if (d !== 11 && d.length !== 11) return "***.***.***-**";
   return `***.${d.slice(3, 6)}.${d.slice(6, 9)}-**`;
 }
 

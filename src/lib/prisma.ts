@@ -1,7 +1,7 @@
 // Cliente Prisma (singleton) — [2.26.0]/C161.
-// O certificado da Academia ALIADA é o ÚNICO dado canônico fora do localStorage:
+// O certificado da Academia ALIADA é dado canônico no banco de dados real:
 // a emissão e a validação passam pela API CRUD (/api/certificados) gravando no
-// banco SQLite (db/custom.db). O padrão de singleton evita abrir novas conexões
+// PostgreSQL (Railway). O padrão de singleton evita abrir novas conexões
 // a cada recarga em desenvolvimento.
 import { PrismaClient } from "@prisma/client";
 

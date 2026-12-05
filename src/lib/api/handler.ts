@@ -6,6 +6,30 @@ import { getRepositories } from "@/lib/repositories/server";
 
 export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
+// Converte strings ISO (completas ou apenas data) em Date antes de chegar ao
+// Prisma — o cliente envia datas como texto e o schema usa DateTime.
+const ISO_FULL = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z?$/;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+export function parseDates(value: unknown): unknown {
+  if (typeof value === "string") {
+    if (ISO_FULL.test(value) || ISO_DATE.test(value)) {
+      const dt = new Date(value);
+      return isNaN(dt.getTime()) ? value : dt;
+    }
+    return value;
+  }
+  if (Array.isArray(value)) return value.map(parseDates);
+  if (value && typeof value === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      out[k] = parseDates(v);
+    }
+    return out;
+  }
+  return value;
+}
+
 export interface ApiHandlerOptions {
   methods?: HttpMethod[];
   requireAuth?: boolean;
@@ -39,8 +63,12 @@ export function createApiHandler(
     const repos = getRepositories();
     const params = await context.params;
 
+    // Transparente: request.json() revive strings ISO → Date para o Prisma
+    const requestComDatas = Object.create(request);
+    requestComDatas.json = async () => parseDates(await request.json());
+
     try {
-      return await handler(request, { params, repos });
+      return await handler(requestComDatas, { params, repos });
     } catch (error) {
       console.error(`[API Error] ${request.method} ${request.url}:`, error);
       return NextResponse.json(
@@ -60,9 +88,9 @@ export const ApiResponse = {
   unauthorized: (message = "Não autorizado") => NextResponse.json({ erro: message }, { status: 401 }),
   forbidden: (message = "Acesso negado") => NextResponse.json({ erro: message }, { status: 403 }),
   notFound: (message = "Não encontrado") => NextResponse.json({ erro: message }, { status: 404 }),
-  conflict: (message = "Conflito") => NextResponse.json({ erro: message }, { status: 409 }),
-  serverError: (message = "Erro interno") => NextResponse.json({ erro: message }, { status: 500 }),
-  serviceUnavailable: (message = "Serviço indisponível") => NextResponse.json({ erro: message }, { status: 503 }),
+  conflict: (message: string) => NextResponse.json({ erro: message }, { status: 409 }),
+  serverError: (message: string) => NextResponse.json({ erro: message }, { status: 500 }),
+  serviceUnavailable: (message: string) => NextResponse.json({ erro: message }, { status: 503 }),
 };
 
 // Validação de query params
