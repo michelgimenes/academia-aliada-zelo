@@ -156,6 +156,7 @@ const initialLocalState: LocalState = {
 
 export interface AppState extends LocalState {
   _hydrated: boolean;
+  // db computado é anexado como getter não-enumerável (anexarDb) — ver abaixo
   // Sessão / Auth
   login: (userId: string, role: Role, app: AppId, confiavel?: boolean) => void;
   loginAdmin: (adminId: string) => void;
@@ -179,55 +180,88 @@ export interface AppState extends LocalState {
   markHydrated: () => void;
 }
 
+// ---------- db computado (getter não-enumerável, vivo a cada estado) ----------
+// Histórico (causa raiz da "página em branco" em produção): `db` era um getter
+// no objeto de estado que usava get(). O persist do zustand v5 roda hydrate()
+// sincronamente AINDA DURANTE a criação da store — antes de `state` ser
+// atribuído — e a merge default faz {...currentState}, avaliando o getter com
+// get() === undefined → TypeError → onRehydrateStorage recebe (undefined,
+// error) → markHydrated nunca roda → _hydrated fica false para sempre →
+// HydrationGate trava no skeleton. Além disso, qualquer set() (Object.assign)
+// "congelava" o getter como valor estático, fosilizando o db.
+// Solução canônica: db é um getter NÃO-ENUMERÁVEL (não é copiado por spread /
+// Object.assign) reanexado a cada novo objeto de estado via api.subscribe.
+type EstadoAlvo = Record<string, unknown>;
+
+const criarDb = (estado: LocalState) => ({
+  users: estado.cache.users,
+  profissionais: estado.cache.profissionais,
+  contratantes: estado.cache.contratantes,
+  imoveis: estado.cache.imoveis,
+  solicitacoes: estado.cache.solicitacoes,
+  conversas: estado.cache.conversas,
+  acordos: estado.cache.acordos,
+  pagamentos: estado.cache.pagamentos,
+  checklistAcordo: estado.cache.checklistAcordo,
+  checklistPrivado: estado.cache.checklistPrivado,
+  carteira: estado.cache.carteira,
+  compromissos: estado.cache.compromissos,
+  orcamentos: estado.cache.orcamentos,
+  avaliacoes: estado.cache.avaliacoes,
+  favoritos: estado.cache.favoritos,
+  recomendacoes: estado.cache.recomendacoes,
+  faleConosco: estado.cache.faleConosco ?? [],
+  mural: estado.cache.mural ?? [],
+  notificacoes: estado.cache.notificacoes,
+  denuncias: estado.cache.denuncias ?? [],
+  listaEspera: estado.cache.listaEspera ?? [],
+  adminUsers: estado.cache.adminUsers,
+  filaConferencia: estado.cache.filaConferencia,
+  filaLicencas: estado.cache.filaLicenca,
+  trilha: estado.cache.trilha ?? [],
+  incidentes: estado.cache.incidentes,
+  dispositivos: estado.cache.dispositivos ?? [],
+  consultaRegistroProtegido: estado.cache.consultaRegistroProtegido,
+  demandaReprimida: estado.cache.demandaReprimida,
+  pedidosAbertos: estado.cache.pedidosAbertos,
+  candidaturas: estado.cache.candidaturas,
+  planos: estado.cache.planos,
+  sessao: estado.sessao,
+  adminSessao: estado.adminSessao,
+  portaoGranpaz: "aberto",
+  coeficientesVersao: "COEF-2026-1",
+  pesosVersao: "PESOS-2026-1",
+});
+
+const anexarDb = (alvo: unknown) => {
+  if (!alvo || typeof alvo !== "object") return;
+  const estado = alvo as EstadoAlvo;
+  const desc = Object.getOwnPropertyDescriptor(estado, "db");
+  if (desc && desc.get) return; // já possui getter vivo
+  // Memoização por objeto de estado: enquanto o estado não muda, db é SEMPRE o
+  // mesmo objeto (requisito do useSyncExternalStore do React 19 — getSnapshot
+  // estável; sem isso, useApp((s) => s.db) causa re-render infinito, erro #185).
+  const dbMemo = new WeakMap<object, unknown>();
+  Object.defineProperty(estado, "db", {
+    enumerable: false,
+    configurable: true,
+    get() {
+      let valor = dbMemo.get(estado);
+      if (!valor) {
+        valor = criarDb(estado as unknown as LocalState);
+        dbMemo.set(estado, valor);
+      }
+      return valor;
+    },
+  });
+};
+
 export const useApp = create<AppState>()(
   persist(
-    (set, get) => ({
+    (set, get, api) => {
+      const estado = ({
       ...initialLocalState,
       _hydrated: false,
-
-      // Computed DB for backward compatibility — derived from cache
-      get db() {
-        const cache = get().cache;
-        return {
-          users: cache.users,
-          profissionais: cache.profissionais,
-          contratantes: cache.contratantes,
-          imoveis: cache.imoveis,
-          solicitacoes: cache.solicitacoes,
-          conversas: cache.conversas,
-          acordos: cache.acordos,
-          pagamentos: cache.pagamentos,
-          checklistAcordo: cache.checklistAcordo,
-          checklistPrivado: cache.checklistPrivado,
-          carteira: cache.carteira,
-          compromissos: cache.compromissos,
-          orcamentos: cache.orcamentos,
-          avaliacoes: cache.avaliacoes,
-          favoritos: cache.favoritos,
-          recomendacoes: cache.recomendacoes,
-          faleConosco: cache.faleConosco ?? [],
-          mural: cache.mural ?? [],
-          notificacoes: cache.notificacoes,
-          denuncias: cache.denuncias ?? [],
-          listaEspera: cache.listaEspera ?? [],
-          adminUsers: cache.adminUsers,
-          filaConferencia: cache.filaConferencia,
-          filaLicencas: cache.filaLicenca,
-          trilha: cache.trilha ?? [],
-          incidentes: cache.incidentes,
-          dispositivos: cache.dispositivos ?? [],
-          consultaRegistroProtegido: cache.consultaRegistroProtegido,
-          demandaReprimida: cache.demandaReprimida,
-          pedidosAbertos: cache.pedidosAbertos,
-          candidaturas: cache.candidaturas,
-          planos: cache.planos,
-          sessao: get().sessao,
-          adminSessao: get().adminSessao,
-          portaoGranpaz: "aberto",
-          coeficientesVersao: "COEF-2026-1",
-          pesosVersao: "PESOS-2026-1",
-        };
-      },
 
       markHydrated: () => set({ _hydrated: true }),
 
@@ -399,7 +433,14 @@ export const useApp = create<AppState>()(
           if (mudou) return { cache: { ...s.cache, solicitacoes } };
           return s;
         }),
-    }),
+      }) as AppState;
+
+      // db computado: anexa na store inicial e reanexa a cada novo estado
+      anexarDb(estado);
+      api.subscribe((s) => anexarDb(s));
+
+      return estado;
+    },
     {
       name: "aliada-zelo-store",
       storage: createJSONStorage(() => localStorage),
@@ -416,7 +457,11 @@ export const useApp = create<AppState>()(
         }
         return state as AppState;
       },
-      onRehydrateStorage: () => (state) => {
+      onRehydrateStorage: () => (state, error) => {
+        if (error && typeof window !== "undefined") {
+          // eslint-disable-next-line no-console
+          console.error("[store] falha na reidratação persistida:", error);
+        }
         state?.markHydrated();
         // Bootstrap: usuários e administradores vêm do PostgreSQL para que
         // autenticação/demo funcionem em produção (fonte canônica de dados).
@@ -426,6 +471,11 @@ export const useApp = create<AppState>()(
     }
   )
 );
+
+// Debug: expõe a store no window (temporário, diagnóstico de deploy)
+if (typeof window !== "undefined") {
+  (window as unknown as { __useApp: typeof useApp }).__useApp = useApp;
+}
 
 // ---------- Selectors por coleção (carregamento sob demanda) ----------
 export function useCollection<T extends ApiCollectionKey>(key: T) {
