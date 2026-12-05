@@ -8,24 +8,7 @@ import { seedDB, DB_VERSION } from "./seed";
 import { nowISO, uid } from "./utils";
 import { K } from "./constants";
 import type { ProfissionalApi, ContratanteApi, ImovelApi, SolicitacaoApi, ConversaApi, MensagemApi, AcordoApi, PagamentoApi, CarteiraClienteApi, CompromissoProprioApi, OrcamentoApi, AvaliacaoApi, FavoritoApi, RecomendacaoApi, NotificacaoApi, FilaConferenciaItemApi, FilaLicencaItemApi, IncidenteApi } from "./api/client";
-import {
-  profissionaisApi,
-  contratantesApi,
-  imoveisApi,
-  solicitacoesApi,
-  conversasApi,
-  acordosApi,
-  carteiraApi,
-  compromissosApi,
-  orcamentosApi,
-  avaliacoesApi,
-  favoritosApi,
-  recomendacoesApi,
-  notificacoesApi,
-  filaConferenciaApi,
-  filaLicencaApi,
-  incidentesApi,
-} from "./api/client";
+import { api } from "./api/client";
 
 // Coleções que agora vivem no PostgreSQL (via API) — não mais no localStorage
 export const API_COLLECTIONS = [
@@ -41,6 +24,43 @@ export const API_COLLECTIONS = [
 ] as const;
 
 export type ApiCollectionKey = (typeof API_COLLECTIONS)[number];
+
+// Mapa coleção → endpoint da API PostgreSQL (fonte canônica de verdade).
+// Toda leitura (loadCollection) e toda escrita (add/update/remove/apiAdd/...)
+// passa por estes endpoints — o banco real passa a ser a fonte de verdade.
+export const ENDPOINT_MAP: Record<ApiCollectionKey, string> = {
+  profissionais: "/profissionais",
+  contratantes: "/contratantes",
+  imoveis: "/imoveis",
+  solicitacoes: "/solicitacoes",
+  conversas: "/conversas",
+  acordos: "/acordos",
+  pagamentos: "/pagamentos",
+  checklistAcordo: "/checklist-acordo",
+  checklistPrivado: "/checklist-privado",
+  carteira: "/carteira",
+  compromissos: "/compromissos",
+  orcamentos: "/orcamentos",
+  avaliacoes: "/avaliacoes",
+  favoritos: "/favoritos",
+  recomendacoes: "/recomendacoes",
+  faleConosco: "/fale-conosco",
+  mural: "/mural",
+  notificacoes: "/notificacoes",
+  denuncias: "/denuncias",
+  listaEspera: "/lista-espera",
+  adminUsers: "/admin-users",
+  filaConferencia: "/admin/fila-conferencia",
+  filaLicencas: "/admin/fila-licenca",
+  trilha: "/trilha",
+  incidentes: "/admin/incidentes",
+  dispositivos: "/dispositivos",
+  consultaRegistroProtegido: "/consulta-registro-protegido",
+  demandaReprimida: "/demanda-reprimida",
+  pedidosAbertos: "/pedidos-abertos",
+  candidaturas: "/candidaturas",
+  planos: "/planos",
+};
 
 // Estado que permanece no localStorage (sessão, auth, UI preferences)
 interface LocalState {
@@ -76,6 +96,15 @@ interface LocalState {
     listaEspera: any[];
     trilha: any[];
     dispositivos: any[];
+    // Coleções canônicas no PostgreSQL (carregadas sob demanda)
+    checklistAcordo: any[];
+    checklistPrivado: any[];
+    adminUsers: any[];
+    planos: any[];
+    consultaRegistroProtegido: any[];
+    demandaReprimida: any[];
+    pedidosAbertos: any[];
+    candidaturas: any[];
   };
   cacheLoaded: Partial<Record<ApiCollectionKey, boolean>>;
 }
@@ -106,6 +135,15 @@ const emptyCache = {
   listaEspera: [],
   trilha: [],
   dispositivos: [],
+  // Coleções canônicas no PostgreSQL (carregadas sob demanda)
+  checklistAcordo: [],
+  checklistPrivado: [],
+  adminUsers: [],
+  planos: [],
+  consultaRegistroProtegido: [],
+  demandaReprimida: [],
+  pedidosAbertos: [],
+  candidaturas: [],
 };
 
 const initialLocalState: LocalState = {
@@ -159,8 +197,8 @@ export const useApp = create<AppState>()(
           conversas: cache.conversas,
           acordos: cache.acordos,
           pagamentos: cache.pagamentos,
-          checklistAcordo: [],
-          checklistPrivado: [],
+          checklistAcordo: cache.checklistAcordo,
+          checklistPrivado: cache.checklistPrivado,
           carteira: cache.carteira,
           compromissos: cache.compromissos,
           orcamentos: cache.orcamentos,
@@ -172,17 +210,17 @@ export const useApp = create<AppState>()(
           notificacoes: cache.notificacoes,
           denuncias: cache.denuncias ?? [],
           listaEspera: cache.listaEspera ?? [],
-          adminUsers: [],
+          adminUsers: cache.adminUsers,
           filaConferencia: cache.filaConferencia,
           filaLicencas: cache.filaLicenca,
           trilha: cache.trilha ?? [],
           incidentes: cache.incidentes,
           dispositivos: cache.dispositivos ?? [],
-          consultaRegistroProtegido: [],
-          demandaReprimida: [],
-          pedidosAbertos: [],
-          candidaturas: [],
-          planos: [],
+          consultaRegistroProtegido: cache.consultaRegistroProtegido,
+          demandaReprimida: cache.demandaReprimida,
+          pedidosAbertos: cache.pedidosAbertos,
+          candidaturas: cache.candidaturas,
+          planos: cache.planos,
           sessao: get().sessao,
           adminSessao: get().adminSessao,
           portaoGranpaz: "aberto",
@@ -195,9 +233,8 @@ export const useApp = create<AppState>()(
 
       // ---------- Sessão / Auth (síncrono, localStorage) ----------
       login: (userId, role, app, confiavel = true) => {
-        const state = get();
-        const disp = state.cache.users.flatMap(u => u.id === userId ? [] : []).find(() => false); // placeholder
-        // Dispositivos agora vêm da API; aqui só criamos a sessão local
+        // Dispositivos/sessões canônicos ficam no banco; a sessão ativa
+        // permanece client-local (localStorage) por design do app.
         const dispId = uid("disp");
         const sessao: Sessao = { userId, role, app, dispositivoId: dispId, iniciadaEm: nowISO(), confiavel };
         set({ sessao });
@@ -212,34 +249,16 @@ export const useApp = create<AppState>()(
         const { cacheLoaded } = get();
         if (cacheLoaded[key]) return;
 
-        let data: unknown[] = [];
+        // Carrega a coleção direto do PostgreSQL via API canônica
+        // (ENDPOINT_MAP é a fonte única de verdade dos endpoints).
         try {
-          switch (key) {
-            case "profissionais": data = (await profissionaisApi.list()).data; break;
-            case "contratantes": data = (await contratantesApi.list()).data; break;
-            case "imoveis": data = (await imoveisApi.list()).data; break;
-            case "solicitacoes": data = (await solicitacoesApi.list()).data; break;
-            case "conversas": data = (await conversasApi.list()).data; break;
-            case "acordos": data = (await acordosApi.list()).data; break;
-            case "pagamentos": data = (await pagamentosApi.list()).data; break;
-            case "carteira": data = (await carteiraApi.list()).data; break;
-            case "compromissos": data = (await compromissosApi.list()).data; break;
-            case "orcamentos": data = (await orcamentosApi.list()).data; break;
-            case "avaliacoes": data = (await avaliacoesApi.list()).data; break;
-            case "favoritos": data = (await favoritosApi.list()).data; break;
-            case "recomendacoes": data = (await recomendacoesApi.list()).data; break;
-            case "notificacoes": data = (await notificacoesApi.list()).data; break;
-            case "filaConferencia": data = (await filaConferenciaApi.list()).data; break;
-            case "filaLicencas": data = (await filaLicencaApi.list()).data; break;
-            case "incidentes": data = (await incidentesApi.list()).data; break;
-            default: return;
-          }
+          const resp = await api.list<unknown>(ENDPOINT_MAP[key]);
           set((s) => ({
-            cache: { ...s.cache, [key]: data },
+            cache: { ...s.cache, [key]: resp.data },
             cacheLoaded: { ...s.cacheLoaded, [key]: true },
           }));
         } catch (error) {
-          console.error(`[Store] Failed to load collection ${key}:`, error);
+          console.error(`[Store] Falha ao carregar coleção ${key}:`, error);
         }
       },
 
@@ -250,32 +269,88 @@ export const useApp = create<AppState>()(
           cacheLoaded: key ? { ...s.cacheLoaded, [key]: false } : {},
         })),
 
-      // ---------- Async CRUD via API ----------
+      // ---------- Async CRUD via API (PostgreSQL — fonte canônica) ----------
       apiAdd: async (key, item) => {
-        // This is a placeholder - actual implementation calls specific API
-        console.warn(`apiAdd not fully implemented for ${key}`);
-        return "";
+        if (key === "sessao") {
+          // Sessão permanece client-local (localStorage); não há endpoint canônico.
+          console.info(`[Store] "sessao" é estado client-local; escrita ignorada na API.`);
+          return "";
+        }
+        const endpoint = ENDPOINT_MAP[key];
+        try {
+          const created = await api.create<Record<string, unknown>>(endpoint, item);
+          const newId = (created?.id as string) ?? "";
+          // Atualiza o cache local com a versão canônica do servidor
+          set((s) => ({
+            cache: { ...s.cache, [key]: [...(s.cache[key] as unknown[]), created] },
+          }));
+          return newId;
+        } catch (error) {
+          console.error(`[Store] apiAdd(${key}) falhou:`, error);
+          throw error;
+        }
       },
 
       apiUpdate: async (key, id, patch) => {
-        console.warn(`apiUpdate not fully implemented for ${key}`);
+        if (key === "sessao") {
+          console.info(`[Store] "sessao" é estado client-local; escrita ignorada na API.`);
+          return;
+        }
+        const endpoint = ENDPOINT_MAP[key];
+        try {
+          const updated = await api.update<Record<string, unknown>>(endpoint, id, patch);
+          set((s) => ({
+            cache: {
+              ...s.cache,
+              [key]: (s.cache[key] as Record<string, unknown>[]).map((it) =>
+                it.id === id ? updated : it
+              ),
+            },
+          }));
+        } catch (error) {
+          console.error(`[Store] apiUpdate(${key}, ${id}) falhou:`, error);
+          throw error;
+        }
       },
 
       apiRemove: async (key, id) => {
-        console.warn(`apiRemove not fully implemented for ${key}`);
+        if (key === "sessao") {
+          console.info(`[Store] "sessao" é estado client-local; escrita ignorada na API.`);
+          return;
+        }
+        const endpoint = ENDPOINT_MAP[key];
+        try {
+          await api.delete(endpoint, id);
+          set((s) => ({
+            cache: {
+              ...s.cache,
+              [key]: (s.cache[key] as Record<string, unknown>[]).filter((it) => it.id !== id),
+            },
+          }));
+        } catch (error) {
+          console.error(`[Store] apiRemove(${key}, ${id}) falhou:`, error);
+          throw error;
+        }
       },
 
-      // ---------- Legacy Sync CRUD (delegates to async with cache update) ----------
+      // ---------- Legacy Sync CRUD ----------
+      // Mantém a assinatura síncrona (páginas legadas) mas PERSISTE no PostgreSQL
+      // via API (fire-and-forget): escrita otimista no cache + envio ao servidor.
       add: (k, item) => {
         const newId = uid(k.slice(0, -1)); // simple id generation
         const withId = { ...item as Record<string, unknown>, id: newId };
         set((s) => ({
           cache: { ...s.cache, [k]: [...(s.cache[k] as unknown[]), withId] },
         }));
+        if (k !== "sessao") {
+          // Persistência no banco real em segundo plano; o cache já reflete a
+          // intenção do usuário (padrão otimista).
+          void apiAddPersist(k, withId);
+        }
         return newId;
       },
 
-      update: (k, id, patch) =>
+      update: (k, id, patch) => {
         set((s) => ({
           cache: {
             ...s.cache,
@@ -283,12 +358,20 @@ export const useApp = create<AppState>()(
               it.id === id ? { ...it, ...patch } : it
             ),
           },
-        })),
+        }));
+        if (k !== "sessao") {
+          void apiUpdatePersist(k, id, patch);
+        }
+      },
 
-      remove: (k, id) =>
+      remove: (k, id) => {
         set((s) => ({
           cache: { ...s.cache, [k]: ((s.cache[k] as Record<string, unknown>[]) ?? []).filter((it) => it.id !== id) },
-        })),
+        }));
+        if (k !== "sessao") {
+          void apiRemovePersist(k, id);
+        }
+      },
 
       setDB: (patch) => set((s) => ({ cache: { ...s.cache, ...patch } })),
 
@@ -335,6 +418,10 @@ export const useApp = create<AppState>()(
       },
       onRehydrateStorage: () => (state) => {
         state?.markHydrated();
+        // Bootstrap: usuários e administradores vêm do PostgreSQL para que
+        // autenticação/demo funcionem em produção (fonte canônica de dados).
+        void state?.loadCollection("users");
+        void state?.loadCollection("adminUsers");
       },
     }
   )
@@ -776,10 +863,7 @@ export function useProfissionalAtual() {
 export function useAdminAtual() {
   return useApp((s) => {
     const aid = s.adminSessao;
-    // Admin users não estão no cache - retorna undefined se não tiver adminSessao
-    if (!aid) return undefined;
-    // Em produção, isso buscaria da API
-    return undefined;
+    return s.cache.adminUsers.find((a) => a.id === aid);
   });
 }
 
@@ -807,8 +891,8 @@ export function getDB() {
     conversas: cache.conversas,
     acordos: cache.acordos,
     pagamentos: cache.pagamentos,
-    checklistAcordo: [],
-    checklistPrivado: [],
+    checklistAcordo: cache.checklistAcordo,
+    checklistPrivado: cache.checklistPrivado,
     carteira: cache.carteira,
     compromissos: cache.compromissos,
     orcamentos: cache.orcamentos,
@@ -820,17 +904,17 @@ export function getDB() {
     notificacoes: cache.notificacoes,
     denuncias: cache.denuncias ?? [],
     listaEspera: cache.listaEspera ?? [],
-    adminUsers: [],
+    adminUsers: cache.adminUsers,
     filaConferencia: cache.filaConferencia,
     filaLicencas: cache.filaLicenca,
     trilha: cache.trilha ?? [],
     incidentes: cache.incidentes,
     dispositivos: cache.dispositivos ?? [],
-    consultaRegistroProtegido: [],
-    demandaReprimida: [],
-    pedidosAbertos: [],
-    candidaturas: [],
-    planos: [],
+    consultaRegistroProtegido: cache.consultaRegistroProtegido,
+    demandaReprimida: cache.demandaReprimida,
+    pedidosAbertos: cache.pedidosAbertos,
+    candidaturas: cache.candidaturas,
+    planos: cache.planos,
     sessao: useApp.getState().sessao,
     adminSessao: useApp.getState().adminSessao,
     portaoGranpaz: "aberto",
@@ -843,4 +927,33 @@ export function nomeUsuario(userId?: string): string {
   if (!userId) return "—";
   const u = useApp.getState().cache.users.find((x) => x.id === userId);
   return u?.nomeExibicao ?? u?.nome ?? "Usuário";
+}
+
+// ---------- Persistência fire-and-forget (escritas legadas → PostgreSQL) ----------
+// Usadas pelos métodos síncronos add/update/remove do store: a UI continua
+// síncrona, enquanto a persistência no banco real acontece em segundo plano.
+// Falhas são registradas no console sem quebrar a interação (padrão otimista).
+
+async function apiAddPersist(key: ApiCollectionKey, item: unknown): Promise<void> {
+  try {
+    await api.create(ENDPOINT_MAP[key], item);
+  } catch (error) {
+    console.error(`[Store] Persistência de criação falhou (${key}):`, error);
+  }
+}
+
+async function apiUpdatePersist(key: ApiCollectionKey, id: string, patch: Record<string, unknown>): Promise<void> {
+  try {
+    await api.update(ENDPOINT_MAP[key], id, patch);
+  } catch (error) {
+    console.error(`[Store] Persistência de atualização falhou (${key}/${id}):`, error);
+  }
+}
+
+async function apiRemovePersist(key: ApiCollectionKey, id: string): Promise<void> {
+  try {
+    await api.delete(ENDPOINT_MAP[key], id);
+  } catch (error) {
+    console.error(`[Store] Persistência de remoção falhou (${key}/${id}):`, error);
+  }
 }
