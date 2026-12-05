@@ -1,6 +1,6 @@
 // /api/certificados — API CRUD do certificado da Academia ALIADA ([2.26.0]/C161).
 // O código único de conclusão é um dado canônico: nasce, vive e é validado
-// NO BANCO (SQLite via Prisma) — nunca no localStorage do navegador junto com
+// NO BANCO (PostgreSQL via Prisma) — nunca no localStorage do navegador junto com
 // os dados de progressão do curso (pedido explícito do produto).
 //
 //   GET    /api/certificados?profissionalId=…   → lista os certificados da conta
