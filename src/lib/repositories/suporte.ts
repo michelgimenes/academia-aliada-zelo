@@ -728,6 +728,14 @@ export class ConsultaRegistroProtegidoRepository extends BaseRepository<
     return this.prisma.consultaRegistroProtegido.findMany({ where, orderBy: { dataHora: "desc" } });
   }
 
+  async findManyPaginated(where?: Prisma.ConsultaRegistroProtegidoWhereInput, params?: PaginationParams) {
+    return applyPagination(
+      (args) => this.prisma.consultaRegistroProtegido.findMany({ ...args, where, orderBy: { dataHora: "desc" } }),
+      () => this.prisma.consultaRegistroProtegido.count({ where }),
+      params
+    );
+  }
+
   async update(id: string, data: Prisma.ConsultaRegistroProtegidoUpdateInput): Promise<ConsultaRegistroProtegido> {
     return this.prisma.consultaRegistroProtegido.update({ where: { id }, data });
   }
@@ -768,6 +776,14 @@ export class DemandaReprimidaRepository extends BaseRepository<
       return result.data;
     }
     return this.prisma.demandaReprimida.findMany({ where, orderBy: { regiao: "asc" } });
+  }
+
+  async findManyPaginated(where?: Prisma.DemandaReprimidaWhereInput, params?: PaginationParams) {
+    return applyPagination(
+      (args) => this.prisma.demandaReprimida.findMany({ ...args, where, orderBy: { regiao: "asc" } }),
+      () => this.prisma.demandaReprimida.count({ where }),
+      params
+    );
   }
 
   async update(id: string, data: Prisma.DemandaReprimidaUpdateInput): Promise<DemandaReprimida> {
@@ -812,6 +828,14 @@ export class PedidosAbertosRepository extends BaseRepository<
     return this.prisma.pedidosAbertos.findMany({ where });
   }
 
+  async findManyPaginated(where?: Prisma.PedidosAbertosWhereInput, params?: PaginationParams) {
+    return applyPagination(
+      (args) => this.prisma.pedidosAbertos.findMany({ ...args, where }),
+      () => this.prisma.pedidosAbertos.count({ where }),
+      params
+    );
+  }
+
   async update(id: string, data: Prisma.PedidosAbertosUpdateInput): Promise<PedidosAbertos> {
     return this.prisma.pedidosAbertos.update({ where: { id }, data });
   }
@@ -852,6 +876,14 @@ export class CandidaturasRepository extends BaseRepository<
       return result.data;
     }
     return this.prisma.candidaturas.findMany({ where });
+  }
+
+  async findManyPaginated(where?: Prisma.CandidaturasWhereInput, params?: PaginationParams) {
+    return applyPagination(
+      (args) => this.prisma.candidaturas.findMany({ ...args, where }),
+      () => this.prisma.candidaturas.count({ where }),
+      params
+    );
   }
 
   async update(id: string, data: Prisma.CandidaturasUpdateInput): Promise<Candidaturas> {

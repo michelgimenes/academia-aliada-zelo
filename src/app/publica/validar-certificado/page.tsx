@@ -4,7 +4,7 @@
 // ALIADA ([2.25.0]/C158; via API CRUD — [2.26.0]/C161). Página pública, sem
 // sessão: qualquer pessoa informa o código único de verificação impresso no
 // certificado (formato LV-2026-XXXXXX) e a página consulta a API
-// (/api/certificados/{codigo}, banco SQLite) confirmando a emissão com os dados
+// (/api/certificados/{codigo}, banco PostgreSQL) confirmando a emissão com os dados
 // do documento (nome completo, curso, data de conclusão, aproveitamento e o CPF
 // mascarado). Esta é a ÚNICA via de validação — sem QR Code. Consulta tolerante:
 // código inexistente, malformado ou API indisponível recebem mensagem factual,
