@@ -18,7 +18,7 @@ Aplicação de demonstração completa, construída conforme a PRD v1.00 Canôni
 
 A página inicial (`/`) apresenta os quatro ambientes com botões de acesso direto às contas de demonstração.
 
-A **Academia ALIADA** (`/aliada/academia`, AD-55–AD-61) é a página integrada de formação — Formação Limpeza Visionária (7 módulos · 37 tópicos · 218 flashcards · 37 simulações). Abre somente pela área logada da ALIADA: a página-porteira confere a sessão, aplica a regra de plano da ALIADA (`src/lib/academia.ts`) — plano pago ativo → 7 módulos, LIVRE → Módulo 1 (demais com cadeado e "Ver planos") — e abre o motor do curso como a página inteira, sem contêiner visual. Os menus laterais de ALIADA e ZELO são **idênticos aos do curso** (AD-61: mesma largura, cabeçalho, itens e gaveta mobile — só os destinos diferem), com hambúrguer + gaveta no mobile e o menu do rodapé intacto. A navegação de volta, "ALIADA", fica no menu lateral interno do curso (abaixo de "Ajustes") e no menu mobile do rodapé do curso; o item "Academia" da navegação da ALIADA fica abaixo de "Solicitações". **Conclusão e certificado (AD-60/AD-61)**: completos os 7 módulos — todos os tópicos com leitura, simulador e flashcards, quizzes com ≥90% de acertos e média > 7 — o curso abre a página de parabéns com o **certificado** (nome completo, CPF, curso, data, média e **código único de verificação**), botão de **download em PDF** (jsPDF, gerado no aparelho) e **promoção da conta ao Nível 3**; o registro do certificado nasce **NO SERVIDOR, pela API CRUD `/api/certificados`** (SQLite via Prisma) — nunca no localStorage com o progresso — e a **validação online é pública** (`/publica/validar-certificado`), **exclusivamente pelo código único, sem QR Code**. O item "Certificado" existe nos menus do curso (lateral e rodapé) e "Certificado da Academia" na navegação da ALIADA (Assinatura, sempre presente). O motor do curso fica em `public/academia/` (pacote protegido, sem JSON cru) e a fonte de edição em `conteudos-academia/` — para atualizar conteúdo: editar os JSONs, rodar `bun scripts/construir_pacote.js` dentro de `conteudos-academia/` e copiar os `js/*.js` gerados para `public/academia/js/`. O progresso é salvo por usuária em chaves `aliada_academia_*` (sem conflito com a base) e o tema acompanha a ALIADA ao vivo (botão sol/lua do curso com a mesma polaridade do alternador da ALIADA).
+A **Academia ALIADA** (`/aliada/academia`, AD-55–AD-61) é a página integrada de formação — Formação Limpeza Visionária (7 módulos · 37 tópicos · 218 flashcards · 37 simulações). Abre somente pela área logada da ALIADA: a página-porteira confere a sessão, aplica a regra de plano da ALIADA (`src/lib/academia.ts`) — plano pago ativo → 7 módulos, LIVRE → Módulo 1 (demais com cadeado e "Ver planos") — e abre o motor do curso como a página inteira, sem contêiner visual. Os menus laterais de ALIADA e ZELO são **idênticos aos do curso** (AD-61: mesma largura, cabeçalho, itens e gaveta mobile — só os destinos diferem), com hambúrguer + gaveta no mobile e o menu do rodapé intacto. A navegação de volta, "ALIADA", fica no menu lateral interno do curso (abaixo de "Ajustes") e no menu mobile do rodapé do curso; o item "Academia" da navegação da ALIADA fica abaixo de "Solicitações". **Conclusão e certificado (AD-60/AD-61)**: completos os 7 módulos — todos os tópicos com leitura, simulador e flashcards, quizzes com ≥90% de acertos e média > 7 — o curso abre a página de parabéns com o **certificado** (nome completo, CPF, curso, data, média e **código único de verificação**), botão de **download em PDF** (jsPDF, gerado no aparelho) e **promoção da conta ao Nível 3**; o registro do certificado nasce **NO SERVIDOR, pela API CRUD `/api/certificados`** (PostgreSQL via Prisma) — nunca no localStorage com o progresso — e a **validação online é pública** (`/publica/validar-certificado`), **exclusivamente pelo código único, sem QR Code**. O item "Certificado" existe nos menus do curso (lateral e rodapé) e "Certificado da Academia" na navegação da ALIADA (Assinatura, sempre presente). O motor do curso fica em `public/academia/` (pacote protegido, sem JSON cru) e a fonte de edição em `conteudos-academia/` — para atualizar conteúdo: editar os JSONs, rodar `bun scripts/construir_pacote.js` dentro de `conteudos-academia/` e copiar os `js/*.js` gerados para `public/academia/js/`. O progresso é salvo por usuária em chaves `aliada_academia_*` (sem conflito com a base) e o tema acompanha a ALIADA ao vivo (botão sol/lua do curso com a mesma polaridade do alternador da ALIADA).
 
 Os números por ambiente vêm do inventário batizado da revisão completa (Planilha Mestre, fechada em 21/11/2026): as 156 rotas incluem instâncias canônicas dinâmicas (ex.: `/aliada/acordo/ac_1`), a rota-raiz e o 404 real. Mudanças posteriores valem pelo ADENDO: a tela de Emergência (C-29) foi **movida do ZELO para a ALIADA** (AD-51, passada [2.15.0]) — hoje não existe `/zelo/emergencia`; a tela vive em `/aliada/emergencia`, com os botões 190/192/193/181.
 
@@ -27,34 +27,93 @@ Os números por ambiente vêm do inventário batizado da revisão completa (Plan
 - **Next.js 16** (App Router, `output: "standalone"`) + **React 19** + **TypeScript 5**
 - **Tailwind CSS 4** com tokens de marca em CSS custom properties (tema claro/escuro via classe `.dark`)
 - **shadcn/ui + Radix UI** (kit próprio em `src/components/kit.tsx`), `lucide-react`, `vaul`, `sonner`, `recharts`, `dnd-kit`
-- **Zustand 5** com `persist` — a base de dados da demo vive no `localStorage` do navegador (32 coleções; versão do seed: **9**) — **exceto o certificado da Academia**, registrado em banco pela API CRUD (linha abaixo)
+- **Zustand 5** com `persist` — sessão, preferências de tema e cache de leitura no cliente; **todas as coleções de domínio vivem no PostgreSQL** via API routes (32 coleções; ver "Camada de dados")
+- **Prisma 6 + PostgreSQL** — fonte canônica de verdade em produção (Railway); schema completo com 37 modelos em `prisma/schema.prisma` e API CRUD padronizada em `/api/*` (repositórios em `src/lib/repositories/`)
 - **Fontes locais** via `@fontsource` (Montserrat 500/600/700; Open Sans 400/600) — sem dependência de rede externa
 - **Zod 4** + `react-hook-form` para validação de formulários
-- **Bun** como runtime do servidor em produção (`npm start`)
-- **Prisma + SQLite** (`db/custom.db`) usados pela **API CRUD do certificado da Academia** (`/api/certificados`, AD-61): o código único de conclusão nasce no servidor e é validado publicamente pelo banco; o restante da persistência continua client-side
+- **Node.js 20+** como runtime do servidor em produção (`node .next/standalone/server.js`)
+- **API CRUD do certificado da Academia** (`/api/certificados`, AD-61): o código único de conclusão nasce no servidor e é validado publicamente pelo banco
 
 ## Como executar
 
-Pré-requisitos: Node.js 20+ e Bun (ou use `npx next dev` para desenvolvimento sem Bun).
+Pré-requisitos: Node.js 20+ e um PostgreSQL acessível via `DATABASE_URL`.
 
 ```bash
-bun install          # ou npm install
-npm run dev          # desenvolvimento em http://localhost:3000 (dev.log)
-npm run build        # build de produção standalone
-npm start            # serve o build standalone na porta 3000
-npm run lint         # ESLint
-npx tsc --noEmit     # checagem de tipos (0 erros em src/)
+cp .env.example .env     # aponte DATABASE_URL para o seu PostgreSQL local
+npm install              # instala dependências e gera o Prisma Client
+npx prisma migrate deploy  # cria o schema no banco
+npx prisma db seed       # popula contas de demonstração (idempotente)
+npm run dev              # desenvolvimento em http://localhost:3000 (dev.log)
+npm run build            # build de produção standalone (+ cópia de static/public)
+npm start                # predeploy + migrations + seed + servidor standalone
+npm run lint             # ESLint
 ```
+
+> **Importante:** a variável `DATABASE_URL` deve apontar para um PostgreSQL real
+> (o schema usa tipos `DateTime`, `Json` e arrays do PostgreSQL). Sem ela, o
+> servidor e os comandos do Prisma falham.
 
 ### Scripts do package.json
 
 | Script | Ação |
 |---|---|
 | `dev` | `next dev -p 3000` (Turbopack, cache de FS desativado por robustez no sandbox) |
-| `build` | `next build` + cópia de `static` e `public` para o standalone |
-| `start` | `bun .next/standalone/server.js` em produção |
-| `lint` | ESLint em todo o projeto |
-| `db:*` | Utilitários Prisma do template (não usados pelo app) |
+| `build` | `prisma generate` + `next build` + cópia de `static` e `public` para o standalone |
+| `start` | `railway-predeploy` (auto-cura do histórico de migrations) + `prisma migrate deploy` + `prisma db seed` + servidor standalone |
+| `db:migrate` / `migrate:deploy` | aplica migrations do Prisma |
+| `db:seed` | seed canônico no PostgreSQL (idempotente — ignora se já houver usuários) |
+| `db:seed:force` | reset + reseed completo (uso manual) |
+| `lint` | ESLint |
+
+> O seed roda com Node puro via `prisma/seed.generated.mjs` (bundle commitado —
+> gerado de `prisma/seed.ts` com esbuild, `--external:@prisma/client`), para não
+> exigir runner TypeScript no deploy da Railway.
+
+## Deploy na Railway (produção)
+
+A aplicação está preparada para deploy na **Railway** com banco de dados PostgreSQL real.
+
+### Provisionamento
+
+1. **Serviço do app**: conecte o repositório GitHub na Railway (New Project → Deploy from GitHub repo). O builder NIXPACKS detecta o Node.js e usa os scripts do `package.json`.
+2. **Banco PostgreSQL**: na Railway, adicione o plugin **PostgreSQL** ao projeto (New → Database → PostgreSQL).
+3. **Variável de conexão**: no serviço do app, em Variables, adicione a referência do banco:
+   ```
+   DATABASE_URL=${{Postgres.DATABASE_URL}}
+   ```
+   A Railway resolve a URL completa (usuário, senha, host, porta, nome do banco) automaticamente.
+
+### Fluxo de deploy (automático)
+
+- **Build**: `npm install && npm run build` — gera o Prisma Client, compila o Next.js standalone e copia `public/` + `.next/static` para o bundle.
+- **Start**: `node scripts/railway-predeploy.mjs && npx prisma migrate deploy && npx prisma db seed && node .next/standalone/server.js`:
+  1. **predeploy** auto-cura o histórico `_prisma_migrations` (remove registros de migrations em falha, marcadas como rolled-back ou que saíram da pasta — bloqueios comuns em deploys anteriores);
+  2. **migrate deploy** aplica o baseline canônico `20261205000000_init_canonico` (idempotente: `IF NOT EXISTS` + blocos `DO $$` para FKs);
+  3. **seed** popula as contas de demonstração (idempotente: ignora se já houver usuários);
+  4. o servidor standalone sobe na `PORT` definida pela Railway.
+- **Healthcheck**: `/` (configurado em `railway.json`, timeout 180 s).
+
+### CLI da Railway (opcional)
+
+```bash
+npm i -g @railway/cli
+railway login
+railway link                  # vincula ao projeto/serviço
+railway variables             # lista variáveis do serviço
+railway run npm run dev       # roda local com as variáveis da Railway
+railway deploy                # deploy manual do diretório atual
+railway logs                  # acompanha o deploy
+```
+
+### Banco existente com histórico sujo
+
+Se o banco da Railway já tentou os baselines anteriores (20261204000000_init, 20261204000002_full_schema…), o predeploy remove esses registros automaticamente no próximo deploy. Se a base tiver **tabelas antigas em ENUM** (criadas pelas migrations antigas), faça uma única limpeza (apaga dados demo, preserva o serviço):
+
+```bash
+railway run psql $DATABASE_URL -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;'
+```
+
+No deploy seguinte o baseline canônico e o seed recriam tudo (colunas `TEXT`/`JSONB`/arrays, alinhadas ao `schema.prisma`).
 
 ## Contas de demonstração
 
@@ -83,10 +142,14 @@ A entrada exige seleção da conta + **código do segundo fator (2FA simulado)**
 
 ## Camada de dados
 
-- `src/lib/store.ts` — store Zustand com `persist` no `localStorage`, coleções tipadas (usuários, profissionais, contratantes, imóveis, solicitações, conversas, acordos, pagamentos, orçamentos, avaliações, favoritos, mural, notificações, denúncias, fila de conferência, trilha de auditoria, incidentes etc.).
-- `src/lib/seed.ts` — **seed canônico** (7 usuários, 6 administradoras, 3 acordos, 4 orçamentos, 3 solicitações, 1 conversa, carteira 6, trilha 2, `inc_1` aberto, versão 7). Toda fase de teste encerra restaurando este estado (regra permanente da revisão).
-- Botão **"Recriar dados"** na página inicial (`resetDemo()`) volta ao seed canônico a qualquer momento.
-- Sessões por aplicação, sem travessia entre ambientes (AD-50/paridade C33): entrar na ALIADA não transfere a sessão do ZELO; a separação de contas é informada de modo factual nas telas de entrada.
+- **PostgreSQL é a fonte canônica de verdade** (produção Railway e ambiente local): 37 modelos Prisma em `prisma/schema.prisma`, migrations idempotentes em `prisma/migrations/20261205000000_init_canonico/` e seed canônico em `prisma/seed.ts`.
+- **API CRUD padronizada**: todas as 32 coleções de domínio têm endpoints `/api/*` (padrão `createApiHandler` + repositórios Prisma, respostas paginadas `{ data, total, page, pageSize, totalPages }`). O handler revê strings ISO → `Date` transparentemente (`src/lib/api/handler.ts`).
+- **Usuários no formato "flat"** (`/api/users`): o cliente usa um `User` achatado (campos do perfil profissional/contratante na raiz); o banco separa em `User` / `Profissional` / `Contratante` — `src/lib/api/user-shape.ts` faz a ponte. Novos cadastros criam o perfil aninhado com o **mesmo id** do usuário (semântica das FKs do app: `solicitacao.profissionalId` referencia o id flat).
+- `src/lib/store.ts` — store Zustand: `sessao`/`adminSessao`/tema no `localStorage` (partialize); coleções carregadas do PostgreSQL sob demanda (`loadCollection` via `ENDPOINT_MAP`) e escritas persistidas via API — hooks assíncronos (`apiAdd/apiUpdate/apiRemove`) e métodos legados síncronos (`add/update/remove`) com persistência fire-and-forget.
+- `src/lib/api/client.ts` — cliente tipado das APIs; `src/lib/repositories/*` — repositórios Prisma por domínio (injetados nas routes por `createApiHandler`).
+- **Autenticação**: `POST /api/auth/login` valida e-mail + senha no servidor (PostgreSQL); as telas de entrada também operam sobre o cache de usuários vindo do banco. Sessões ativas permanecem client-local por design (AD-50/paridade C33: sem travessia entre ambientes).
+- `src/lib/seed.ts` — **seed canônico client-side** (versão 9) usado por `resetDemo()`; o mesmo dataset é replicado no PostgreSQL por `prisma/seed.ts` (empacotado em `prisma/seed.generated.mjs`, commitado) com os **mesmos IDs** (pro_marta, con_carlos, imo_1, sol_1, ac_1…), garantindo contas demo em produção.
+- Botão **"Recriar dados"** na página inicial (`resetDemo()`) restaura o estado canônico no cache do cliente.
 - Cores semânticas de estado (AD-50): confirmação é verde sólido com texto claro (`--success-forte`/`--on-success`), erro é vermelho sólido com texto branco, atenção é âmbar com texto escuro — idênticas nos três ambientes; o acento de marca de cada ambiente fica para selos informativos.
 
 ## Identidade visual e acessibilidade
@@ -137,13 +200,13 @@ src/
 │   └── aliada-blocos.tsx     # blocos reutilizáveis da ALIADA
 ├── lib/
 │   ├── store.ts              # Zustand + persist (localStorage)
-│   ├── seed.ts               # seed canônico (versão 7)
+│   ├── seed.ts               # seed canônico (versão 9)
 │   ├── types.ts, utils.ts, constants.ts
 │   ├── search.ts             # busca criteriosa, bloqueios, validarSubmissao
 │   ├── routes.ts             # mapa de rotas da especificação UI/UX (150 telas)
 │   ├── academia.ts           # regras de acesso da Academia por plano (AD-55)
 │   ├── calc.ts, catalog.ts, geo.ts
-│   └── db.ts                 # scaffold Prisma do template (não usado)
+│   └── db.ts                 # cliente Prisma alternativo (singleton com log de queries)
 └── ...
 public/
 ├── academia/                 # motor público da Academia (pacote protegido: index.html,
@@ -152,20 +215,21 @@ public/
 conteudos-academia/           # fonte de edição da Academia (fora do público):
                               # modulos/*.json, js/app.js, scripts/construir_pacote.js, docs/
 tests/                        # scripts de runtime do sandbox
-prisma/                       # scaffold do template (não usado pelo app)
+prisma/                       # schema PostgreSQL (37 modelos), migrations e seed canônico
+                              # (seed.ts + seed.generated.mjs — bundle Node puro)
 ```
 
 Na raiz: `AGENTS-CONV.md` (convenções obrigatórias de desenvolvimento e mapa de documentos), `agent-ctx/` (relatórios de tarefas + cópias re-sincronizadas dos canônicos), `download/` (documentos de governança) e `upload/` (documentação de origem, não editada).
 
 ## Deploy e contas de demonstração
 
-- A persistência é 100% client-side (`localStorage`), então as **contas de demonstração funcionam em qualquer ambiente** — local, preview ou produção — sem configuração de infraestrutura: o seed canônico (versão 7) é recriado no primeiro carregamento de cada navegador e o botão "Recriar dados" na página inicial restaura o estado a qualquer momento.
+- A persistência de domínio é **PostgreSQL (Railway)** via API routes; sessão e preferências de tema ficam no cliente. As **contas de demonstração são garantidas em produção pelo seed do banco** (`prisma/seed.generated.mjs`, executado no start — idempotente) com os mesmos IDs e senhas do seed canônico; os botões de entrada direta continuam funcionando (AD-53).
 - **Política do projeto**: todo deploy deve manter as contas de demonstração acessíveis (botões de entrada direta nas telas de entrada e na página inicial, estrutura canônica do AD-53), inclusive em produção.
-- Deploy alvo previsto: **Vercel** (ainda por definir oficialmente). Conectar um provedor de banco de dados não afeta as contas demonstrativas, pois o app não usa banco. Se um backend real for adicionado no futuro, as contas demonstrativas devem ser preservadas no seed do novo canal de dados, com os botões de entrada direta mantidos.
+- Deploy alvo oficial: **Railway** — instruções completas na seção "Deploy na Railway" acima. Variáveis: apenas `DATABASE_URL` (referência `${{Postgres.DATABASE_URL}}` do plugin PostgreSQL).
 
 ## Limitações da demonstração
 
-- Não há backend: todos os dados vivem no `localStorage` do navegador em uso; limpar o armazenamento ou usar outro navegador/perfil produz uma base nova a partir do seed.
+- Senhas de demonstração são armazenadas em texto plano (no seed e nas contas criadas nos cadastros) e comparadas no servidor sem hash — migração para bcrypt/argon2 é o próximo passo de segurança.
 - O 2FA do Admin é simulado (o código aparece no próprio painel) e não há envios reais de e-mail, pagamentos ou notificações externas.
 - Prazos, expirações e varreduras de agenda rodam client-side (`varrerExpiracoes` na hidratação/navegação).
 - Perfil de teste apenas — nenhum dado pessoal real deve ser inserido.
